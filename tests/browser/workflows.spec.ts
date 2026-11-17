@@ -54,6 +54,26 @@ test("analysis and dismissal preserve the draft until an edit is accepted", asyn
     await page.reload();
     await expect(page.getByLabel("Annotated essay")).toHaveText(original);
 });
+test("dismissed findings stay hidden across re-analysis and can be restored", async ({ page }) => {
+    const original = "She has wrote a detailed report.";
+    await page.getByRole("button", { name: "Edit text" }).click();
+    await page.getByLabel("Essay text").fill(original);
+    await page.getByRole("button", { name: "Analyze essay" }).click();
+    const finding = page.locator(".finding-item").filter({ hasText: "Check the verb form" });
+    await expect(finding).toBeVisible();
+    await finding
+        .getByRole("button", { name: "Dismiss Check the verb form; keep your wording" })
+        .click();
+    await expect(finding).toHaveCount(0);
+    await expect(page.locator(".ignored-note")).toContainText("1 hidden by you");
+    await page.getByRole("button", { name: "Analyze again" }).click();
+    await page.waitForTimeout(800);
+    await expect(finding).toHaveCount(0);
+    await expect(page.locator(".ignored-note")).toContainText("1 hidden by you");
+    await page.getByRole("button", { name: "Show again" }).click();
+    await expect(finding).toBeVisible();
+    await expect(page.locator(".ignored-note")).toHaveCount(0);
+});
 test("practice records one first attempt and reveals explanation", async ({ page }) => {
     await page.getByRole("button", { name: "Practice", exact: false }).first().click();
     await expect(page.locator(".answer-option").first()).toBeVisible();

@@ -45,7 +45,7 @@ The preview runs at [127.0.0.1:4317](http://127.0.0.1:4317). A fresh clone needs
 
 ## What you can do
 
-- **Revise an essay.** Follow review prompts back to source spans, try your own revision before revealing an optional engine suggestion, check that it preserves your meaning, undo changes, review contextual spelling candidates, and maintain a personal dictionary.
+- **Revise an essay.** Follow review prompts back to source spans, try your own revision before revealing an optional engine suggestion, check that it preserves your meaning, undo changes, dismiss a finding without losing it, review contextual spelling candidates, and maintain a personal dictionary.
 - **Choose a writing lens.** Set an intent for the draft, use optional reflection prompts, and browse a general progression from emergent writing to advanced transferable skills.
 - **Explore a sentence.** Inspect predicted parts of speech and dependency diagrams, including alternative analyses and visible model/fallback status.
 - **Practice deliberately.** Work through seven skills with progressive hints, free-response repairs, and a validated bank of 106 questions.

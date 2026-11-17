@@ -20,7 +20,7 @@ page.on("request", (r) => {
 });
 try {
     await page.goto(previewUrl);
-    await page.getByRole("button", { name: "Apply correction" }).waitFor();
+    await page.getByRole("heading", { name: "Findings" }).waitFor();
     for (const [name, label] of [
         ["desktop", "Essay laboratory"],
         ["workbench", "Sentence workbench"],

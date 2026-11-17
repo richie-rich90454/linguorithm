@@ -215,7 +215,6 @@ export default function App() {
                             at: new Date().toISOString(),
                         });
                 });
-            setIgnored([]);
             setSelected(undefined);
             const completedRequest = event.data.id;
             void latestDocumentSave.then(
@@ -319,6 +318,7 @@ export default function App() {
         setDoc(document);
         setDraft(document.text);
         setReport(undefined);
+        setIgnored([]);
         setEditing(false);
         analyze(document);
     }
@@ -334,6 +334,7 @@ export default function App() {
         setDoc(document);
         setDraft(text);
         setReport(undefined);
+        setIgnored([]);
         setPage("Essay laboratory");
         setEditing(!text);
         await persist(document);
@@ -827,6 +828,8 @@ export default function App() {
                             onSelect={setSelected}
                             onApply={apply}
                             onIgnore={(d) => setIgnored([...ignored(), d.id])}
+                            ignoredCount={ignored().length}
+                            onRestoreIgnored={() => setIgnored([])}
                             onHistory={history}
                             onStyle={(v) => {
                                 setStyle(v);

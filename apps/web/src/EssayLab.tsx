@@ -62,6 +62,8 @@ interface Props {
     editing: boolean;
     style: boolean;
     reviewMode: boolean;
+    ignoredCount?: number;
+    onRestoreIgnored?: () => void;
     documents: readonly EssayDocument[];
     status: string;
     writingIntent?: WritingIntent;
@@ -486,6 +488,14 @@ export function EssayLab(props: Props) {
                             Optional style observations
                         </label>
                     </div>
+                    <Show when={(props.ignoredCount ?? 0) > 0}>
+                        <div class="ignored-note" role="status">
+                            <span>{props.ignoredCount} hidden by you</span>
+                            <button class="text-button" onClick={props.onRestoreIgnored}>
+                                Show again
+                            </button>
+                        </div>
+                    </Show>
                     <Show
                         when={props.report && !props.stale && !props.busy}
                         fallback={
