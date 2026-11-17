@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-10-27T11:59:00.195Z",
+    "generatedAt": "2026-11-17T01:04:10.647Z",
     "dataset": {
         "name": "Russian Error-Annotated Learner English Corpus",
         "license": "CC-BY-SA-4.0",
@@ -142,8 +142,8 @@
                 "classifierWeights": "580a0205b0018541be7d207d2bdf7cc5458c6b6b6d7d1a9d0f43af879e73f132",
                 "dictionary": "26f2b4b2b612a8107586cff814c4af77f32a08e1dd20f706a04d1d380b864da9"
             },
-            "worker": "analysis.worker-Bg7h7afX.js",
-            "workerSha256": "fb0946d47a855b8f67d3659e342fdb9e20d580ab1223790f8f009c122f51acdb"
+            "worker": "analysis.worker-Cj_uwf6o.js",
+            "workerSha256": "415229cd92562ba93ae8b8823234bee6258980c3ca187a9c2d417a51e7ce4b54"
         }
     },
     "evaluation": {
@@ -168,6 +168,29 @@
         "precisionWilson95": [0.13352482830381265, 0.18341627783939782],
         "recallWilson95": [0.026864535397146956, 0.03775911651299455],
         "falsePositiveRateWilson95": [0.011243915168182017, 0.013044004803939531],
+        "defaultSurface": {
+            "description": "Secondary view of the diagnostics a learner sees with default review settings. It excludes review-only possible issues and optional style cues; the headline counts above include every diagnostic.",
+            "counts": {
+                "TP": 13,
+                "FP": 32,
+                "FN": 4004,
+                "TN": 56776
+            },
+            "tokens": 60825,
+            "goldErrorTokens": 4017,
+            "detectedErrorTokens": 45,
+            "precision": 0.28888888888888886,
+            "recall": 0.003236245954692557,
+            "accuracy": 0.933645704891081,
+            "errorRate": 0.06635429510891903,
+            "missedErrorRate": 0.9967637540453075,
+            "f0_5": 0.015487252799618772,
+            "falsePositiveRate": 0.0005633009435290804,
+            "precisionWilson95": [0.1773008248284927, 0.43368540574761577],
+            "recallWilson95": [0.001892302128363088, 0.005529392839298377],
+            "falsePositiveRateWilson95": [0.0003990617762598615, 0.000795081153781723],
+            "referencePolicy": "Same REALEC annotation-overlap reference. This is a visibility view, not a separate label set."
+        },
         "latestRequestedTargets": {
             "definitions": {
                 "precision": "TP / (TP + FP) at least 50%",

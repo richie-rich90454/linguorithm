@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-17T00:42:30.519Z",
+    "generatedAt": "2026-11-17T01:14:29.843Z",
     "scope": "Production browser worker inference on a fixed EWT syntax regression fixture consulted during tokenizer development, plus newly authored development challenges and controlled gold-guided agreement mutations. The syntax fixture remains held out from model fitting but is not an untouched confirmatory test. This is not an independent learner-essay accuracy or learning-effectiveness study. Model weights are not changed by this evaluation.",
     "production": {
         "baseUrl": "http://127.0.0.1:4317",
@@ -27,8 +27,8 @@
                 "classifierWeights": "580a0205b0018541be7d207d2bdf7cc5458c6b6b6d7d1a9d0f43af879e73f132",
                 "dictionary": "26f2b4b2b612a8107586cff814c4af77f32a08e1dd20f706a04d1d380b864da9"
             },
-            "worker": "analysis.worker-DM4sIl6k.js",
-            "workerSha256": "91ef3dda02a359d863f8c0555ebc7eb76805646980b4cb6579539f68ea10c240"
+            "worker": "analysis.worker-Cj_uwf6o.js",
+            "workerSha256": "415229cd92562ba93ae8b8823234bee6258980c3ca187a9c2d417a51e7ce4b54"
         },
         "classifierConfidence": {
             "calibratedReviewWarnings": 0,
@@ -19007,7 +19007,7 @@
                     {
                         "rule": "missing-word-space",
                         "skill": "punctuation",
-                        "certainty": "Possible issue",
+                        "certainty": "Likely error",
                         "start": 33,
                         "end": 40,
                         "text": "thetime",

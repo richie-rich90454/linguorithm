@@ -1,0 +1,244 @@
+{
+    "format": "linguorithm-default-surface-audit-v1",
+    "annotator": "ai-assisted-v1",
+    "scope": "AI adjudication of every unique finding on the development default review surface. Not human-independent and not a replacement for the frozen human reference. The test split is never audited.",
+    "labels": {
+        "esl_00115|missing-word-space|personalit": {
+            "label": "false-positive"
+        },
+        "esl_00115|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00118|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00178|missing-word-space|towhat": {
+            "label": "error"
+        },
+        "esl_00178|missing-word-space|experimentson": {
+            "label": "error"
+        },
+        "esl_00178|missing-word-space|oronly": {
+            "label": "error"
+        },
+        "esl_00179|verb-form|is": {
+            "label": "error"
+        },
+        "esl_00179|missing-word-space|forusing": {
+            "label": "error"
+        },
+        "esl_00179|missing-word-space|weshould": {
+            "label": "error"
+        },
+        "esl_00192|missing-word-space|onbuildings": {
+            "label": "error"
+        },
+        "esl_00192|missing-word-space|accountall": {
+            "label": "error"
+        },
+        "esl_00192|missing-word-space|peoplein": {
+            "label": "error"
+        },
+        "esl_00199|missing-word-space|tosuccess": {
+            "label": "error"
+        },
+        "esl_00199|missing-word-space|andfriends": {
+            "label": "error"
+        },
+        "esl_00199|missing-word-space|asituation": {
+            "label": "error"
+        },
+        "esl_00202|missing-word-space|ofdiscontent": {
+            "label": "error"
+        },
+        "esl_00202|missing-word-space|anupward": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|topromote": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|toproliferate": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|peopledo": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|ofcosmetics": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|bodyis": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|ofcenturies": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|wouldbe": {
+            "label": "error"
+        },
+        "esl_00209|missing-word-space|otherand": {
+            "label": "error"
+        },
+        "esl_00217|missing-word-space|theinvestment": {
+            "label": "error"
+        },
+        "esl_00225|spelling|advertisment": {
+            "label": "error"
+        },
+        "esl_00225|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00279|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00287|spelling|simplier": {
+            "label": "error"
+        },
+        "esl_00287|spelling|technicaly": {
+            "label": "error"
+        },
+        "esl_00287|repeated-word| in": {
+            "label": "error"
+        },
+        "esl_00341|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00341|spelling|methaporical": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|hadto": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|simpleas": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|asituation": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|toget": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|hardso": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|inwhat": {
+            "label": "error"
+        },
+        "esl_00359|missing-word-space|whichis": {
+            "label": "error"
+        },
+        "esl_00420|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00436|missing-word-space|campany": {
+            "label": "false-positive"
+        },
+        "esl_00461|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00574|agreement|has": {
+            "label": "error"
+        },
+        "esl_00584|spelling|abberation": {
+            "label": "error"
+        },
+        "esl_00584|missing-word-space|overweighted": {
+            "label": "false-positive"
+        },
+        "esl_00594|missing-word-space|orhers": {
+            "label": "error"
+        },
+        "esl_00643|missing-word-space|discussin": {
+            "label": "false-positive"
+        },
+        "esl_00657|spelling|begining": {
+            "label": "error"
+        },
+        "esl_00678|missing-word-space|wether": {
+            "label": "false-positive"
+        },
+        "esl_00696|missing-word-space|becase": {
+            "label": "false-positive"
+        },
+        "esl_00699|missing-word-space|willget": {
+            "label": "error"
+        },
+        "esl_00699|spelling|goverment": {
+            "label": "error"
+        },
+        "esl_00702|missing-word-space|attendus": {
+            "label": "false-positive"
+        },
+        "esl_00704|missing-word-space|belive": {
+            "label": "false-positive"
+        },
+        "esl_00723|agreement|has": {
+            "label": "false-positive"
+        },
+        "esl_00734|missing-word-space|tanto": {
+            "label": "false-positive"
+        },
+        "esl_00868|spelling|neccessary": {
+            "label": "error"
+        },
+        "esl_00868|missing-word-space|belive": {
+            "label": "false-positive"
+        },
+        "esl_00875|agreement|does": {
+            "label": "false-positive"
+        },
+        "esl_00907|missing-word-space|wellbeing": {
+            "label": "false-positive"
+        },
+        "esl_00926|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_00926|missing-word-space|everytime": {
+            "label": "error"
+        },
+        "esl_00926|article-sound|an": {
+            "label": "error"
+        },
+        "esl_00931|missing-word-space|wellbeing": {
+            "label": "false-positive"
+        },
+        "esl_01024|missing-word-space|preventor": {
+            "label": "false-positive"
+        },
+        "esl_01092|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_01134|agreement|are": {
+            "label": "false-positive"
+        },
+        "esl_01147|missing-word-space|belived": {
+            "label": "false-positive"
+        },
+        "esl_01152|pronoun-case|they": {
+            "label": "error"
+        },
+        "esl_01179|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_01181|missing-word-space|ofthat": {
+            "label": "error"
+        },
+        "esl_01181|missing-word-space|orexcited": {
+            "label": "error"
+        },
+        "esl_01217|verb-form|is": {
+            "label": "false-positive"
+        },
+        "esl_01243|pronoun-case|they": {
+            "label": "false-positive"
+        },
+        "esl_01248|introductory-comma|": {
+            "label": "error"
+        },
+        "esl_01261|verb-form|took": {
+            "label": "error"
+        },
+        "esl_01285|introductory-comma|": {
+            "label": "error"
+        }
+    }
+}

@@ -23,6 +23,20 @@ A 1,000-replicate document-cluster bootstrap widens these intervals: precision 1
 
 The reference is narrow: Russian-L1 university essays, no writer or prompt identifiers, no valid-English controls, and no adjudicated correction judgments. It cannot establish performance for preschool through advanced secondary writers, and it cannot satisfy a per-pattern precision or direct-correction gate.
 
+## Default review surface
+
+The headline counts include every diagnostic the engine produces, including review-only possible issues and optional style cues. The learner sees a narrower surface: findings that are not review-only and not style.
+
+On development, the default surface now shows **84 findings**: 32 annotated true positives and 52 false positives. That is **38.1% precision**, **0.678% recall**, **6.757% total token error**, and **0.0795% false-positive rate** — 6× below the 0.5% ceiling. The all-diagnostics counts are unchanged at TP 165, FP 690, FN 4,556, TN 64,754.
+
+On the fixed test split, the same surface shows **45 findings**: 13 annotated true positives and 32 false positives. That is **28.9% precision**, **0.324% recall**, **6.635% total token error**, and **0.0563% false-positive rate**. The test findings were not audited, and the all-diagnostics test counts are unchanged at TP 128, FP 688, FN 3,889, TN 56,120.
+
+An AI-assisted audit of all 84 default development findings judged **64 real errors and 20 false positives (76.2% precision)**. Of those, **41 are real errors that the corpus does not annotate**, including misspellings such as _advertisment_, _simplier_, _technicaly_, _methaporical_, _abberation_, _begining_, _goverment_, and _neccessary_. The audit is not human-independent and is not a replacement for the corpus reference; item labels and aggregates are in [default-surface-audit.json](https://github.com/richie-rich90454/linguorithm/blob/main/reports/default-surface-audit.json) and `training/default-surface-audit.json`.
+
+The gap between 38.1% and 76.2% is the annotation problem, not a detector change: the same findings are counted differently. The audit is evidence that the reference under-annotates, not permission to relabel the sealed test.
+
+A development-calibrated emission change moved `missing-word-space` (28/58 annotated overlap, 48.3%) onto the default surface. It is a clear spacing defect, and the change raised default precision from 19.4% to 37.2% before the dialect guard. A Commonwealth spelling guard now prevents valid British spellings such as _labour_ from being segmented as “lab our”; the all-diagnostics development counts are unchanged.
+
 ## Why 20× is arithmetically impossible on this reference
 
 Twenty times the measured recall is 63.7%, which requires **2,560 true-positive tokens** out of the 4,017 annotated tokens.

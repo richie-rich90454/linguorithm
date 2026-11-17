@@ -180,6 +180,7 @@ verify-offline  Prove the built app makes no external requests and reloads offli
 benchmark-v2    Build the developer candidate pool for benchmark v2 adjudication
 benchmark-v2-manifest  Deduplicate, writer-cluster, and split the v2 benchmark
 scorecard       Aggregate the frozen gates into reports/scorecard.json
+audit-default   Summarize the AI-assisted default-surface audit
 No command installs prerequisites implicitly. See docs/quickstart.md.`),
     "social-preview": () => script("render-social-preview.mjs"),
     "docs-dev": () =>
@@ -191,6 +192,7 @@ No command installs prerequisites implicitly. See docs/quickstart.md.`),
     "verify-offline": () => script("verify-offline.mjs", extra),
     "benchmark-v2": () => tool("tsx", "tsx", ["scripts/build-annotation-pool.mts", ...extra]),
     scorecard: () => script("scorecard.mjs", extra),
+    "audit-default": () => script("summarize-default-audit.mjs", extra),
     "benchmark-v2-manifest": async () => {
         if (!existsSync(join(root, ".cache/datasets/realec/benchmark.json")))
             throw new Error(

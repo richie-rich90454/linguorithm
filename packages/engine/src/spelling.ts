@@ -27,6 +27,23 @@ function deletions(word: string, depth = 1): Set<string> {
     }
     return keys;
 }
+// Recognized Commonwealth spellings. The product is American English, but a
+// valid dialect spelling must never be segmented as a missing space.
+const COMMONWEALTH_SPELLINGS = new Set(
+    `labour colour behaviour favour honour neighbour rumour humour odour vapour harbour
+    armour endeavour flavour savour vigour glamour parlour tumour valour
+    organise recognise realise apologise authorise criticise emphasise
+    analyse paralyse catalyse
+    defence offence licence practise pretence
+    centre theatre metre litre fibre sombre
+    travelling travelled cancelled modelled labelled signalling
+    programme catalogue dialogue monologue analogue
+    cheque grey jewellery aluminium maths whilst amongst learnt spelt dreamt
+    judgement ageing storey plough draught gaol kerb tyre`
+        .split(/\s+/u)
+        .filter(Boolean),
+);
+
 export function editDistance(a: string, b: string): number {
     const left = [...a],
         right = [...b],
@@ -202,7 +219,12 @@ export class SpellingIndex {
     }
     splitConcatenated(input: string): string | undefined {
         const word = input.toLowerCase();
-        if (!/^[a-z]{4,32}$/u.test(word) || this.known.has(word)) return undefined;
+        if (
+            !/^[a-z]{4,32}$/u.test(word) ||
+            this.known.has(word) ||
+            COMMONWEALTH_SPELLINGS.has(word)
+        )
+            return undefined;
         const candidates: string[] = [];
         for (let boundary = 1; boundary <= word.length - 2; boundary++) {
             const left = word.slice(0, boundary),

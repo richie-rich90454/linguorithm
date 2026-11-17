@@ -180,6 +180,7 @@ function scoreDocument(document, report, includeRuleTriage) {
     const tokens = sourceTokens(document.text),
         gold = tokens.map(() => false),
         predicted = tokens.map(() => false),
+        predictedDefault = tokens.map(() => false),
         goldByType = new Map(),
         predictedByRule = new Map(),
         integrityErrors = [];
@@ -235,10 +236,23 @@ function scoreDocument(document, report, includeRuleTriage) {
             predictedByRule.set(diagnostic.ruleId, rulePredictions);
         }
         markSpan(tokens, predicted, diagnostic.start, diagnostic.end);
+        // The default review surface hides review-only issues and optional style cues.
+        if (diagnostic.certainty !== "Possible issue" && diagnostic.category !== "Style")
+            markSpan(tokens, predictedDefault, diagnostic.start, diagnostic.end);
     }
-    const counts = { TP: 0, FP: 0, FN: 0, TN: 0 };
+    const counts = { TP: 0, FP: 0, FN: 0, TN: 0 },
+        defaultCounts = { TP: 0, FP: 0, FN: 0, TN: 0 };
     tokens.forEach((_, index) => {
         counts[gold[index] ? (predicted[index] ? "TP" : "FN") : predicted[index] ? "FP" : "TN"]++;
+        defaultCounts[
+            gold[index]
+                ? predictedDefault[index]
+                    ? "TP"
+                    : "FN"
+                : predictedDefault[index]
+                  ? "FP"
+                  : "TN"
+        ]++;
     });
     const annotationLabelRecall = Object.fromEntries(
         [...goldByType].map(([type, value]) => {
@@ -272,6 +286,7 @@ function scoreDocument(document, report, includeRuleTriage) {
     );
     return {
         counts,
+        defaultCounts,
         tokenCount: tokens.length,
         goldErrorTokens: gold.filter(Boolean).length,
         annotationLabelRecall,
@@ -443,8 +458,10 @@ const scoredDocuments = documents.map((document, index) => ({
     })),
     total = scoredDocuments.reduce(
         (result, document) => {
-            for (const key of Object.keys(result.counts))
+            for (const key of Object.keys(result.counts)) {
                 result.counts[key] += document.counts[key];
+                result.defaultCounts[key] += document.defaultCounts[key];
+            }
             result.tokens += document.tokenCount;
             result.goldErrorTokens += document.goldErrorTokens;
             result.integrityErrors.push(...document.integrityErrors);
@@ -452,6 +469,7 @@ const scoredDocuments = documents.map((document, index) => ({
         },
         {
             counts: { TP: 0, FP: 0, FN: 0, TN: 0 },
+            defaultCounts: { TP: 0, FP: 0, FN: 0, TN: 0 },
             tokens: 0,
             goldErrorTokens: 0,
             integrityErrors: [],
@@ -490,6 +508,42 @@ if (sampleRule && sampleLimit) {
         `${JSON.stringify({ split, ruleId: sampleRule, samples }, null, 2)}\n`,
     );
     console.log(JSON.stringify({ ruleSamplesPath: samplePath, sampleCount: samples.length }));
+}
+if (split === "development" && process.env.REALEC_DUMP_DEFAULT === "1") {
+    const items = [];
+    for (const [index, report] of reports.entries()) {
+        const document = documents[index];
+        for (const diagnostic of report.diagnostics ?? []) {
+            if (diagnostic.certainty === "Possible issue" || diagnostic.category === "Style")
+                continue;
+            const tokens = sourceTokens(document.text);
+            const annotated = document.annotations.some((annotation) =>
+                annotation.spans.some((span) =>
+                    spansShareEvaluationToken(tokens, [diagnostic.start, diagnostic.end], span),
+                ),
+            );
+            const sentence = report.sentences?.find(
+                (part) => diagnostic.start >= part.start && diagnostic.end <= part.end,
+            );
+            items.push({
+                documentId: document.id,
+                ruleId: diagnostic.ruleId,
+                category: diagnostic.category,
+                certainty: diagnostic.certainty,
+                finding: document.text.slice(diagnostic.start, diagnostic.end),
+                sentence: sentence?.text ?? "",
+                context: document.text.slice(
+                    Math.max(0, diagnostic.start - 120),
+                    Math.min(document.text.length, diagnostic.end + 120),
+                ),
+                annotated,
+                proposal: diagnostic.proposals[0]?.edits.map((edit) => edit.replacement).join(" "),
+            });
+        }
+    }
+    const path = ".cache/datasets/realec/default-findings.json";
+    writeFileSync(resolve(path), `${JSON.stringify({ split, items }, null, 2)}\n`);
+    console.log(JSON.stringify({ defaultFindingsPath: path, count: items.length }));
 }
 if (total.integrityErrors.length) {
     const failures = scoredDocuments
@@ -576,6 +630,17 @@ const result = {
         goldErrorTokens: total.goldErrorTokens,
         detectedErrorTokens: total.counts.TP + total.counts.FP,
         ...ratios(total.counts),
+        defaultSurface: {
+            description:
+                "Secondary view of the diagnostics a learner sees with default review settings. It excludes review-only possible issues and optional style cues; the headline counts above include every diagnostic.",
+            counts: total.defaultCounts,
+            tokens: total.tokens,
+            goldErrorTokens: total.goldErrorTokens,
+            detectedErrorTokens: total.defaultCounts.TP + total.defaultCounts.FP,
+            ...ratios(total.defaultCounts),
+            referencePolicy:
+                "Same REALEC annotation-overlap reference. This is a visibility view, not a separate label set.",
+        },
         latestRequestedTargets: latestTargets(total.counts, total.tokens),
         targetFeasibility: targetFeasibility(total.counts, total.tokens, total.goldErrorTokens),
         requestedQualityTargets: (() => {

@@ -17,6 +17,17 @@ Every gate is frozen before a candidate is measured. `make scorecard` reads the 
 | Python/browser parity | maximum difference ≤ 0.0001 | 0.0000019 |
 | Benchmark v2 splits | deduplicated, writer-separated, sealed test | 180 test documents; 36 duplicates dropped |
 
+## Default review surface (informational)
+
+This is what a learner sees after review-only possible issues and optional style cues are hidden. It is not a gate.
+
+| Split       | Findings | Annotated precision | Recall | Total error |     FPR |
+| ----------- | -------: | ------------------: | -----: | ----------: | ------: |
+| Development |       84 |               38.1% | 0.678% |      6.757% | 0.0795% |
+| Fixed test  |       45 |               28.9% | 0.324% |      6.635% | 0.0563% |
+
+An AI-assisted audit of the 84 development findings judged 64 real errors and 20 false positives (76.2%), with 41 real errors unannotated by the corpus. The test findings were not audited.
+
 ## Pending gates
 
 These cannot pass until the v2 labels are collected and adjudicated. No v2 accuracy claim is made.

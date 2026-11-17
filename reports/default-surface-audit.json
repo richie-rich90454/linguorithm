@@ -1,0 +1,74 @@
+{
+    "format": "linguorithm-default-surface-audit-report-v1",
+    "generatedAt": "2026-11-17T01:04:41.611Z",
+    "annotator": "ai-assisted-v1",
+    "scope": "AI adjudication of every unique finding on the development default review surface. Not human-independent and not a replacement for the frozen human reference. The test split is never audited.",
+    "reference": {
+        "truePositives": 32,
+        "precision": 0.38095238095238093
+    },
+    "all": {
+        "findings": 84,
+        "errors": 64,
+        "falsePositives": 20,
+        "precision": 0.7619047619047619
+    },
+    "objective": {
+        "findings": 70,
+        "errors": 50,
+        "falsePositives": 20,
+        "precision": 0.7142857142857143
+    },
+    "unannotatedTrueErrors": 41,
+    "byRule": {
+        "agreement": {
+            "findings": 4,
+            "errors": 1,
+            "falsePositives": 3,
+            "precision": 0.25
+        },
+        "article-sound": {
+            "findings": 1,
+            "errors": 1,
+            "falsePositives": 0,
+            "precision": 1
+        },
+        "introductory-comma": {
+            "findings": 14,
+            "errors": 14,
+            "falsePositives": 0,
+            "precision": 1
+        },
+        "missing-word-space": {
+            "findings": 48,
+            "errors": 34,
+            "falsePositives": 14,
+            "precision": 0.7083333333333334
+        },
+        "pronoun-case": {
+            "findings": 2,
+            "errors": 1,
+            "falsePositives": 1,
+            "precision": 0.5
+        },
+        "repeated-word": {
+            "findings": 1,
+            "errors": 1,
+            "falsePositives": 0,
+            "precision": 1
+        },
+        "spelling": {
+            "findings": 10,
+            "errors": 10,
+            "falsePositives": 0,
+            "precision": 1
+        },
+        "verb-form": {
+            "findings": 4,
+            "errors": 2,
+            "falsePositives": 2,
+            "precision": 0.5
+        }
+    },
+    "limitation": "These labels are AI-assisted adjudications of development findings, not human-independent gold. They show where the corpus reference under-annotates; they cannot replace the sealed test or a human audit."
+}
