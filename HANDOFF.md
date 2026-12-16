@@ -31,6 +31,10 @@ On the unchanged development split (198 documents, 70,165 tokens, 4,721 annotate
 
 The precision-first candidate that was reverted reached 18.80% precision, 2.74% recall, 7.204% total error, and 0.836% false-positive rate on the fixed test. It is not shipped because recall fell 0.45 points.
 
+The learner-facing default surface is narrower than the headline: it excludes review-only possible issues and optional style cues. On development it shows 84 findings (32 annotated TP, 52 FP): **38.1% precision**, 0.678% recall, 6.757% total error, 0.0795% FPR. On the fixed test it shows 45 findings (13 TP, 32 FP): **28.9% precision**, 0.324% recall, 6.635% total error, 0.0563% FPR. The headline counts are unchanged.
+
+An AI-assisted audit of all 84 default development findings judged **64 real errors and 20 false positives (76.2% precision)**; **41 of those real errors are not annotated by the corpus**. The audit is disclosed as AI-assisted, is not human-independent, and does not replace the frozen reference. Item labels are in `training/default-surface-audit.json`; aggregates are in [reports/default-surface-audit.json](reports/default-surface-audit.json) and reproduce with `make audit-default`.
+
 ## The 20x production-grade bar
 
 The current fixed-test detector finds 128 true-positive tokens. A 20x improvement is 2,560 true positives. Holding false positives at or below the current 688 would give precision about 78.8%, recall about 63.7%, total token error about 3.53%, and false-positive rate at the 1.21% ceiling. That operating point would pass the latest target combination, but no rule, threshold, or candidate so far has approached it.
@@ -62,6 +66,8 @@ Current scorecard: 8 pass, 0 fail, 3 pending (v2 precision, recall, calibration)
 - Precision-first rule filtering improved precision but reduced recall; it was reverted under the no-regression gate.
 - A sentence-initial missing-article rule found 4 true positives and 14 false positives on development; it was rejected.
 - A parser-feature MLP trained on 291,580 REALEC training tokens found 24 true positives and 46 false positives at its max-net threshold on 58,385 retained development rows (34.3% precision, 0.6% recall); its best-recall threshold found 146/609 (19.3% precision, 3.65% recall). No threshold reached 50% precision. It is not integrated; see `reports/realec-context-model.json`.
+- Gradient-boosted token classification on the same parser features reached 160 TP/681 FP (19.0% precision, 4.0% recall) on development at its best-recall threshold under the ceiling, and no threshold reached 50% precision. See `training/train_realec_hgb.py`.
+- A clean-English anomaly model (EWT POS/dependency/word likelihoods over production syntax) reached AUC 0.609 on development and 1 TP/9 FP at the 99th-percentile threshold. Not integrated.
 - Harper.js 2.13.0 (browser WASM) found 77 true positives and 516 false positives on the first 20 development documents: 12.98% precision, 19.25% recall, 10.46% false-positive rate.
 - LingoTweaker 0.2.8 (browser WASM, LanguageTool rules) found 38 true positives and 153 false positives on the same sample: 19.90% precision, 9.50% recall, 3.10% false-positive rate.
 - Both browser grammar engines were removed; neither beat the production rules.

@@ -49,6 +49,14 @@ The best-recall threshold with false-positive rate below 1.21% found 258 of 4,72
 
 On this split, satisfying all three requested limits requires at least 2,004 true positives (42.45% recall), at most 791 false positives, and at most 3,508 total token errors. The experiment reached 258 true positives under the false-positive ceiling. It therefore fails the requested combination by a wide margin and was rejected. The held-out test remains untouched; production behavior and model assets remain unchanged. This confirms that another generic token-classifier threshold sweep is not a viable fix. Progress requires error-specific, writer-separated labels with adjudicated valid controls and usable correction targets; the current corpus includes broad discourse and wording annotations, lacks author identities, and does not establish that every annotation is a correctness error.
 
+## Gradient-boosted token model · 2026-12-16
+
+Histogram gradient boosting was trained on the same 291,580 retained REALEC training rows and frozen parser features used by the earlier MLP, with balanced class weights and an internal document holdout. It was rejected: on the holdout, the max-net threshold found 6 TP and 32 FP, and the best-recall threshold under the false-positive ceiling found 108 TP and 405 FP (21.1% precision). On 58,385 development rows the same thresholds found 17 TP/42 FP (28.8% precision) and 160 TP/681 FP (19.0% precision, 4.0% recall, 7.74% error). No threshold reached 50% precision. The script is `training/train_realec_hgb.py`; the aggregate is in `.cache/datasets/realec/hgb-report.json`.
+
+## Unsupervised anomaly experiment · 2026-12-16
+
+A clean-English anomaly model was trained on the official EWT training treebank (POS trigrams, dependency context, and word-given-POS counts) and scored REALEC development tokens using the production tagger and parser. On 1,058 retained tokens it reached AUC 0.609 against the corpus reference. At the 99th percentile of clean-token surprisal it found 1 gold token and 9 false positives; at the 99.5th percentile it found none. The model is not integrated. It confirms that clean-English likelihood alone does not separate learner errors at useful precision.
+
 ## Benchmark v2, controls, offline proof, and documentation site · 2026-11-17
 
 The v2 measurement system is implemented without changing production accuracy:
