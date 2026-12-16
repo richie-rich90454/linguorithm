@@ -222,7 +222,7 @@ No command installs prerequisites implicitly. See docs/quickstart.md.`),
     lint: () => tool("oxlint", "oxlint", [".", ...extra]),
     format: () => tool("oxfmt", "oxfmt", [".", ...extra]),
     typecheck: async () => {
-        for (const workspace of ["packages/engine", "apps/web"])
+        for (const workspace of ["packages/engine", "apps/web", "apps/cli", "apps/extension"])
             await tool("typescript", "tsc", ["--noEmit", ...extra], join(root, workspace));
     },
     test: () => tool("vitest", "vitest", ["run", ...extra], join(root, "packages/engine")),
