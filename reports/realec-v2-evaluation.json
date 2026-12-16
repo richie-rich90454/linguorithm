@@ -1,0 +1,1113 @@
+{
+    "generatedAt": "2026-12-16T14:11:16.947Z",
+    "dataset": {
+        "name": "Russian Error-Annotated Learner English Corpus",
+        "license": "CC-BY-SA-4.0",
+        "archiveSha256": "bb3be91a6bd1673f058316f033dcaeb43421f0cda11549329f919cb24fbb342d",
+        "preparedDataSha256": "b49a5a9b0eebb5a47ed2ed104aaee4cd602c2b9af2f7ef2e238e28406656223f",
+        "attribution": "REALEC Team, Russian Error-Annotated Learner English Corpus; Higher School of Economics, Moscow. The corpus is licensed under Creative Commons Attribution-ShareAlike 4.0 International.",
+        "sourcePage": "https://rpractice.itorubarov.me/about/",
+        "split": "test",
+        "testDocuments": 180,
+        "totalAvailableDocuments": 1238,
+        "splitPolicy": {
+            "seed": "linguorithm-realec-document-split-v1",
+            "method": "SHA-256 of seed, colon, and source document ID; bucket modulo 100; 70 train, 15 development, 15 test",
+            "limitation": "Author and prompt identities are unavailable in the archive; document-level separation cannot guarantee writer-level independence. The splits are for evaluation workflow only and do not imply training data is included."
+        },
+        "authorIdentityAvailable": false,
+        "annotationTypes": {
+            "Abs_comp_clause": 30,
+            "Absence_comp_colloc": 19,
+            "Absence_comp_sent": 39,
+            "Absence_explanation": 35,
+            "Adjective_inf": 1,
+            "Adjectives": 5,
+            "Adverbs": 5,
+            "And_syn": 2,
+            "Animacy": 1,
+            "Art_choice": 174,
+            "Art_form": 30,
+            "Articles": 96,
+            "Attr_participial": 1,
+            "Attributes": 3,
+            "Category_confusion": 44,
+            "Causation": 1,
+            "Choice_in_cond": 1,
+            "Choice_of_ref": 28,
+            "Choice_synonyms": 80,
+            "Coherence": 9,
+            "Comparative_adj": 3,
+            "Comparative_adv": 1,
+            "Comparative_constr": 1,
+            "Concession": 1,
+            "Conditionals": 2,
+            "Conjunctions": 10,
+            "Conversion": 1,
+            "Coordinate": 1,
+            "Countable_uncountable": 19,
+            "Dangling_ref": 3,
+            "Dative": 3,
+            "Defining": 7,
+            "Derivation": 6,
+            "Det_choice": 10,
+            "Det_form": 2,
+            "Determiners": 8,
+            "Discourse": 148,
+            "Emphatic": 3,
+            "Form_in_cond": 1,
+            "Formational_affixes": 14,
+            "Grammar": 1,
+            "Inappropriate_register": 29,
+            "Incoherent_articles": 2,
+            "Incoherent_conj": 3,
+            "Incoherent_intro_unit": 5,
+            "Incoherent_pron": 4,
+            "Interrogative": 1,
+            "Lack_of_connective": 8,
+            "Lack_of_ref_device": 11,
+            "Lack_par_constr": 10,
+            "lex_item_choice": 230,
+            "lex_part_choice": 34,
+            "Linking_device": 1,
+            "Modals": 1,
+            "Modals_choice": 7,
+            "Modals_form": 2,
+            "Modifier": 1,
+            "Neg_form": 1,
+            "No_diff": 1,
+            "Non_defining": 3,
+            "Note_structure": 4,
+            "Noun_attribute": 3,
+            "Noun_number": 25,
+            "Nouns": 15,
+            "Num_choice": 1,
+            "Num_form": 8,
+            "Number": 41,
+            "Numerical": 3,
+            "Often_confused": 19,
+            "Person": 13,
+            "Personal": 1,
+            "Possessive": 15,
+            "Prefix": 1,
+            "Prepositional_adjective": 2,
+            "Prepositional_adv": 1,
+            "Prepositional_noun": 7,
+            "Prepositional_verb": 17,
+            "Prepositions": 108,
+            "Presentation": 1,
+            "Pronouns": 18,
+            "Punctuation": 127,
+            "Quant_choice": 3,
+            "Quantifiers": 6,
+            "Redundant": 12,
+            "Redundant_comp": 35,
+            "Redundant_ref": 5,
+            "Ref_device": 1,
+            "Reflexive": 1,
+            "Relative_clause": 3,
+            "Seq_of_tenses": 5,
+            "Spelling": 137,
+            "Standard": 22,
+            "Suffix": 3,
+            "suggestion": 133,
+            "Tautology": 8,
+            "Tense": 6,
+            "Tense_choice": 93,
+            "Tense_form": 16,
+            "that_clause": 1,
+            "Title_structure": 1,
+            "Trans_phrasal": 1,
+            "Trans_prep": 6,
+            "Transitive": 10,
+            "Verb_Bare_Inf": 1,
+            "Verb_Gerund": 2,
+            "Verb_Inf": 2,
+            "Verb_object_bare": 1,
+            "Verb_object_inf": 2,
+            "Verb_pattern": 12,
+            "Verbs": 4,
+            "Vocabulary": 7,
+            "Voice": 2,
+            "Voice_choice": 7,
+            "Word_choice": 87,
+            "Word_order": 40
+        }
+    },
+    "system": {
+        "description": "Frozen production browser worker with local syntax and grammar models; optional style cues disabled; no network inference.",
+        "analyzedDocuments": 180,
+        "modelReady": true,
+        "artifacts": {
+            "registryVersion": "ewt-1",
+            "registrySha256": "738ab06c4968ca8bfdb1e404d361da01e54a97b461ca73bef59cfa3e0f031b8f",
+            "resources": {
+                "tagger": "5cbd3f873eb61f6c079e3b7b1be3841f352a9227c4417760ed4cb3d7d4c9a212",
+                "taggerWeights": "5ab892928bc522f0fb824839652ae6e269f5b600cd9d075b19527ae5b5d595f7",
+                "parser": "565ad67828553097047853003a9ad6fcb26b6cdd65b130d9f99507d217e0c7fa",
+                "parserWeights": "f1b239bb5a3a7f4d442c902e579f64783a786e8744002913d217f9da1adfeefa",
+                "lexicon": "8f378aa80e3890809c046ab55d02b6f2fafa0025fc32c5e98f7baf233e7becde",
+                "contextual": "7b23888adcce2f8c13f18455d97f08dc301c8633e0ead3ae04623b89958e2b79",
+                "classifier": "fd8bf6a12cf4d84b7aa8088c9b86cbdb0a3533e9db52b24f11d384284a4ade1a",
+                "classifierWeights": "580a0205b0018541be7d207d2bdf7cc5458c6b6b6d7d1a9d0f43af879e73f132",
+                "dictionary": "26f2b4b2b612a8107586cff814c4af77f32a08e1dd20f706a04d1d380b864da9"
+            },
+            "worker": "analysis.worker-BWSlBL16.js",
+            "workerSha256": "cc62fd5dcf74acb1d8a84165499233476f5db02e08785f604f71f0429b36c782"
+        }
+    },
+    "evaluation": {
+        "scope": "Document-held-out binary error-span detection on an independently sourced Russian-L1 university learner-essay corpus (test split). This is an overall task metric, not per-pattern validation. Author-level independence is unavailable; the corpus population is narrow and does not represent preschool through advanced secondary writers.",
+        "tokenization": "Source tokens are Unicode words with internal apostrophes plus individual non-whitespace punctuation. Gold error spans and production finding offsets are projected by overlap; zero-width insertion findings map to the following token, or the preceding final token.",
+        "counts": {
+            "TP": 127,
+            "FP": 648,
+            "FN": 3851,
+            "TN": 53315
+        },
+        "tokens": 57941,
+        "goldErrorTokens": 3978,
+        "detectedErrorTokens": 775,
+        "precision": 0.1638709677419355,
+        "recall": 0.03192559074912016,
+        "accuracy": 0.9223520477727343,
+        "errorRate": 0.07764795222726567,
+        "missedErrorRate": 0.9680744092508798,
+        "f0_5": 0.0897146086465103,
+        "falsePositiveRate": 0.012008227859829884,
+        "precisionWilson95": [0.13947975606604437, 0.1915779398238386],
+        "recallWilson95": [0.02689805348071169, 0.03785627224702818],
+        "falsePositiveRateWilson95": [0.011123339057609637, 0.012962588961960233],
+        "defaultSurface": {
+            "description": "Secondary view of the diagnostics a learner sees with default review settings. It excludes review-only possible issues and optional style cues; the headline counts above include every diagnostic.",
+            "counts": {
+                "TP": 13,
+                "FP": 51,
+                "FN": 3965,
+                "TN": 53912
+            },
+            "tokens": 57941,
+            "goldErrorTokens": 3978,
+            "detectedErrorTokens": 64,
+            "precision": 0.203125,
+            "recall": 0.0032679738562091504,
+            "accuracy": 0.9306881137709049,
+            "errorRate": 0.06931188622909511,
+            "missedErrorRate": 0.9967320261437909,
+            "f0_5": 0.015351913084553612,
+            "falsePositiveRate": 0.0009450920074866112,
+            "precisionWilson95": [0.12273417819183653, 0.3171363573101416],
+            "recallWilson95": [0.0019108634221274257, 0.005583523064453661],
+            "falsePositiveRateWilson95": [0.0007189446113431114, 0.001242286692168625],
+            "referencePolicy": "Same REALEC annotation-overlap reference. This is a visibility view, not a separate label set."
+        },
+        "latestRequestedTargets": {
+            "definitions": {
+                "precision": "TP / (TP + FP) at least 50%",
+                "totalTokenMisclassificationRate": "(FP + FN) divided by all source tokens at most 5%",
+                "falsePositiveRate": "FP / (FP + TN) strictly below 1.21%"
+            },
+            "referencePolicy": "Aggregate confusion counts use REALEC annotation overlap as the binary reference; unannotated tokens are treated as negative.",
+            "precision": {
+                "target": ">= 50%",
+                "observed": 0.1638709677419355,
+                "passed": false
+            },
+            "totalTokenMisclassificationRate": {
+                "target": "<= 5%",
+                "observed": 0.07764795222726567,
+                "passed": false,
+                "totalErrorsAllowedAtMost": 2897
+            },
+            "falsePositiveRate": {
+                "target": "< 1.21%",
+                "observed": 0.012008227859829884,
+                "passed": true,
+                "falsePositivesAllowedAtMost": 652
+            },
+            "allPassed": false
+        },
+        "targetFeasibility": {
+            "scope": "Exact consequence of the corpus gold prevalence, not a model estimate. Corpus annotations may be incomplete.",
+            "tokens": 57941,
+            "goldErrorTokens": 3978,
+            "goldPrevalence": 0.06865604666816244,
+            "minimumNetDetectionsForFivePercentErrors": 1081,
+            "minimumRecallAtPerfectPrecision": 0.271744595274007,
+            "minimumPrecisionAtPerfectRecall": 0.5786139737165548,
+            "atFiftyPercentPrecision": {
+                "totalErrors": 3978,
+                "totalErrorRate": 0.06865604666816244,
+                "meetsFivePercentLimit": false
+            },
+            "precisionNeededAtRecall": {
+                "25%": 1.095204008589835,
+                "50%": 0.6865604666816243,
+                "100%": 0.5786139737165548
+            },
+            "currentNetDetections": -521,
+            "netDetectionsGap": 1602,
+            "conclusion": "At exactly 50% precision the false positives equal the true positives, so total token errors equal the gold error count; the 5% limit therefore requires precision above the stated minimum at perfect recall, and more at lower recall. The 50% precision request is necessary but not sufficient."
+        },
+        "requestedQualityTargets": {
+            "definitions": {
+                "falsePositiveRate": "FP / (FP + TN), strictly below 0.5%",
+                "totalTokenMisclassificationRate": "(FP + FN) / all source tokens, strictly below 0.5%",
+                "missedErrorRate": "FN / (TP + FN), strictly below 0.5%; equivalent to recall above 99.5%"
+            },
+            "referencePolicy": "Aggregate confusion counts use REALEC annotation overlap as the binary reference; unannotated tokens are treated as negative. This is not pattern-specific valid-control performance.",
+            "falsePositiveRate": {
+                "target": "< 0.5%",
+                "observed": 0.012008227859829884,
+                "passed": false,
+                "falsePositivesAllowedAtMost": 269
+            },
+            "totalTokenMisclassificationRate": {
+                "target": "< 0.5%",
+                "observed": 0.07764795222726567,
+                "passed": false,
+                "totalErrorsAllowedAtMost": 289
+            },
+            "missedErrorRate": {
+                "target": "< 0.5% (recall > 99.5%)",
+                "observed": 0.9680744092508798,
+                "passed": false,
+                "missedErrorsAllowedAtMost": 19
+            },
+            "allPassed": false
+        },
+        "annotationLabelRecall": {
+            "Abs_comp_clause": {
+                "annotations": 30,
+                "goldTokens": 46,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.07707356308558039]
+            },
+            "Absence_comp_colloc": {
+                "annotations": 19,
+                "goldTokens": 28,
+                "detectedGoldTokens": 1,
+                "recall": 0.03571428571428571,
+                "recallWilson95": [0.0063325198490377516, 0.1771219774335332]
+            },
+            "Absence_comp_sent": {
+                "annotations": 39,
+                "goldTokens": 78,
+                "detectedGoldTokens": 1,
+                "recall": 0.01282051282051282,
+                "recallWilson95": [0.0022667317538337325, 0.06910857001702223]
+            },
+            "Absence_explanation": {
+                "annotations": 35,
+                "goldTokens": 54,
+                "detectedGoldTokens": 1,
+                "recall": 0.018518518518518517,
+                "recallWilson95": [0.003276487718229061, 0.09771437488781931]
+            },
+            "Adjective_inf": {
+                "annotations": 1,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Adjectives": {
+                "annotations": 5,
+                "goldTokens": 7,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.35433043506668743]
+            },
+            "Adverbs": {
+                "annotations": 5,
+                "goldTokens": 5,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.43448246478317476]
+            },
+            "And_syn": {
+                "annotations": 2,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Animacy": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Art_choice": {
+                "annotations": 174,
+                "goldTokens": 249,
+                "detectedGoldTokens": 6,
+                "recall": 0.024096385542168676,
+                "recallWilson95": [0.011089318476222108, 0.0515644049067311]
+            },
+            "Art_form": {
+                "annotations": 30,
+                "goldTokens": 76,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.048113585065137326]
+            },
+            "Articles": {
+                "annotations": 96,
+                "goldTokens": 131,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.028488707065994576]
+            },
+            "Attr_participial": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Attributes": {
+                "annotations": 3,
+                "goldTokens": 10,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2775327998628892]
+            },
+            "Category_confusion": {
+                "annotations": 44,
+                "goldTokens": 70,
+                "detectedGoldTokens": 4,
+                "recall": 0.05714285714285714,
+                "recallWilson95": [0.02244377910071125, 0.1379195047483823]
+            },
+            "Causation": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Choice_in_cond": {
+                "annotations": 1,
+                "goldTokens": 5,
+                "detectedGoldTokens": 2,
+                "recall": 0.4,
+                "recallWilson95": [0.11762077423264783, 0.769275718723987]
+            },
+            "Choice_of_ref": {
+                "annotations": 28,
+                "goldTokens": 44,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.08029560375848066]
+            },
+            "Choice_synonyms": {
+                "annotations": 80,
+                "goldTokens": 113,
+                "detectedGoldTokens": 5,
+                "recall": 0.04424778761061947,
+                "recallWilson95": [0.019045868604199254, 0.09941772266211095]
+            },
+            "Coherence": {
+                "annotations": 9,
+                "goldTokens": 39,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.08966685370757144]
+            },
+            "Comparative_adj": {
+                "annotations": 3,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Comparative_adv": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Comparative_constr": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Concession": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Conditionals": {
+                "annotations": 2,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "Conjunctions": {
+                "annotations": 10,
+                "goldTokens": 11,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2588329669680317]
+            },
+            "Conversion": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Coordinate": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Countable_uncountable": {
+                "annotations": 19,
+                "goldTokens": 35,
+                "detectedGoldTokens": 1,
+                "recall": 0.02857142857142857,
+                "recallWilson95": [0.005061491855444203, 0.14533087233613673]
+            },
+            "Dangling_ref": {
+                "annotations": 3,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Dative": {
+                "annotations": 3,
+                "goldTokens": 5,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.43448246478317476]
+            },
+            "Defining": {
+                "annotations": 7,
+                "goldTokens": 13,
+                "detectedGoldTokens": 1,
+                "recall": 0.07692307692307693,
+                "recallWilson95": [0.013710421242556586, 0.3331395092109959]
+            },
+            "Derivation": {
+                "annotations": 6,
+                "goldTokens": 11,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2588329669680317]
+            },
+            "Det_choice": {
+                "annotations": 10,
+                "goldTokens": 14,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.3877787807814457e-17, 0.2153108027376358]
+            },
+            "Det_form": {
+                "annotations": 2,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Determiners": {
+                "annotations": 8,
+                "goldTokens": 13,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.22809537235419838]
+            },
+            "Discourse": {
+                "annotations": 148,
+                "goldTokens": 357,
+                "detectedGoldTokens": 1,
+                "recall": 0.0028011204481792717,
+                "recallWilson95": [0.0004946377898436853, 0.015693798094949717]
+            },
+            "Emphatic": {
+                "annotations": 3,
+                "goldTokens": 14,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.3877787807814457e-17, 0.2153108027376358]
+            },
+            "Form_in_cond": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Formational_affixes": {
+                "annotations": 14,
+                "goldTokens": 14,
+                "detectedGoldTokens": 7,
+                "recall": 0.5,
+                "recallWilson95": [0.26799202452413634, 0.7320079754758637]
+            },
+            "Grammar": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Inappropriate_register": {
+                "annotations": 29,
+                "goldTokens": 72,
+                "detectedGoldTokens": 1,
+                "recall": 0.013888888888888888,
+                "recallWilson95": [0.002455951882905767, 0.07456602147476155]
+            },
+            "Incoherent_articles": {
+                "annotations": 2,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Incoherent_conj": {
+                "annotations": 3,
+                "goldTokens": 6,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [2.7755575615628914e-17, 0.3903342879021653]
+            },
+            "Incoherent_intro_unit": {
+                "annotations": 5,
+                "goldTokens": 11,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2588329669680317]
+            },
+            "Incoherent_pron": {
+                "annotations": 4,
+                "goldTokens": 4,
+                "detectedGoldTokens": 1,
+                "recall": 0.25,
+                "recallWilson95": [0.04558726080970055, 0.6993581574175981]
+            },
+            "Interrogative": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Lack_of_connective": {
+                "annotations": 8,
+                "goldTokens": 17,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.1843181350088518]
+            },
+            "Lack_of_ref_device": {
+                "annotations": 11,
+                "goldTokens": 28,
+                "detectedGoldTokens": 2,
+                "recall": 0.07142857142857142,
+                "recallWilson95": [0.019812064115305755, 0.22645362568399052]
+            },
+            "Lack_par_constr": {
+                "annotations": 10,
+                "goldTokens": 14,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.3877787807814457e-17, 0.2153108027376358]
+            },
+            "lex_item_choice": {
+                "annotations": 230,
+                "goldTokens": 363,
+                "detectedGoldTokens": 3,
+                "recall": 0.008264462809917356,
+                "recallWilson95": [0.0028145648456173473, 0.024012988540338585]
+            },
+            "lex_part_choice": {
+                "annotations": 34,
+                "goldTokens": 67,
+                "detectedGoldTokens": 2,
+                "recall": 0.029850746268656716,
+                "recallWilson95": [0.008224694838897963, 0.10246555563352011]
+            },
+            "Linking_device": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Modals": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Modals_choice": {
+                "annotations": 7,
+                "goldTokens": 9,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2991450484195441]
+            },
+            "Modals_form": {
+                "annotations": 2,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "Modifier": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Neg_form": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "No_diff": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Non_defining": {
+                "annotations": 3,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "Note_structure": {
+                "annotations": 4,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Noun_attribute": {
+                "annotations": 3,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "Noun_number": {
+                "annotations": 25,
+                "goldTokens": 26,
+                "detectedGoldTokens": 2,
+                "recall": 0.07692307692307693,
+                "recallWilson95": [0.0213550884722762, 0.2414155377162906]
+            },
+            "Nouns": {
+                "annotations": 15,
+                "goldTokens": 17,
+                "detectedGoldTokens": 1,
+                "recall": 0.058823529411764705,
+                "recallWilson95": [0.010460400984997592, 0.26982030637575405]
+            },
+            "Num_choice": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Num_form": {
+                "annotations": 8,
+                "goldTokens": 8,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.32440756488388023]
+            },
+            "Number": {
+                "annotations": 41,
+                "goldTokens": 44,
+                "detectedGoldTokens": 5,
+                "recall": 0.11363636363636363,
+                "recallWilson95": [0.04952780601092492, 0.23979152416608285]
+            },
+            "Numerical": {
+                "annotations": 3,
+                "goldTokens": 7,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.35433043506668743]
+            },
+            "Often_confused": {
+                "annotations": 19,
+                "goldTokens": 21,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.154639018924847]
+            },
+            "Person": {
+                "annotations": 13,
+                "goldTokens": 21,
+                "detectedGoldTokens": 4,
+                "recall": 0.19047619047619047,
+                "recallWilson95": [0.07667565052761793, 0.40000564690204926]
+            },
+            "Personal": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Possessive": {
+                "annotations": 15,
+                "goldTokens": 25,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.3877787807814457e-17, 0.13319225093904846]
+            },
+            "Prefix": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Prepositional_adjective": {
+                "annotations": 2,
+                "goldTokens": 3,
+                "detectedGoldTokens": 1,
+                "recall": 0.3333333333333333,
+                "recallWilson95": [0.06149194472039621, 0.7923403991979522]
+            },
+            "Prepositional_adv": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Prepositional_noun": {
+                "annotations": 7,
+                "goldTokens": 11,
+                "detectedGoldTokens": 1,
+                "recall": 0.09090909090909091,
+                "recallWilson95": [0.016232172885884855, 0.37735843645159567]
+            },
+            "Prepositional_verb": {
+                "annotations": 17,
+                "goldTokens": 41,
+                "detectedGoldTokens": 2,
+                "recall": 0.04878048780487805,
+                "recallWilson95": [0.013480945365169042, 0.16138978870370846]
+            },
+            "Prepositions": {
+                "annotations": 108,
+                "goldTokens": 138,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.734723475976807e-18, 0.027082764465572957]
+            },
+            "Presentation": {
+                "annotations": 1,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Pronouns": {
+                "annotations": 18,
+                "goldTokens": 22,
+                "detectedGoldTokens": 1,
+                "recall": 0.045454545454545456,
+                "recallWilson95": [0.00806942762126385, 0.21798045838657332]
+            },
+            "Punctuation": {
+                "annotations": 127,
+                "goldTokens": 229,
+                "detectedGoldTokens": 4,
+                "recall": 0.017467248908296942,
+                "recallWilson95": [0.006813107450934559, 0.044043208604931425]
+            },
+            "Quant_choice": {
+                "annotations": 3,
+                "goldTokens": 5,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.43448246478317476]
+            },
+            "Quantifiers": {
+                "annotations": 6,
+                "goldTokens": 14,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [1.3877787807814457e-17, 0.2153108027376358]
+            },
+            "Redundant": {
+                "annotations": 12,
+                "goldTokens": 64,
+                "detectedGoldTokens": 2,
+                "recall": 0.03125,
+                "recallWilson95": [0.008612138346171874, 0.10697291770958313]
+            },
+            "Redundant_comp": {
+                "annotations": 35,
+                "goldTokens": 113,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.03287753216595198]
+            },
+            "Redundant_ref": {
+                "annotations": 5,
+                "goldTokens": 5,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.43448246478317476]
+            },
+            "Ref_device": {
+                "annotations": 1,
+                "goldTokens": 2,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.6576197724933469]
+            },
+            "Reflexive": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Relative_clause": {
+                "annotations": 3,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "Seq_of_tenses": {
+                "annotations": 5,
+                "goldTokens": 9,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2991450484195441]
+            },
+            "Spelling": {
+                "annotations": 137,
+                "goldTokens": 174,
+                "detectedGoldTokens": 53,
+                "recall": 0.3045977011494253,
+                "recallWilson95": [0.24104546588899162, 0.37659149879335546]
+            },
+            "Standard": {
+                "annotations": 22,
+                "goldTokens": 104,
+                "detectedGoldTokens": 1,
+                "recall": 0.009615384615384616,
+                "recallWilson95": [0.0016993728496512567, 0.05246772470794581]
+            },
+            "Suffix": {
+                "annotations": 3,
+                "goldTokens": 3,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [5.551115123125783e-17, 0.5614970317550454]
+            },
+            "suggestion": {
+                "annotations": 133,
+                "goldTokens": 264,
+                "detectedGoldTokens": 5,
+                "recall": 0.01893939393939394,
+                "recallWilson95": [0.008116238165621244, 0.04356156736022253]
+            },
+            "Tautology": {
+                "annotations": 8,
+                "goldTokens": 19,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.16817922405261626]
+            },
+            "Tense": {
+                "annotations": 6,
+                "goldTokens": 9,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2991450484195441]
+            },
+            "Tense_choice": {
+                "annotations": 93,
+                "goldTokens": 151,
+                "detectedGoldTokens": 6,
+                "recall": 0.039735099337748346,
+                "recallWilson95": [0.018336067205401298, 0.08397153788529008]
+            },
+            "Tense_form": {
+                "annotations": 16,
+                "goldTokens": 24,
+                "detectedGoldTokens": 4,
+                "recall": 0.16666666666666666,
+                "recallWilson95": [0.06678676328632951, 0.3585307064969906]
+            },
+            "that_clause": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Title_structure": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Trans_phrasal": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Trans_prep": {
+                "annotations": 6,
+                "goldTokens": 21,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.154639018924847]
+            },
+            "Transitive": {
+                "annotations": 10,
+                "goldTokens": 21,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.154639018924847]
+            },
+            "Verb_Bare_Inf": {
+                "annotations": 1,
+                "goldTokens": 1,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.7934506856227626]
+            },
+            "Verb_Gerund": {
+                "annotations": 2,
+                "goldTokens": 10,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.2775327998628892]
+            },
+            "Verb_Inf": {
+                "annotations": 2,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Verb_object_bare": {
+                "annotations": 1,
+                "goldTokens": 4,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.4898908364545973]
+            },
+            "Verb_object_inf": {
+                "annotations": 2,
+                "goldTokens": 6,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [2.7755575615628914e-17, 0.3903342879021653]
+            },
+            "Verb_pattern": {
+                "annotations": 12,
+                "goldTokens": 26,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.1287289218592153]
+            },
+            "Verbs": {
+                "annotations": 4,
+                "goldTokens": 5,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.43448246478317476]
+            },
+            "Vocabulary": {
+                "annotations": 7,
+                "goldTokens": 13,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.22809537235419838]
+            },
+            "Voice": {
+                "annotations": 2,
+                "goldTokens": 3,
+                "detectedGoldTokens": 1,
+                "recall": 0.3333333333333333,
+                "recallWilson95": [0.06149194472039621, 0.7923403991979522]
+            },
+            "Voice_choice": {
+                "annotations": 7,
+                "goldTokens": 16,
+                "detectedGoldTokens": 0,
+                "recall": 0,
+                "recallWilson95": [0, 0.1936076805344365]
+            },
+            "Word_choice": {
+                "annotations": 87,
+                "goldTokens": 200,
+                "detectedGoldTokens": 5,
+                "recall": 0.025,
+                "recallWilson95": [0.010724719651761264, 0.05717834040664198]
+            },
+            "Word_order": {
+                "annotations": 40,
+                "goldTokens": 198,
+                "detectedGoldTokens": 1,
+                "recall": 0.005050505050505051,
+                "recallWilson95": [0.0008920951890526753, 0.028048732205003105]
+            }
+        },
+        "documentClusterBootstrap95": {
+            "precision": {
+                "lower": 0.12128712871287128,
+                "upper": 0.211139896373057
+            },
+            "recall": {
+                "lower": 0.02347762289068232,
+                "upper": 0.04129213483146067
+            },
+            "f0_5": {
+                "lower": 0.06869180277820179,
+                "upper": 0.11215887983997715
+            },
+            "falsePositiveRate": {
+                "lower": 0.0097764115029222,
+                "upper": 0.01427946961969984
+            }
+        },
+        "bootstrap": {
+            "method": "1,000 deterministic document-cluster bootstrap replicates",
+            "seed": "linguorithm-realec-bootstrap-v1",
+            "caveat": "Documents may share authors; writer-cluster intervals cannot be computed."
+        },
+        "sourceSpanIntegrity": true,
+        "patternQualityGates": "Not evaluated: the released evaluation labels errors as binary spans and does not provide pattern-specific valid controls or correction judgments.",
+        "correctionAcceptability": "Not evaluated: annotation surfaces are not adjudicated acceptable corrections and findings are scored as binary detection only."
+    }
+}
