@@ -85,6 +85,9 @@ export default function App() {
     const [practiceSkill, setPracticeSkill] = createSignal<SkillId>();
     const [settings, setSettings] = createSignal(false);
     const [modelsEnabled, setModelsEnabled] = createSignal(true);
+    const [checkAsIType, setCheckAsIType] = createSignal(
+        localStorage.getItem("linguorithm:check-as-i-type") !== "false",
+    );
     const [dictionary, setDictionary] = createSignal<string[]>([]);
     const [assessments, setAssessments] = createSignal<Assessment[]>([]);
     const [assessment, setAssessment] = createSignal<Assessment>();
@@ -108,6 +111,8 @@ export default function App() {
     let latestDocumentSave: Promise<void> = Promise.resolve();
     let documentSaveSequence = 0;
     let timeout: ReturnType<typeof setTimeout> | undefined;
+    let checkTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastAnalyzedText = "";
     let featureEnginePromise: Promise<FeatureEngine> | undefined;
     const bank = createMemo(() => [
         ...(featureEngine()?.exerciseBank ?? []),
@@ -192,6 +197,7 @@ export default function App() {
                 setError(event.data.error);
                 return;
             }
+            if (event.data.report) lastAnalyzedText = event.data.report.text;
             setReport(event.data.report);
             const result = event.data.report,
                 current = doc();
@@ -248,13 +254,13 @@ export default function App() {
         setBusy(false);
         setStatus("Analysis cancelled");
     }
-    function analyze(document = doc()) {
+    function analyze(document = doc(), keepEditing = false) {
         if (!document) return;
         clearTimeout(saveTimer);
         const current =
             document.text === draft() ? document : document.revise(draft(), "Edited essay");
         setDoc(current);
-        setEditing(false);
+        if (!keepEditing) setEditing(false);
         setError("");
         void persist(current).catch(fail);
         if (!worker) startWorker();
@@ -302,6 +308,20 @@ export default function App() {
                 }
             }
         }, 700);
+        clearTimeout(checkTimer);
+        if (checkAsIType() && !loadingFile() && text.trim() && text !== lastAnalyzedText)
+            checkTimer = setTimeout(() => {
+                if (
+                    !checkAsIType() ||
+                    loadingFile() ||
+                    draft() !== text ||
+                    !text.trim() ||
+                    text === lastAnalyzedText
+                )
+                    return;
+                if (busy()) cancel();
+                analyze(doc(), true);
+            }, 700);
     }
     function commitPending(): EssayDocument | undefined {
         clearTimeout(saveTimer);
@@ -314,6 +334,7 @@ export default function App() {
     async function openDocument(document: EssayDocument) {
         const previous = commitPending();
         if (previous) await persist(previous);
+        clearTimeout(checkTimer);
         if (busy()) cancel();
         setDoc(document);
         setDraft(document.text);
@@ -330,6 +351,7 @@ export default function App() {
         const previous = commitPending();
         if (previous) await persist(previous);
         const document = EssayDocument.create(text, title);
+        clearTimeout(checkTimer);
         if (busy()) cancel();
         setDoc(document);
         setDraft(text);
@@ -655,6 +677,7 @@ export default function App() {
         worker?.terminate();
         clearTimeout(saveTimer);
         clearTimeout(timeout);
+        clearTimeout(checkTimer);
     });
     createEffect(() => {
         document.title = `${page()} — Linguorithm`;
@@ -834,6 +857,12 @@ export default function App() {
                             onStyle={(v) => {
                                 setStyle(v);
                                 analyze();
+                            }}
+                            checkAsIType={checkAsIType()}
+                            onCheckAsIType={(value) => {
+                                setCheckAsIType(value);
+                                localStorage.setItem("linguorithm:check-as-i-type", String(value));
+                                if (!value) clearTimeout(checkTimer);
                             }}
                             onIntent={changeWritingIntent}
                             onReviewMode={setReviewMode}

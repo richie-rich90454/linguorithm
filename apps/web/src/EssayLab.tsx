@@ -62,6 +62,7 @@ interface Props {
     editing: boolean;
     style: boolean;
     reviewMode: boolean;
+    checkAsIType: boolean;
     ignoredCount?: number;
     onRestoreIgnored?: () => void;
     documents: readonly EssayDocument[];
@@ -78,6 +79,7 @@ interface Props {
     onHistory: (direction: "undo" | "redo") => void;
     onStyle: (value: boolean) => void;
     onReviewMode: (value: boolean) => void;
+    onCheckAsIType: (value: boolean) => void;
     onOpen: (doc: EssayDocument) => void;
     onNew: () => void;
     onTitle: (title: string) => void;
@@ -486,6 +488,14 @@ export function EssayLab(props: Props) {
                                 onChange={(e) => props.onStyle(e.currentTarget.checked)}
                             />
                             Optional style observations
+                        </label>
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={props.checkAsIType}
+                                onChange={(e) => props.onCheckAsIType(e.currentTarget.checked)}
+                            />
+                            Check as I type
                         </label>
                     </div>
                     <Show when={(props.ignoredCount ?? 0) > 0}>
