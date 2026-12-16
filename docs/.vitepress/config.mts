@@ -67,6 +67,13 @@ export default defineConfig({
                 ],
             },
             {
+                text: "Use it anywhere",
+                items: [
+                    { text: "API and CLI", link: "/api" },
+                    { text: "Browser extension", link: "/extension" },
+                ],
+            },
+            {
                 text: "Engineering",
                 items: [
                     { text: "Engineering specification", link: "/engineering-specification" },

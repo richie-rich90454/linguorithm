@@ -181,6 +181,9 @@ benchmark-v2    Build the developer candidate pool for benchmark v2 adjudication
 benchmark-v2-manifest  Deduplicate, writer-cluster, and split the v2 benchmark
 scorecard       Aggregate the frozen gates into reports/scorecard.json
 audit-default   Summarize the AI-assisted default-surface audit
+ingest-corrections  Prepare license-filtered correction corpora
+api             Run the local CLI (ARGS="analyze <file|->")
+extension       Build the offline browser extension
 No command installs prerequisites implicitly. See docs/quickstart.md.`),
     "social-preview": () => script("render-social-preview.mjs"),
     "docs-dev": () =>
@@ -193,6 +196,10 @@ No command installs prerequisites implicitly. See docs/quickstart.md.`),
     "benchmark-v2": () => tool("tsx", "tsx", ["scripts/build-annotation-pool.mts", ...extra]),
     scorecard: () => script("scorecard.mjs", extra),
     "audit-default": () => script("summarize-default-audit.mjs", extra),
+    "ingest-corrections": () => run(python(), [join(root, "training/ingest_corrections.py"), ...extra]),
+    api: () => tool("tsx", "tsx", ["apps/cli/src/index.ts", ...extra]),
+    extension: () =>
+        tool("vite", "vite", ["build", "--config", "apps/extension/vite.config.ts", ...extra]),
     "benchmark-v2-manifest": async () => {
         if (!existsSync(join(root, ".cache/datasets/realec/benchmark.json")))
             throw new Error(
