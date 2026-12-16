@@ -91,6 +91,24 @@ The annotation workflow is in [`tools/annotate`](https://github.com/richie-rich9
 
 `make scorecard` aggregates the frozen gates into `reports/scorecard.json`. The [scorecard](/scorecard) shows the current state: legacy gates, controls, offline proof, parity, and the v2 split freeze pass; the three v2 accuracy gates remain pending.
 
+## v2 development baseline
+
+The frozen production build was run once on the v2 development split: 180 documents and 58,852 tokens, of which 4,140 carry an annotation.
+
+| Metric                              |                 Value |
+| ----------------------------------- | --------------------: |
+| True positives                      |                   135 |
+| False positives                     |                   621 |
+| Missed annotations                  |                 4,005 |
+| Precision                           |                17.86% |
+| Recall                              |                 3.26% |
+| Total token error                   |                 7.86% |
+| False-positive rate                 |                1.135% |
+| Default-surface precision           | 36.0% (18 TP / 32 FP) |
+| Default-surface false-positive rate |               0.0585% |
+
+This is a baseline on a cleaner, deduplicated split, not a pass. The v2 test split remains sealed for a frozen candidate.
+
 ## Predeclared gates
 
 These thresholds are published before the v2 result exists. None are met by the current build.

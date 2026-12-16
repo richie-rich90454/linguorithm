@@ -9,6 +9,7 @@ scores the development split once. The fixed test split is never opened.
 import argparse
 import json
 import math
+import os
 import random
 import sys
 import unicodedata
@@ -23,6 +24,7 @@ sys.path.insert(0, str(ROOT / "training"))
 from predicted_syntax import PredictedSyntaxFeatures
 
 BENCHMARK = ROOT / ".cache/datasets/realec/benchmark.json"
+V2_MANIFEST = ROOT / ".cache/datasets/realec/v2/manifest.json"
 MODEL_DIR = ROOT / "models/generated/ewt-1"
 OUTPUT = ROOT / ".cache/datasets/realec/context-model"
 SEED = 20261027
@@ -149,7 +151,25 @@ def char_features(word):
 
 def read_data():
     benchmark = json.loads(BENCHMARK.read_text(encoding="utf-8"))
-    return [d for d in benchmark["documents"] if d["split"] in {"train", "development"}]
+    documents = [
+        d for d in benchmark["documents"] if d["split"] in {"train", "development"}
+    ]
+    if os.environ.get("REALEC_V2") == "1":
+        # The sealed v2 benchmark reassigns documents into deduplicated,
+        # writer-proxy-separated splits, so the assignment must come from its
+        # manifest rather than the legacy split field.
+        manifest = json.loads(V2_MANIFEST.read_text(encoding="utf-8"))
+        assignment = {
+            document["id"]: name
+            for name in ("train", "development")
+            for document in manifest["documents"][name]
+        }
+        documents = [
+            {**document, "split": assignment[document["id"]]}
+            for document in documents
+            if document["id"] in assignment
+        ]
+    return documents
 
 
 def extract_rows(documents, predictor, vocabulary):

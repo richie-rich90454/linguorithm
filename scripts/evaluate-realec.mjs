@@ -25,10 +25,27 @@ if (
     throw new Error(
         "Rule samples require REALEC_SPLIT=development, REALEC_SAMPLE_RULE, and REALEC_SAMPLE_LIMIT from 1 to 100.",
     );
-const reportPath =
-    split === "test"
-        ? "reports/realec-independent-evaluation.json"
-        : ".cache/datasets/realec/development-evaluation.json";
+// The sealed v2 benchmark reassigns documents into deduplicated,
+// writer-proxy-separated splits. REALEC_V2=1 evaluates those splits instead of
+// the legacy ones and never overwrites the frozen legacy report.
+const v2 = process.env.REALEC_V2 === "1";
+const v2ManifestPath = ".cache/datasets/realec/v2/manifest.json";
+if (v2 && !existsSync(v2ManifestPath))
+    throw new Error("Run make benchmark-v2-manifest before evaluating the v2 splits.");
+const v2Documents = v2
+    ? new Set(
+          JSON.parse(readFileSync(v2ManifestPath, "utf8")).documents[split].map(
+              (document) => document.id,
+          ),
+      )
+    : undefined;
+const reportPath = v2
+    ? split === "test"
+        ? "reports/realec-v2-evaluation.json"
+        : ".cache/datasets/realec/v2-development-evaluation.json"
+    : split === "test"
+      ? "reports/realec-independent-evaluation.json"
+      : ".cache/datasets/realec/development-evaluation.json";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const wilson = (successes, total) => {
@@ -376,7 +393,9 @@ if (
     hash(dataBytes) !== manifest.preparedDataSha256
 )
     throw new Error("REALEC benchmark provenance does not match its pinned manifest.");
-const documents = dataset.documents.filter((document) => document.split === split);
+const documents = dataset.documents.filter((document) =>
+    v2Documents ? v2Documents.has(document.id) : document.split === split,
+);
 if (documents.length < 50 || documents.some((document) => !document.text || !document.id))
     throw new Error(`The fixed REALEC ${split} split is incomplete.`);
 
