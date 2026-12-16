@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "Linguorithm",
+    "version": "0.1.0",
+    "description": "Offline grammar and writing checks in any text field. Your text never leaves the page.",
+    "permissions": ["activeTab", "scripting", "storage"],
+    "action": {
+        "default_title": "Check writing with Linguorithm",
+        "default_icon": {
+            "192": "icons/icon-192.png",
+            "512": "icons/icon-512.png"
+        }
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "icons": {
+        "192": "icons/icon-192.png",
+        "512": "icons/icon-512.png"
+    }
+}
