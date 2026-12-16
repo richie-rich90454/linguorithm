@@ -82,8 +82,8 @@ The v2 tooling is built; the labels are not collected yet.
 | v2 tokens | 281,820 / 58,862 / 57,956 |
 | Writer proxy | 1,152 clusters at 0.985; largest cluster 5; 1,107 singletons |
 | Recall probe | 200 development sentences across 180 documents |
-| Candidate pool | 572 items: 124 findings, 248 matched controls, 200 probes |
-| Annotations collected | 0 of 572 |
+| Candidate pool | 402 items: 68 findings, 134 matched controls, 200 probes, built from the 180 v2 development documents |
+| Annotations collected | 0 of 402 |
 
 Writer identity is unavailable in REALEC, so clusters are a proxy from function-word profiles and sentence statistics. “Cluster never split” holds only within that proxy's accuracy. Paraphrase reuse and copies shorter than five words survive deduplication.
 

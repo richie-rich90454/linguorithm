@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPipeline } from "../packages/engine/src/pipeline";
@@ -399,7 +399,22 @@ function summarize(
 }
 
 const benchmark = JSON.parse(readFileSync(benchmarkPath, "utf8")) as Benchmark;
-const documents = benchmark.documents.filter((document) => document.split === "development");
+// The sealed v2 manifest is the benchmark of record. When it exists, the pool
+// must come from its development split so annotations land inside v2 rather
+// than on documents v2 already dropped as near-duplicates.
+const manifestPath = resolve(root, ".cache/datasets/realec/v2/manifest.json");
+const v2Development = existsSync(manifestPath)
+    ? new Set(
+          (
+              JSON.parse(readFileSync(manifestPath, "utf8")) as {
+                  documents: Record<string, { id: string }[]>;
+              }
+          ).documents.development.map((document) => document.id),
+      )
+    : undefined;
+const documents = benchmark.documents.filter((document) =>
+    v2Development ? v2Development.has(document.id) : document.split === "development",
+);
 const built = buildPool(documents);
 const pool = {
     format: POOL_FORMAT,
