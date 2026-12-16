@@ -287,6 +287,13 @@ function scoreDocument(document, report, includeRuleTriage) {
     return {
         counts,
         defaultCounts,
+        ...(process.env.REALEC_DUMP_TOKENS === "1"
+            ? {
+                  tokenSpans: tokens.map((token) => [token.start, token.end]),
+                  goldFlags: gold,
+                  predictedFlags: predicted,
+              }
+            : {}),
         tokenCount: tokens.length,
         goldErrorTokens: gold.filter(Boolean).length,
         annotationLabelRecall,
@@ -508,6 +515,21 @@ if (sampleRule && sampleLimit) {
         `${JSON.stringify({ split, ruleId: sampleRule, samples }, null, 2)}\n`,
     );
     console.log(JSON.stringify({ ruleSamplesPath: samplePath, sampleCount: samples.length }));
+}
+if (split === "development" && process.env.REALEC_DUMP_TOKENS === "1") {
+    const path = ".cache/datasets/realec/dev-token-predictions.json";
+    writeFileSync(
+        resolve(path),
+        `${JSON.stringify(
+            scoredDocuments.map((document) => ({
+                id: document.id,
+                tokenSpans: document.tokenSpans,
+                goldFlags: document.goldFlags,
+                predictedFlags: document.predictedFlags,
+            })),
+        )}\n`,
+    );
+    console.log(JSON.stringify({ tokenDumpPath: path, documents: scoredDocuments.length }));
 }
 if (split === "development" && process.env.REALEC_DUMP_DEFAULT === "1") {
     const items = [];
