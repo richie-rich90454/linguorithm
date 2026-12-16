@@ -30,14 +30,16 @@ This is what a learner sees after review-only possible issues and optional style
 
 An AI-assisted audit of the 84 development findings judged 64 real errors and 20 false positives (76.2%), with 41 real errors unannotated by the corpus. The test findings were not audited.
 
-## Pending gates
+## Measured v2 targets
 
-These cannot pass until the v2 labels are collected and adjudicated. No v2 accuracy claim is made.
+These are the one sealed v2 test run of the frozen production build. They fail.
 
-| Gate                     | Target                            | Current      |
+| Gate                     | Target                            | Measured     |
 | ------------------------ | --------------------------------- | ------------ |
-| v2 precision at emission | ≥ 60%, Wilson lower bound ≥ 55%   | not measured |
-| v2 objective recall      | ≥ 25%                             | not measured |
+| v2 precision at emission | ≥ 60%, Wilson lower bound ≥ 55%   | 16.39%       |
+| v2 objective recall      | ≥ 25%                             | 3.19%        |
+| v2 total token error     | ≤ 4%                              | 7.76%        |
+| v2 false-positive rate   | < 0.5%                            | 1.201%       |
 | v2 calibration           | expected calibration error ≤ 0.05 | not measured |
 
 ## How a gate passes
