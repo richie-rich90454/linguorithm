@@ -15,6 +15,10 @@ Changes are recorded here before a tagged release is published.
 - A VitePress documentation site with a light theme matching the application and a base-aware GitHub Pages mount.
 - A 107-case valid-English control suite, a verifiable offline proof, and a frozen-gate scorecard.
 - Benchmark-v2 tooling: near-duplicate removal, writer-proxy splits, recall probes, a matched-control annotation pool, and an offline adjudication app.
+- A stable local API (`analyzeText`, `summarize`, `toJson`) and a CLI with human and JSON output.
+- An offline Manifest V3 browser extension that checks any text field with activeTab-only permissions.
+- Real-time checking in the editor with a persisted toggle, debouncing, and stale-result guards.
+- A license-aware correction-corpus ingest with hash pinning and origin-separated splits.
 - Default-surface metrics, an AI-assisted audit of the default findings, and a reproducible audit summary.
 - Unambiguous missing-space findings now appear on the default surface; valid Commonwealth spellings are never segmented as missing spaces.
 

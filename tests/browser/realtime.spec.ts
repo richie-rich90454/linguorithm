@@ -14,7 +14,9 @@ test("typing refreshes findings without pressing Analyze", async ({ page }) => {
     await page.getByLabel("Essay text").fill("She has wrote a detailed report.");
     await expect(verbFinding(page)).toBeVisible({ timeout: 30_000 });
     await page.getByRole("button", { name: "Reading view" }).click();
-    await expect(page.getByLabel("Annotated essay")).toContainText("She has wrote a detailed report.");
+    await expect(page.getByLabel("Annotated essay")).toContainText(
+        "She has wrote a detailed report.",
+    );
 });
 
 test("rapid typing settles on the latest text without stale findings", async ({ page }) => {
@@ -32,7 +34,9 @@ test("rapid typing settles on the latest text without stale findings", async ({ 
     await expect(verbFinding(page)).toBeVisible({ timeout: 30_000 });
     await expect(verbFinding(page)).toHaveCount(1);
     await page.getByRole("button", { name: "Reading view" }).click();
-    await expect(page.getByLabel("Annotated essay")).toContainText("She has wrote a detailed report.");
+    await expect(page.getByLabel("Annotated essay")).toContainText(
+        "She has wrote a detailed report.",
+    );
 });
 
 test("turning off Check as I type restores manual-only behavior and persists", async ({ page }) => {

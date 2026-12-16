@@ -8,11 +8,12 @@ import {
     type WritingIntent,
 } from "../../../packages/engine/src/index.ts";
 
-const VERSION = (
-    JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
-        version?: string;
-    }
-).version ?? "0.0.0";
+const VERSION =
+    (
+        JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+            version?: string;
+        }
+    ).version ?? "0.0.0";
 
 const USAGE = `linguorithm - local grammar analysis
 
@@ -57,9 +58,7 @@ function summaryLine(report: AnalysisReport): string {
 
 function printFindings(report: AnalysisReport): void {
     for (const d of report.diagnostics)
-        console.log(
-            `${lineCol(report.text, d.start)} ${d.category} ${d.certainty} ${d.title}`,
-        );
+        console.log(`${lineCol(report.text, d.start)} ${d.category} ${d.certainty} ${d.title}`);
     console.log(summaryLine(report));
 }
 

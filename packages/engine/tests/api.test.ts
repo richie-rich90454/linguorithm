@@ -7,13 +7,7 @@ describe("public analysis API", () => {
     it("emits the versioned stable JSON schema", () => {
         const parsed = JSON.parse(toJson(analyzeText(ERROR_TEXT)));
         expect(parsed.schema).toBe("linguorithm-analysis-v1");
-        expect(Object.keys(parsed)).toEqual([
-            "schema",
-            "text",
-            "revision",
-            "findings",
-            "summary",
-        ]);
+        expect(Object.keys(parsed)).toEqual(["schema", "text", "revision", "findings", "summary"]);
         expect(parsed.text).toBe(ERROR_TEXT);
         expect(parsed.revision).toBe(0);
         expect(parsed.findings.length).toBeGreaterThan(0);
@@ -29,11 +23,7 @@ describe("public analysis API", () => {
             "evidence",
             "proposals",
         ]);
-        expect(Object.keys(parsed.summary)).toEqual([
-            "findings",
-            "byCategory",
-            "byCertainty",
-        ]);
+        expect(Object.keys(parsed.summary)).toEqual(["findings", "byCategory", "byCertainty"]);
     });
 
     it("summarizes findings by category and certainty", () => {
@@ -41,9 +31,7 @@ describe("public analysis API", () => {
         const summary = summarize(report);
         expect(summary.findings).toBe(report.diagnostics.length);
         expect(summary.byCategory.Grammar).toBeGreaterThanOrEqual(1);
-        expect(Object.values(summary.byCategory).reduce((a, b) => a + b, 0)).toBe(
-            summary.findings,
-        );
+        expect(Object.values(summary.byCategory).reduce((a, b) => a + b, 0)).toBe(summary.findings);
         expect(Object.values(summary.byCertainty).reduce((a, b) => a + b, 0)).toBe(
             summary.findings,
         );

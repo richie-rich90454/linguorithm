@@ -51,6 +51,7 @@ The preview runs at [127.0.0.1:4317](http://127.0.0.1:4317). A fresh clone needs
 - **Practice deliberately.** Work through seven skills with progressive hints, free-response repairs, and a validated bank of 106 questions.
 - **Learn from your materials.** Import TXT, Markdown, inert HTML, DOCX, PPTX, XLSX, and text-based PDF while retaining source structure and question provenance.
 - **Track your work.** Review pre/post/delayed/transfer assessment records, export CSV, and back up or restore local data.
+- **Use it anywhere.** Check as you type in the editor, run the CLI or the `analyzeText` API, or load the offline browser extension over any text field.
 
 Goal-map entries distinguish unvalidated rule coverage from goals without a detector. Assessment records support reflection; they do not establish a measured learning benefit. Read the [writing progression and source mapping](docs/writing-progression.md) for scope and limitations.
 

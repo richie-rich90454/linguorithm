@@ -196,7 +196,8 @@ No command installs prerequisites implicitly. See docs/quickstart.md.`),
     "benchmark-v2": () => tool("tsx", "tsx", ["scripts/build-annotation-pool.mts", ...extra]),
     scorecard: () => script("scorecard.mjs", extra),
     "audit-default": () => script("summarize-default-audit.mjs", extra),
-    "ingest-corrections": () => run(python(), [join(root, "training/ingest_corrections.py"), ...extra]),
+    "ingest-corrections": () =>
+        run(python(), [join(root, "training/ingest_corrections.py"), ...extra]),
     api: () => tool("tsx", "tsx", ["apps/cli/src/index.ts", ...extra]),
     extension: () =>
         tool("vite", "vite", ["build", "--config", "apps/extension/vite.config.ts", ...extra]),

@@ -1,64 +1,62 @@
 {
-  "id": "correction-corpora-ingest-v1",
-  "description": "License-aware ingest of English correction corpora for grammar training.",
-  "licensePolicy": {
-    "repoAllowed": [
-      "0BSD",
-      "BSD-2-Clause",
-      "BSD-3-Clause",
-      "MIT",
-      "CC0-1.0",
-      "Unlicense",
-      "CC-BY-3.0",
-      "CC-BY-4.0"
-    ],
-    "sourceAllowed": [
-      "CC-BY-SA-3.0"
-    ],
-    "note": "GitHub Typo Corpus text keeps each repository's license, so only repositories with an allowed SPDX license contribute. Unknown repository licenses are dropped. WikEd is an optional CC BY-SA 3.0 source."
-  },
-  "limits": {
-    "maxEditTokens": 5,
-    "maxRecordsPerOrigin": 500,
-    "devPercent": 10,
-    "seed": "linguorithm-corrections-origin-split-v1"
-  },
-  "repoLicenses": {},
-  "sources": {
-    "github-typo-corpus": {
-      "name": "GitHub Typo Corpus",
-      "version": "1.0.0",
-      "url": "https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz",
-      "mirrors": [
-        "https://web.archive.org/web/20260217103607/https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz"
-      ],
-      "archiveFile": "github-typo-corpus.v1.0.0.jsonl.gz",
-      "sha256": null,
-      "archiveBytes": null,
-      "publishedSha256": "98219d275a49ad28fca832891876c255581b890d893b6d9c974ceb454ba2909d",
-      "publishedSha256Note": "Reported by third-party package metadata; unverified here, so it is not used for verification.",
-      "license": "per-repository; filtered by licensePolicy.repoAllowed",
-      "attribution": "Hagiwara & Mita, GitHub Typo Corpus, LREC 2020; text copyright belongs to the contributing repositories.",
-      "format": "github-typo-corpus",
-      "language": "eng",
-      "status": "unavailable",
-      "unavailableReason": "https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz: HTTP Error 404: Not Found"
+    "id": "correction-corpora-ingest-v1",
+    "description": "License-aware ingest of English correction corpora for grammar training.",
+    "licensePolicy": {
+        "repoAllowed": [
+            "0BSD",
+            "BSD-2-Clause",
+            "BSD-3-Clause",
+            "MIT",
+            "CC0-1.0",
+            "Unlicense",
+            "CC-BY-3.0",
+            "CC-BY-4.0"
+        ],
+        "sourceAllowed": ["CC-BY-SA-3.0"],
+        "note": "GitHub Typo Corpus text keeps each repository's license, so only repositories with an allowed SPDX license contribute. Unknown repository licenses are dropped. WikEd is an optional CC BY-SA 3.0 source."
     },
-    "wiked": {
-      "name": "WikEd Error Corpus",
-      "version": "1.0",
-      "sourcePage": "http://romang.home.amu.edu.pl/wiked/wiked.html",
-      "url": null,
-      "mirrors": [],
-      "archiveFile": "wiked-1.0.txt.gz",
-      "sha256": null,
-      "archiveBytes": null,
-      "license": "CC-BY-SA-3.0",
-      "attribution": "Grundkiewicz & Junczys-Dowmunt, The WikEd Error Corpus, 2014; English Wikipedia contributors.",
-      "format": "wiked",
-      "language": "eng",
-      "status": "unavailable",
-      "unavailableReason": "no public archive URL is configured (source page: http://romang.home.amu.edu.pl/wiked/wiked.html)"
+    "limits": {
+        "maxEditTokens": 5,
+        "maxRecordsPerOrigin": 500,
+        "devPercent": 10,
+        "seed": "linguorithm-corrections-origin-split-v1"
+    },
+    "repoLicenses": {},
+    "sources": {
+        "github-typo-corpus": {
+            "name": "GitHub Typo Corpus",
+            "version": "1.0.0",
+            "url": "https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz",
+            "mirrors": [
+                "https://web.archive.org/web/20260217103607/https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz"
+            ],
+            "archiveFile": "github-typo-corpus.v1.0.0.jsonl.gz",
+            "sha256": null,
+            "archiveBytes": null,
+            "publishedSha256": "98219d275a49ad28fca832891876c255581b890d893b6d9c974ceb454ba2909d",
+            "publishedSha256Note": "Reported by third-party package metadata; unverified here, so it is not used for verification.",
+            "license": "per-repository; filtered by licensePolicy.repoAllowed",
+            "attribution": "Hagiwara & Mita, GitHub Typo Corpus, LREC 2020; text copyright belongs to the contributing repositories.",
+            "format": "github-typo-corpus",
+            "language": "eng",
+            "status": "unavailable",
+            "unavailableReason": "https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz: HTTP Error 404: Not Found"
+        },
+        "wiked": {
+            "name": "WikEd Error Corpus",
+            "version": "1.0",
+            "sourcePage": "http://romang.home.amu.edu.pl/wiked/wiked.html",
+            "url": null,
+            "mirrors": [],
+            "archiveFile": "wiked-1.0.txt.gz",
+            "sha256": null,
+            "archiveBytes": null,
+            "license": "CC-BY-SA-3.0",
+            "attribution": "Grundkiewicz & Junczys-Dowmunt, The WikEd Error Corpus, 2014; English Wikipedia contributors.",
+            "format": "wiked",
+            "language": "eng",
+            "status": "unavailable",
+            "unavailableReason": "no public archive URL is configured (source page: http://romang.home.amu.edu.pl/wiked/wiked.html)"
+        }
     }
-  }
 }
