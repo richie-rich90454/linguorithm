@@ -1,0 +1,12 @@
+{
+    "name": "@grammar/cli",
+    "version": "0.2.0",
+    "private": true,
+    "type": "module",
+    "bin": {
+        "linguorithm": "./bin/linguorithm.mjs"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    }
+}
