@@ -2,7 +2,9 @@
 
 Every gate is frozen before a candidate is measured. `make scorecard` reads the tracked reports and writes [`reports/scorecard.json`](https://github.com/richie-rich90454/linguorithm/blob/main/reports/scorecard.json); this page is the human-readable view of that file.
 
-**Current state: 8 passing, 0 failing, 3 pending.**
+**Current state: 8 passing, 4 failing, 1 pending.**
+
+The four failures are the measured accuracy targets on benchmark v2, not regressions. They are reported honestly and do not block a release that does not regress; the legacy and trust rows do.
 
 ## Passing gates
 

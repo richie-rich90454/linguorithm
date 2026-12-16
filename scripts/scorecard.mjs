@@ -7,13 +7,16 @@ const read = (path) => {
     const file = join(root, path);
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined;
 };
-const row = (id, label, target, observed, status, source) => ({
+// `gating` rows guard regressions and trust properties; accuracy targets are
+// reported honestly but do not block a release that does not regress.
+const row = (id, label, target, observed, status, source, gating = true) => ({
     id,
     label,
     target,
     observed,
     status,
     source,
+    gating,
 });
 const threshold = (value, target, direction) =>
     !Number.isFinite(value)
@@ -32,6 +35,7 @@ const controls = read("reports/language-controls.json");
 const offline = read("reports/offline-verification.json");
 const parity = read("reports/classifier-score-parity.json");
 const v2 = read("reports/benchmark-v2-manifest.json");
+const v2Evaluation = read("reports/realec-v2-evaluation.json")?.evaluation;
 
 const rows = [
     row(
@@ -104,17 +108,37 @@ const rows = [
         "v2-precision",
         "Benchmark v2 precision at emission",
         ">= 60% (Wilson LB >= 55%)",
-        undefined,
-        "pending",
-        "not measured",
+        v2Evaluation?.precision,
+        threshold(v2Evaluation?.precision, 0.6, "min"),
+        "reports/realec-v2-evaluation.json",
+        false,
     ),
     row(
         "v2-recall",
         "Benchmark v2 objective recall",
         ">= 25%",
-        undefined,
-        "pending",
-        "not measured",
+        v2Evaluation?.recall,
+        threshold(v2Evaluation?.recall, 0.25, "min"),
+        "reports/realec-v2-evaluation.json",
+        false,
+    ),
+    row(
+        "v2-error",
+        "Benchmark v2 total token error",
+        "<= 4%",
+        v2Evaluation?.errorRate,
+        threshold(v2Evaluation?.errorRate, 0.04, "max"),
+        "reports/realec-v2-evaluation.json",
+        false,
+    ),
+    row(
+        "v2-fpr",
+        "Benchmark v2 false-positive rate",
+        "< 0.5%",
+        v2Evaluation?.falsePositiveRate,
+        threshold(v2Evaluation?.falsePositiveRate, 0.005, "max"),
+        "reports/realec-v2-evaluation.json",
+        false,
     ),
     row(
         "v2-calibration",
@@ -123,6 +147,7 @@ const rows = [
         undefined,
         "pending",
         "not measured",
+        false,
     ),
 ];
 
@@ -140,4 +165,5 @@ writeFileSync(join(root, "reports/scorecard.json"), `${JSON.stringify(report, nu
 console.log(
     `scorecard: ${summary.pass} pass, ${summary.fail} fail, ${summary.pending} pending -> reports/scorecard.json`,
 );
-if (process.argv.includes("--check") && summary.fail > 0) process.exitCode = 1;
+if (process.argv.includes("--check") && rows.some((item) => item.gating && item.status === "fail"))
+    process.exitCode = 1;

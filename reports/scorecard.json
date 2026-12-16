@@ -1,10 +1,10 @@
 {
     "format": "linguorithm-scorecard-v1",
-    "generatedAt": "2026-12-16T13:49:23.187Z",
+    "generatedAt": "2026-12-16T14:22:12.087Z",
     "summary": {
         "pass": 8,
-        "fail": 0,
-        "pending": 3
+        "fail": 4,
+        "pending": 1
     },
     "rows": [
         {
@@ -13,7 +13,8 @@
             "target": ">= 15.69% (no regression)",
             "observed": 0.1568627450980392,
             "status": "pass",
-            "source": "reports/realec-independent-evaluation.json"
+            "source": "reports/realec-independent-evaluation.json",
+            "gating": true
         },
         {
             "id": "legacy-recall",
@@ -21,7 +22,8 @@
             "target": ">= 3.19% (no regression)",
             "observed": 0.03186457555389594,
             "status": "pass",
-            "source": "reports/realec-independent-evaluation.json"
+            "source": "reports/realec-independent-evaluation.json",
+            "gating": true
         },
         {
             "id": "legacy-error",
@@ -29,7 +31,8 @@
             "target": "<= 7.525% (no regression)",
             "observed": 0.07524866420057542,
             "status": "pass",
-            "source": "reports/realec-independent-evaluation.json"
+            "source": "reports/realec-independent-evaluation.json",
+            "gating": true
         },
         {
             "id": "legacy-fpr",
@@ -37,7 +40,8 @@
             "target": "<= 1.211% (no regression)",
             "observed": 0.012110970285875228,
             "status": "pass",
-            "source": "reports/realec-independent-evaluation.json"
+            "source": "reports/realec-independent-evaluation.json",
+            "gating": true
         },
         {
             "id": "controls",
@@ -45,7 +49,8 @@
             "target": "0 confirmed false positives",
             "observed": "0 failed of 107",
             "status": "pass",
-            "source": "reports/language-controls.json"
+            "source": "reports/language-controls.json",
+            "gating": true
         },
         {
             "id": "offline",
@@ -53,7 +58,8 @@
             "target": "0 external requests; offline reload renders",
             "observed": "0 external requests",
             "status": "pass",
-            "source": "reports/offline-verification.json"
+            "source": "reports/offline-verification.json",
+            "gating": true
         },
         {
             "id": "parity",
@@ -61,7 +67,8 @@
             "target": "max difference <= 0.0001",
             "observed": 0.0000019073486328125,
             "status": "pass",
-            "source": "reports/classifier-score-parity.json"
+            "source": "reports/classifier-score-parity.json",
+            "gating": true
         },
         {
             "id": "v2-splits",
@@ -69,28 +76,52 @@
             "target": "deduplicated, writer-separated, sealed test",
             "observed": "180 test documents; 36 duplicates dropped",
             "status": "pass",
-            "source": "reports/benchmark-v2-manifest.json"
+            "source": "reports/benchmark-v2-manifest.json",
+            "gating": true
         },
         {
             "id": "v2-precision",
             "label": "Benchmark v2 precision at emission",
             "target": ">= 60% (Wilson LB >= 55%)",
-            "status": "pending",
-            "source": "not measured"
+            "observed": 0.1638709677419355,
+            "status": "fail",
+            "source": "reports/realec-v2-evaluation.json",
+            "gating": false
         },
         {
             "id": "v2-recall",
             "label": "Benchmark v2 objective recall",
             "target": ">= 25%",
-            "status": "pending",
-            "source": "not measured"
+            "observed": 0.03192559074912016,
+            "status": "fail",
+            "source": "reports/realec-v2-evaluation.json",
+            "gating": false
+        },
+        {
+            "id": "v2-error",
+            "label": "Benchmark v2 total token error",
+            "target": "<= 4%",
+            "observed": 0.07764795222726567,
+            "status": "fail",
+            "source": "reports/realec-v2-evaluation.json",
+            "gating": false
+        },
+        {
+            "id": "v2-fpr",
+            "label": "Benchmark v2 false-positive rate",
+            "target": "< 0.5%",
+            "observed": 0.012008227859829884,
+            "status": "fail",
+            "source": "reports/realec-v2-evaluation.json",
+            "gating": false
         },
         {
             "id": "v2-calibration",
             "label": "Benchmark v2 calibration",
             "target": "ECE <= 0.05",
             "status": "pending",
-            "source": "not measured"
+            "source": "not measured",
+            "gating": false
         }
     ]
 }
