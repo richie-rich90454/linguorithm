@@ -40,6 +40,8 @@ jobs:
                   make build
                   make bundle
                   make validate-models
+            - name: Build the browser extension
+              run: make extension
             - name: Build the documentation site
               env:
                   DOCS_BASE: /linguorithm/docs/

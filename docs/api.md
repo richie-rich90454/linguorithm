@@ -49,6 +49,8 @@ linguorithm analyze draft.md || echo "Review the findings above"
 
 `--json` prints the same `linguorithm-analysis-v1` document as `toJson`, so API and CLI consumers share one schema.
 
-## Privacy
+## Privacy and model scope
 
-Both surfaces use the same in-process pipeline as the web application. Nothing is sent anywhere, and there is no configuration that could enable a remote call.
+Both surfaces use the same deterministic pipeline code as the web application, and nothing is sent anywhere; there is no configuration that could enable a remote call.
+
+The API and CLI run the lexical tagger and parser in-process. The web application additionally loads the shipped ONNX syntax models in a browser worker, so a finding can differ between the two. The browser path is the production path and the one measured by the [benchmark](/benchmark).

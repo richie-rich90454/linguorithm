@@ -308,6 +308,7 @@ No command installs prerequisites implicitly. See docs/quickstart.md.`),
         );
         await tasks["validate-models"]();
         await tasks.bundle();
+        await tasks.extension();
         await tasks.browser();
         await tasks.controls();
         await tasks["verify-offline"]();

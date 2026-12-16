@@ -29,6 +29,7 @@ jobs:
             - run: make bundle
             - run: make docs-build
             - run: make controls
+            - run: make extension
             - run: make install-browsers ARGS="--with-deps chromium firefox webkit"
             - run: make browser
             - run: make verify-offline
