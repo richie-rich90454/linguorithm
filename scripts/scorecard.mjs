@@ -136,7 +136,7 @@ const report = {
     summary,
     rows,
 };
-writeFileSync(join(root, "reports/scorecard.json"), `${JSON.stringify(report, null, 2)}\n`, "utf8");
+writeFileSync(join(root, "reports/scorecard.json"), `${JSON.stringify(report, null, 4)}\n`, "utf8");
 console.log(
     `scorecard: ${summary.pass} pass, ${summary.fail} fail, ${summary.pending} pending -> reports/scorecard.json`,
 );

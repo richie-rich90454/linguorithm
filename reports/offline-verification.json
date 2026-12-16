@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-16T13:22:26.470Z",
+    "generatedAt": "2026-12-16T13:48:23.424Z",
     "appOrigin": "http://127.0.0.1:4318",
     "requests": [
         "http://127.0.0.1:4318/",
@@ -10,10 +10,12 @@
         "http://127.0.0.1:4318/icon.svg",
         "http://127.0.0.1:4318/assets/noto-sans-latin-wght-normal-BYSzYMf3.woff2",
         "http://127.0.0.1:4318/assets/analysis.worker-BWSlBL16.js",
-        "http://127.0.0.1:4318/assets/analysis.worker-BWSlBL16.js",
         "http://127.0.0.1:4318/models/registry.json",
         "http://127.0.0.1:4318/models/tagger-manifest.json?sha256=5cbd3f873eb61f6c079e3b7b1be3841f352a9227c4417760ed4cb3d7d4c9a212",
         "http://127.0.0.1:4318/models/parser-manifest.json?sha256=565ad67828553097047853003a9ad6fcb26b6cdd65b130d9f99507d217e0c7fa",
+        "http://127.0.0.1:4318/models/lexicon.json?sha256=8f378aa80e3890809c046ab55d02b6f2fafa0025fc32c5e98f7baf233e7becde",
+        "http://127.0.0.1:4318/assets/analysis.worker-BWSlBL16.js",
+        "http://127.0.0.1:4318/models/registry.json",
         "http://127.0.0.1:4318/models/lexicon.json?sha256=8f378aa80e3890809c046ab55d02b6f2fafa0025fc32c5e98f7baf233e7becde",
         "http://127.0.0.1:4318/assets/ort.wasm.bundle.min-CTjDfixL.js",
         "http://127.0.0.1:4318/models/weights/tagger.onnx?sha256=5ab892928bc522f0fb824839652ae6e269f5b600cd9d075b19527ae5b5d595f7",
