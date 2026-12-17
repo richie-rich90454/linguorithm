@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Independent correction verifier · 2026-12-17 · no training signal
+
+`scripts/build-correction-dataset.mts` builds verification examples from clean v2 sentences mutated by the verified operators (1,200 train, 400 development) and labels every engine proposal by exact restoration. Of 513 train proposals, 494 restore the source; of 177 development proposals, 171. Only 19 and 6 are incorrect. The engine therefore abstains instead of mis-correcting: the failure mode is non-detection, not invalid correction. A verifier cannot be trained or validated on that imbalance, so none was built; the earlier learned edit verifier was separately rejected. The builder is kept as reusable evaluation tooling.
+
 ## Neural-agreement narrowing · 2026-12-17 · rejected
 
 `neural-agreement` produced 132 diagnostics on v2 development, 109 without gold overlap. Most are relative-clause agreement ("tourists that visit", "events that have happened"), where the verb agrees with the antecedent. Antecedent-aware abstention was implemented: when the subject is a relative pronoun, find the nearest preceding noun and abstain only if its number matches the verb's. Engine tests and 107/107 controls passed. On v2 development it cut the rule's diagnostics from 132 to 114 and unannotated tokens from 109 to 93, but gold-overlapping findings fell from 23 to 21. Aggregate: TP 133→131, FP 583→567, precision 18.57%→18.77%, total error 7.799%→7.776%, FPR 1.066%→1.036%, but recall 3.21%→3.16%. The no-regression gate is symmetric and rejects a recall loss, so the change was reverted.
