@@ -1,299 +1,587 @@
 {
-    "format": "linguorithm-correction-evaluation-v1",
-    "generatedAt": "2026-12-17T12:19:45.984Z",
-    "method": "Each mutation operator is applied to every authored valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity is exact string restoration; meaning preservation is the same exact restoration.",
+    "format": "linguorithm-correction-evaluation-v2",
+    "generatedAt": "2026-12-17T12:31:31.556Z",
+    "method": "Each mutation operator is applied to every authored or control valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity and meaning preservation are exact string restoration. The hybrid path uses the real dictionary and lexicon with a local conservative parse, so advanced rules run without the browser neural model.",
     "sources": 131,
-    "cases": 71,
-    "detected": 49,
-    "topOneRestoresSource": 49,
-    "anyProposalRestoresSource": 49,
-    "operators": {
-        "finite-number": {
-            "cases": 42,
-            "detected": 22,
-            "topOneRestoresSource": 22,
-            "anyProposalRestoresSource": 22,
-            "detectionRate": 0.5238095238095238,
-            "topOneRate": 0.5238095238095238,
-            "anyProposalRate": 0.5238095238095238
+    "paths": {
+        "lexical": {
+            "cases": 71,
+            "detected": 49,
+            "topOneRestoresSource": 49,
+            "anyProposalRestoresSource": 49,
+            "operators": {
+                "finite-number": {
+                    "cases": 42,
+                    "detected": 22,
+                    "topOneRestoresSource": 22,
+                    "anyProposalRestoresSource": 22,
+                    "detectionRate": 0.5238095238095238,
+                    "topOneRate": 0.5238095238095238,
+                    "anyProposalRate": 0.5238095238095238
+                },
+                "modal-base": {
+                    "cases": 5,
+                    "detected": 5,
+                    "topOneRestoresSource": 5,
+                    "anyProposalRestoresSource": 5,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "article-sound": {
+                    "cases": 10,
+                    "detected": 10,
+                    "topOneRestoresSource": 10,
+                    "anyProposalRestoresSource": 10,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "perfect-participle": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "preposition-object": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "introductory-comma": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "clause-boundary": {
+                    "cases": 5,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 0.6,
+                    "topOneRate": 0.6,
+                    "anyProposalRate": 0.6
+                }
+            },
+            "failures": [],
+            "undetected": [
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "They be playing basketball after school when the weather is warm.",
+                    "mutated": "They be playing basketball after school when the weather are warm.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "I been told you already: the deadline is Friday.",
+                    "mutated": "I been told you already: the deadline are Friday.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "What is your good name, sir?",
+                    "mutated": "What are your good name, sir?",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The manager is out of station until Monday.",
+                    "mutated": "The manager are out of station until Monday.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The data are consistent with the earlier findings.",
+                    "mutated": "The data is consistent with the earlier findings.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "clause-boundary",
+                    "ruleId": "comma-splice",
+                    "source": "Recent work (Smith, 2020; Jones et al., 2022) supports this interpretation.",
+                    "mutated": "Recent work (Smith, 2020, Jones et al., 2022) supports this interpretation.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Several species (e.g., the common frog) are sensitive to temperature.",
+                    "mutated": "Several species (e.g., the common frog) is sensitive to temperature.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "“Where are you going?” she asked.",
+                    "mutated": "“Where is you going?” she asked.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "you are the door\nyou are the key",
+                    "mutated": "you is the door\nyou are the key",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "the moon is a coin\nthe river a vein",
+                    "mutated": "the moon are a coin\nthe river a vein",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "clause-boundary",
+                    "ruleId": "comma-splice",
+                    "source": "The first experiment failed; the second succeeded.",
+                    "mutated": "The first experiment failed, the second succeeded.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The data is incomplete, but the trend is clear.",
+                    "mutated": "The data are incomplete, but the trend is clear.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "But that is another story.",
+                    "mutated": "But that are another story.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "There is less water in the reservoir this year.",
+                    "mutated": "There are less water in the reservoir this year.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "None of the answers are correct.",
+                    "mutated": "None of the answers is correct.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Her approach is different from mine.",
+                    "mutated": "Her approach are different from mine.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "There is a book and two pens on the table.",
+                    "mutated": "There are a book and two pens on the table.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The number of applicants is rising.",
+                    "mutated": "The number of applicants are rising.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "A number of applicants are waiting outside.",
+                    "mutated": "A number of applicants is waiting outside.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Ten miles is a long walk.",
+                    "mutated": "Ten miles are a long walk.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Two plus two is four.",
+                    "mutated": "Two plus two are four.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The police are investigating the complaint.",
+                    "mutated": "The police is investigating the complaint.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                }
+            ]
         },
-        "modal-base": {
-            "cases": 5,
-            "detected": 5,
-            "topOneRestoresSource": 5,
-            "anyProposalRestoresSource": 5,
-            "detectionRate": 1,
-            "topOneRate": 1,
-            "anyProposalRate": 1
-        },
-        "article-sound": {
-            "cases": 10,
-            "detected": 10,
-            "topOneRestoresSource": 10,
-            "anyProposalRestoresSource": 10,
-            "detectionRate": 1,
-            "topOneRate": 1,
-            "anyProposalRate": 1
-        },
-        "perfect-participle": {
-            "cases": 3,
-            "detected": 3,
-            "topOneRestoresSource": 3,
-            "anyProposalRestoresSource": 3,
-            "detectionRate": 1,
-            "topOneRate": 1,
-            "anyProposalRate": 1
-        },
-        "preposition-object": {
-            "cases": 3,
-            "detected": 3,
-            "topOneRestoresSource": 3,
-            "anyProposalRestoresSource": 3,
-            "detectionRate": 1,
-            "topOneRate": 1,
-            "anyProposalRate": 1
-        },
-        "introductory-comma": {
-            "cases": 3,
-            "detected": 3,
-            "topOneRestoresSource": 3,
-            "anyProposalRestoresSource": 3,
-            "detectionRate": 1,
-            "topOneRate": 1,
-            "anyProposalRate": 1
-        },
-        "clause-boundary": {
-            "cases": 5,
-            "detected": 3,
-            "topOneRestoresSource": 3,
-            "anyProposalRestoresSource": 3,
-            "detectionRate": 0.6,
-            "topOneRate": 0.6,
-            "anyProposalRate": 0.6
+        "hybrid": {
+            "cases": 71,
+            "detected": 50,
+            "topOneRestoresSource": 50,
+            "anyProposalRestoresSource": 50,
+            "operators": {
+                "finite-number": {
+                    "cases": 42,
+                    "detected": 22,
+                    "topOneRestoresSource": 22,
+                    "anyProposalRestoresSource": 22,
+                    "detectionRate": 0.5238095238095238,
+                    "topOneRate": 0.5238095238095238,
+                    "anyProposalRate": 0.5238095238095238
+                },
+                "modal-base": {
+                    "cases": 5,
+                    "detected": 5,
+                    "topOneRestoresSource": 5,
+                    "anyProposalRestoresSource": 5,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "article-sound": {
+                    "cases": 10,
+                    "detected": 10,
+                    "topOneRestoresSource": 10,
+                    "anyProposalRestoresSource": 10,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "perfect-participle": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "preposition-object": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "introductory-comma": {
+                    "cases": 3,
+                    "detected": 3,
+                    "topOneRestoresSource": 3,
+                    "anyProposalRestoresSource": 3,
+                    "detectionRate": 1,
+                    "topOneRate": 1,
+                    "anyProposalRate": 1
+                },
+                "clause-boundary": {
+                    "cases": 5,
+                    "detected": 4,
+                    "topOneRestoresSource": 4,
+                    "anyProposalRestoresSource": 4,
+                    "detectionRate": 0.8,
+                    "topOneRate": 0.8,
+                    "anyProposalRate": 0.8
+                }
+            },
+            "failures": [],
+            "undetected": [
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "They be playing basketball after school when the weather is warm.",
+                    "mutated": "They be playing basketball after school when the weather are warm.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "I been told you already: the deadline is Friday.",
+                    "mutated": "I been told you already: the deadline are Friday.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "What is your good name, sir?",
+                    "mutated": "What are your good name, sir?",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The manager is out of station until Monday.",
+                    "mutated": "The manager are out of station until Monday.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The data are consistent with the earlier findings.",
+                    "mutated": "The data is consistent with the earlier findings.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "clause-boundary",
+                    "ruleId": "comma-splice",
+                    "source": "Recent work (Smith, 2020; Jones et al., 2022) supports this interpretation.",
+                    "mutated": "Recent work (Smith, 2020, Jones et al., 2022) supports this interpretation.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Several species (e.g., the common frog) are sensitive to temperature.",
+                    "mutated": "Several species (e.g., the common frog) is sensitive to temperature.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "“Where are you going?” she asked.",
+                    "mutated": "“Where is you going?” she asked.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "you are the door\nyou are the key",
+                    "mutated": "you is the door\nyou are the key",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "the moon is a coin\nthe river a vein",
+                    "mutated": "the moon are a coin\nthe river a vein",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The data is incomplete, but the trend is clear.",
+                    "mutated": "The data are incomplete, but the trend is clear.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "But that is another story.",
+                    "mutated": "But that are another story.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "There is less water in the reservoir this year.",
+                    "mutated": "There are less water in the reservoir this year.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "None of the answers are correct.",
+                    "mutated": "None of the answers is correct.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Her approach is different from mine.",
+                    "mutated": "Her approach are different from mine.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "There is a book and two pens on the table.",
+                    "mutated": "There are a book and two pens on the table.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The number of applicants is rising.",
+                    "mutated": "The number of applicants are rising.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "A number of applicants are waiting outside.",
+                    "mutated": "A number of applicants is waiting outside.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Ten miles is a long walk.",
+                    "mutated": "Ten miles are a long walk.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "Two plus two is four.",
+                    "mutated": "Two plus two are four.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                },
+                {
+                    "operator": "finite-number",
+                    "ruleId": "agreement",
+                    "source": "The police are investigating the complaint.",
+                    "mutated": "The police is investigating the complaint.",
+                    "detected": false,
+                    "topOneRestoresSource": false,
+                    "anyProposalRestoresSource": false,
+                    "topOne": null
+                }
+            ]
         }
     },
-    "failures": [],
-    "undetected": [
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "They be playing basketball after school when the weather is warm.",
-            "mutated": "They be playing basketball after school when the weather are warm.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "I been told you already: the deadline is Friday.",
-            "mutated": "I been told you already: the deadline are Friday.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "What is your good name, sir?",
-            "mutated": "What are your good name, sir?",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "The manager is out of station until Monday.",
-            "mutated": "The manager are out of station until Monday.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "The data are consistent with the earlier findings.",
-            "mutated": "The data is consistent with the earlier findings.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "clause-boundary",
-            "ruleId": "comma-splice",
-            "source": "Recent work (Smith, 2020; Jones et al., 2022) supports this interpretation.",
-            "mutated": "Recent work (Smith, 2020, Jones et al., 2022) supports this interpretation.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "Several species (e.g., the common frog) are sensitive to temperature.",
-            "mutated": "Several species (e.g., the common frog) is sensitive to temperature.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "“Where are you going?” she asked.",
-            "mutated": "“Where is you going?” she asked.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "you are the door\nyou are the key",
-            "mutated": "you is the door\nyou are the key",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "the moon is a coin\nthe river a vein",
-            "mutated": "the moon are a coin\nthe river a vein",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "clause-boundary",
-            "ruleId": "comma-splice",
-            "source": "The first experiment failed; the second succeeded.",
-            "mutated": "The first experiment failed, the second succeeded.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "The data is incomplete, but the trend is clear.",
-            "mutated": "The data are incomplete, but the trend is clear.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "But that is another story.",
-            "mutated": "But that are another story.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "There is less water in the reservoir this year.",
-            "mutated": "There are less water in the reservoir this year.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "None of the answers are correct.",
-            "mutated": "None of the answers is correct.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "Her approach is different from mine.",
-            "mutated": "Her approach are different from mine.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "There is a book and two pens on the table.",
-            "mutated": "There are a book and two pens on the table.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "The number of applicants is rising.",
-            "mutated": "The number of applicants are rising.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "A number of applicants are waiting outside.",
-            "mutated": "A number of applicants is waiting outside.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "Ten miles is a long walk.",
-            "mutated": "Ten miles are a long walk.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "Two plus two is four.",
-            "mutated": "Two plus two are four.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        },
-        {
-            "operator": "finite-number",
-            "ruleId": "agreement",
-            "source": "The police are investigating the complaint.",
-            "mutated": "The police is investigating the complaint.",
-            "detected": false,
-            "topOneRestoresSource": false,
-            "anyProposalRestoresSource": false,
-            "topOne": null
-        }
-    ],
-    "limitations": "Runs the deterministic lexical pipeline (createPipeline), not the browser neural path, so undetected agreement cases may be fallback-only. Seven mutation operators over authored sentences plus the valid-English controls; this measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check."
+    "limitations": "Seven mutation operators over authored sentences plus the valid-English controls. The hybrid path uses a local conservative parse, not the browser neural parser, so its numbers are not production browser results. This measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check."
 }

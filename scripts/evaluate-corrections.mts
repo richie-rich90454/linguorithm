@@ -1,7 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import type { AnalysisReport } from "../packages/engine/src/domain";
 import { EssayDocument } from "../packages/engine/src/domain";
+import { HybridAnalysisPipeline } from "../packages/engine/src/hybrid";
 import { mutationOperators } from "../packages/engine/src/mutations";
 import { createPipeline } from "../packages/engine/src/pipeline";
+import { ConservativeDependencyParser, LexicalTagger, Tokenizer } from "../packages/engine/src/text";
 
 // Authored valid sentences plus the independently written valid-English
 // control suite. The expected correction is always the original sentence, so
@@ -38,76 +41,123 @@ const controls = JSON.parse(
 ) as { text: string }[];
 const sources = [...new Set([...authored, ...controls.map((entry) => entry.text)])];
 
-const pipeline = createPipeline();
-const cases = [];
-for (const source of sources) {
-    for (const operator of mutationOperators) {
-        const mutated = operator.mutate(source);
-        if (!mutated || mutated === source) continue;
-        const report = pipeline.analyze(mutated);
-        const diagnostic = report.diagnostics.find((d) => d.ruleId === operator.ruleId);
-        const repaired = (diagnostic?.proposals ?? []).map(
-            (proposal) => EssayDocument.create(mutated).apply(proposal).text,
-        );
-        cases.push({
-            operator: operator.id,
-            ruleId: operator.ruleId,
-            source,
-            mutated,
-            detected: Boolean(diagnostic),
-            topOneRestoresSource: repaired[0] === source,
-            anyProposalRestoresSource: repaired.includes(source),
-            topOne: repaired[0] ?? null,
-        });
+const dictionary = JSON.parse(
+    readFileSync("apps/web/public/models/dictionary.json", "utf8"),
+) as { words: string[] };
+const lexicon = JSON.parse(
+    readFileSync("apps/web/public/models/lexicon.json", "utf8"),
+) as { forms: Record<string, unknown>; frequency: Record<string, number> };
+const lexical = createPipeline();
+const hybrid = new HybridAnalysisPipeline({
+    dictionary: dictionary.words,
+    lexicon,
+    metadata: { version: "correction-evaluation", limitations: [] },
+    sentence: async (sentence) => {
+        const tokens = new LexicalTagger().tag(new Tokenizer().tokenize(sentence.text));
+        return {
+            ...sentence,
+            start: 0,
+            end: sentence.text.length,
+            tokens,
+            ...new ConservativeDependencyParser().parse(tokens),
+            ambiguous: false,
+            syntaxSource: "lexical",
+        };
+    },
+});
+
+async function evaluate(
+    analyze: (text: string) => Promise<AnalysisReport> | AnalysisReport,
+) {
+    const cases = [];
+    for (const source of sources) {
+        for (const operator of mutationOperators) {
+            const mutated = operator.mutate(source);
+            if (!mutated || mutated === source) continue;
+            const report = await analyze(mutated);
+            const diagnostic = report.diagnostics.find((d) => d.ruleId === operator.ruleId);
+            const repaired = (diagnostic?.proposals ?? []).map(
+                (proposal) => EssayDocument.create(mutated).apply(proposal).text,
+            );
+            cases.push({
+                operator: operator.id,
+                ruleId: operator.ruleId,
+                source,
+                mutated,
+                detected: Boolean(diagnostic),
+                topOneRestoresSource: repaired[0] === source,
+                anyProposalRestoresSource: repaired.includes(source),
+                topOne: repaired[0] ?? null,
+            });
+        }
     }
+    const operators = {};
+    for (const entry of cases) {
+        const total = (operators[entry.operator] ??= {
+            cases: 0,
+            detected: 0,
+            topOneRestoresSource: 0,
+            anyProposalRestoresSource: 0,
+        });
+        total.cases++;
+        if (entry.detected) total.detected++;
+        if (entry.topOneRestoresSource) total.topOneRestoresSource++;
+        if (entry.anyProposalRestoresSource) total.anyProposalRestoresSource++;
+    }
+    for (const total of Object.values(operators)) {
+        total.detectionRate = total.detected / total.cases;
+        total.topOneRate = total.topOneRestoresSource / total.cases;
+        total.anyProposalRate = total.anyProposalRestoresSource / total.cases;
+    }
+    return {
+        cases: cases.length,
+        detected: cases.filter((entry) => entry.detected).length,
+        topOneRestoresSource: cases.filter((entry) => entry.topOneRestoresSource).length,
+        anyProposalRestoresSource: cases.filter((entry) => entry.anyProposalRestoresSource).length,
+        operators,
+        failures: cases.filter((entry) => entry.detected && !entry.topOneRestoresSource),
+        undetected: cases.filter((entry) => !entry.detected),
+    };
 }
-const operators = {};
-for (const entry of cases) {
-    const total = (operators[entry.operator] ??= {
-        cases: 0,
-        detected: 0,
-        topOneRestoresSource: 0,
-        anyProposalRestoresSource: 0,
-    });
-    total.cases++;
-    if (entry.detected) total.detected++;
-    if (entry.topOneRestoresSource) total.topOneRestoresSource++;
-    if (entry.anyProposalRestoresSource) total.anyProposalRestoresSource++;
-}
-for (const total of Object.values(operators)) {
-    total.detectionRate = total.detected / total.cases;
-    total.topOneRate = total.topOneRestoresSource / total.cases;
-    total.anyProposalRate = total.anyProposalRestoresSource / total.cases;
-}
+
 const report = {
-    format: "linguorithm-correction-evaluation-v1",
+    format: "linguorithm-correction-evaluation-v2",
     generatedAt: new Date().toISOString(),
-    method: "Each mutation operator is applied to every authored valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity is exact string restoration; meaning preservation is the same exact restoration.",
+    method: "Each mutation operator is applied to every authored or control valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity and meaning preservation are exact string restoration. The hybrid path uses the real dictionary and lexicon with a local conservative parse, so advanced rules run without the browser neural model.",
     sources: sources.length,
-    cases: cases.length,
-    detected: cases.filter((entry) => entry.detected).length,
-    topOneRestoresSource: cases.filter((entry) => entry.topOneRestoresSource).length,
-    anyProposalRestoresSource: cases.filter((entry) => entry.anyProposalRestoresSource).length,
-    operators,
-    failures: cases.filter((entry) => entry.detected && !entry.topOneRestoresSource),
-    undetected: cases.filter((entry) => !entry.detected),
+    paths: {
+        lexical: await evaluate((text) => lexical.analyze(text)),
+        hybrid: await evaluate((text) => hybrid.analyze(text)),
+    },
     limitations:
-        "Runs the deterministic lexical pipeline (createPipeline), not the browser neural path, so undetected agreement cases may be fallback-only. Seven mutation operators over authored sentences plus the valid-English controls; this measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check.",
+        "Seven mutation operators over authored sentences plus the valid-English controls. The hybrid path uses a local conservative parse, not the browser neural parser, so its numbers are not production browser results. This measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check.",
 };
 writeFileSync("reports/correction-evaluation.json", `${JSON.stringify(report, null, 4)}\n`, "utf8");
 console.log(
     JSON.stringify(
         {
-            cases: report.cases,
-            detected: report.detected,
-            topOneRestoresSource: report.topOneRestoresSource,
-            anyProposalRestoresSource: report.anyProposalRestoresSource,
-            operators,
-            failures: report.failures.map((entry) => ({
-                operator: entry.operator,
-                mutated: entry.mutated,
-                topOne: entry.topOne,
-            })),
+            sources: report.sources,
+            paths: Object.fromEntries(
+                Object.entries(report.paths).map(([name, path]) => [
+                    name,
+                    {
+                        cases: path.cases,
+                        detected: path.detected,
+                        topOneRestoresSource: path.topOneRestoresSource,
+                        operators: Object.fromEntries(
+                            Object.entries(path.operators).map(([id, value]) => [
+                                id,
+                                `${value.cases}/${value.detected}/${value.topOneRestoresSource}`,
+                            ]),
+                        ),
+                        failures: path.failures.map((entry) => ({
+                            operator: entry.operator,
+                            mutated: entry.mutated,
+                            topOne: entry.topOne,
+                        })),
+                    },
+                ]),
+            ),
         },
         null,
         2,
