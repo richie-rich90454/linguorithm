@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Dialect spelling inflections · 2026-12-17 · kept
+
+The curated Commonwealth set holds base forms only, so regular inflections ("theatres", "programmes", "colours", "organised", "realising") were still flagged as spelling issues. The known-word set now includes the regular s/es/ed/d/ing forms and the e-drop variants. All 356 engine tests and 107/107 controls passed. On the frozen v2 development split, `dictionary-spelling` fell from 306 to 290 diagnostics and from 240 to 224 unannotated predicted tokens with gold overlap unchanged at 66. Aggregate: TP 133 unchanged, FP 599→583, precision 18.17%→18.57%, recall unchanged, total error 7.826%→7.799%, FPR 1.095%→1.066%. Kept under the no-regression gate.
+
 ## Sentence-spacing rule · 2026-12-17 · rejected
 
 A rule flagged terminal punctuation immediately followed by a capitalized word with no space ("protected.Nowadays"), skipping one-letter left sides so initials ("J.K.") and "U.S.A." stay clean. Engine tests (357) and 107/107 controls passed. On the frozen v2 development split it emitted 31 diagnostics with 1 overlapping gold token: TP 133→134 but FP 599→629, precision 18.17%→17.56% and FPR 1.095%→1.150%. Reverted under the no-regression gate.

@@ -205,7 +205,15 @@ export class SpellingIndex {
         this.known = new Set(words);
         // Curated dialect spellings are valid English even though the shipped
         // dictionary is American; they must not be flagged or "corrected".
-        for (const word of COMMONWEALTH_SPELLINGS) this.known.add(word);
+        // Regular inflections are included because only base forms are curated.
+        for (const word of COMMONWEALTH_SPELLINGS) {
+            this.known.add(word);
+            for (const suffix of ["s", "es", "ed", "d", "ing"]) this.known.add(word + suffix);
+            if (word.endsWith("e")) {
+                const stem = word.slice(0, -1);
+                for (const suffix of ["ed", "ing", "es"]) this.known.add(stem + suffix);
+            }
+        }
         const hasFrequency = Object.keys(frequency).length > 0;
         if (hasFrequency) this.dictionary = new DictionaryTrie(words);
         for (const word of words.filter(

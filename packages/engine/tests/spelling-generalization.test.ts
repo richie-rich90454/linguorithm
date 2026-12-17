@@ -127,4 +127,16 @@ describe("Commonwealth spellings", () => {
             expect(index.has(word)).toBe(true);
         expect(index.candidates("colour")).toEqual([]);
     });
+    it("accepts regular inflections of dialect spellings", () => {
+        const index = new SpellingIndex(["color", "center"], {}, 2);
+        for (const word of [
+            "theatres",
+            "programmes",
+            "colours",
+            "organised",
+            "realising",
+            "travelled",
+        ])
+            expect(index.has(word)).toBe(true);
+    });
 });

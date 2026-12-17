@@ -100,20 +100,20 @@ The current build was run on the v2 development split: 180 documents and 58,852 
 | Metric                              |                 Value |
 | ----------------------------------- | --------------------: |
 | True positives                      |                   133 |
-| False positives                     |                   599 |
+| False positives                     |                   583 |
 | Missed annotations                  |                 4,007 |
-| Precision                           |                18.17% |
+| Precision                           |                18.57% |
 | Recall                              |                 3.21% |
-| Total token error                   |                7.826% |
-| False-positive rate                 |                1.095% |
+| Total token error                   |                7.799% |
+| False-positive rate                 |                1.066% |
 | Default-surface precision           | 36.0% (18 TP / 32 FP) |
 | Default-surface false-positive rate |               0.0585% |
 
-This is a baseline on a cleaner, deduplicated split, not a pass. The counts changed from the earlier 135/621 run because Commonwealth spellings are no longer flagged and a surface comma-splice fallback was kept; the sealed test report below is from the earlier build and is not reopened.
+This is a baseline on a cleaner, deduplicated split, not a pass. The counts changed from the earlier 135/621 run because Commonwealth spellings (including regular inflections) are no longer flagged and a surface comma-splice fallback was kept; the sealed test report below is from the earlier build and is not reopened.
 
-Per-category precision on the same v2 development run: Spelling 21.94% (310 diagnostics), Grammar 14.34% (171), Punctuation 15.91% (175), Usage 100% (2). Calibration is not measurable: the production detector marks its confidence as uncalibrated and emits no probability, so the expected calibration error stays pending rather than being estimated.
+Per-category precision on the same v2 development run: Spelling 23.13% (294 diagnostics), Grammar 14.34% (171), Punctuation 15.91% (175), Usage 100% (2). Calibration is not measurable: the production detector marks its confidence as uncalibrated and emits no probability, so the expected calibration error stays pending rather than being estimated.
 
-By certainty, the run emitted 608 `Possible issue` diagnostics at 16.86% corpus overlap and 50 `Likely error` diagnostics at 36.0%. No diagnostic was emitted at `Confirmed error` certainty. The default review surface is exactly the `Likely error` set here, so the highest-confidence mode is 36% precise against the corpus reference. The AI-assisted audit of the default surface judged 76.2% of findings to be real errors on the legacy split, which is still far from the 99% target.
+By certainty, the run emitted 592 `Possible issue` diagnostics at 17.27% corpus overlap and 50 `Likely error` diagnostics at 36.0%. No diagnostic was emitted at `Confirmed error` certainty. The default review surface is exactly the `Likely error` set here, so the highest-confidence mode is 36% precise against the corpus reference. The AI-assisted audit of the default surface judged 76.2% of findings to be real errors on the legacy split, which is still far from the 99% target.
 
 The v2 test split was then opened once for the same frozen production candidate: 180 documents, 57,941 tokens, 3,978 annotated. It measured TP 127, FP 648, precision 16.39%, recall 3.19%, total token error 7.76%, and false-positive rate 1.201%; the default surface found 13 TP and 51 FP. The near-identical result to the legacy split is itself informative: removing the near-duplicate documents did not materially change production accuracy, so the contamination was not inflating the measured number. The v2 test report is in `reports/realec-v2-evaluation.json` and stays sealed for any future candidate.
 
