@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Correction validity on controlled minimal pairs · 2026-12-17
+
+Correction quality had no local measurement because the corpus supplies no reference corrections. `scripts/evaluate-corrections.mts` applies the seven verified mutation operators to 24 authored valid sentences (39 applicable cases) and requires the engine to detect the intended rule and restore the original sentence exactly; the expected correction is the input sentence, not the engine's output. All 39 cases were detected, and the top-ranked proposal restored the original exactly in 39/39, so correction validity and the strictest meaning-preservation check both pass on this set. The operators cover seven rules, and this is a controlled minimal-pair suite, not natural learner correction quality. Raw results: [correction-evaluation.json](correction-evaluation.json).
+
 ## Possessive-apostrophe extension · 2026-12-17
 
 The existing possessive rule covers only possessive pronouns and irregular plurals. Two provable cases were added: a lone backtick used as an apostrophe (a single backtick cannot be a valid markdown code pair), and plural-s followed by apostrophe-s ("teenagers's"). Guards excluded capitalized names, singular nouns ending in s, and known singular-s words. All 359 engine tests and 107/107 controls passed. On the frozen v2 development split the rule emitted 2 diagnostics with 0 overlapping gold tokens: FP 600→601, precision 18.14%→18.12%, FPR 1.097%→1.098%. The no-regression gate rejects it, and the rule was reverted.

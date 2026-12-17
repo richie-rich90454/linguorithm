@@ -1,0 +1,78 @@
+{
+    "format": "linguorithm-correction-evaluation-v1",
+    "generatedAt": "2026-12-17T12:06:02.735Z",
+    "method": "Each mutation operator is applied to every authored valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity is exact string restoration; meaning preservation is the same exact restoration.",
+    "sources": 24,
+    "cases": 39,
+    "detected": 39,
+    "topOneRestoresSource": 39,
+    "anyProposalRestoresSource": 39,
+    "operators": {
+        "finite-number": {
+            "cases": 15,
+            "detected": 15,
+            "topOneRestoresSource": 15,
+            "anyProposalRestoresSource": 15,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "modal-base": {
+            "cases": 3,
+            "detected": 3,
+            "topOneRestoresSource": 3,
+            "anyProposalRestoresSource": 3,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "article-sound": {
+            "cases": 9,
+            "detected": 9,
+            "topOneRestoresSource": 9,
+            "anyProposalRestoresSource": 9,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "perfect-participle": {
+            "cases": 3,
+            "detected": 3,
+            "topOneRestoresSource": 3,
+            "anyProposalRestoresSource": 3,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "preposition-object": {
+            "cases": 3,
+            "detected": 3,
+            "topOneRestoresSource": 3,
+            "anyProposalRestoresSource": 3,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "introductory-comma": {
+            "cases": 3,
+            "detected": 3,
+            "topOneRestoresSource": 3,
+            "anyProposalRestoresSource": 3,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        },
+        "clause-boundary": {
+            "cases": 3,
+            "detected": 3,
+            "topOneRestoresSource": 3,
+            "anyProposalRestoresSource": 3,
+            "detectionRate": 1,
+            "topOneRate": 1,
+            "anyProposalRate": 1
+        }
+    },
+    "failures": [],
+    "undetected": [],
+    "limitations": "Authored sentences and seven mutation operators only; this measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check."
+}
