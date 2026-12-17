@@ -21,7 +21,7 @@ Keep the product general across writing levels and intents. Preserve the current
 
 Repository: `C:\Users\rjian\Desktop\grammar-practice`.
 
-The latest no-regression change is committed in `b4901ab`. A precision-first candidate had improved precision and false-positive rate but reduced recall; it was reverted. The retained changes are a temporal “after/before/since that” guard for parsed fragment reviews, an expanded curated misspelling list, and latest-target/feasibility reporting in `scripts/evaluate-realec.mjs`. Read [reports/verification.md](reports/verification.md), the [model card](docs/model-card.md), [detector coverage](docs/detector-coverage.md), and the [training guide](training/README.md) before changing detector behavior.
+Recent work (2026-12-17) is committed on `main`: a character-bounded LRU for the paragraph and sentence caches (long-document warm analysis 4.2-5.1 s → 192 ms), Commonwealth spellings treated as known words, per-category/certainty/calibration reporting in the evaluator, the annotation guide and adjudication tooling, and an AI-assisted document annotation pass (20 documents, 75.0% strict-span recall). Two general rules - pronoun agreement and possessive apostrophes - passed engine tests and all 107 controls but were rejected on the v2 development split (0 gold overlap) and reverted. The sealed test split has not been reopened. Read [reports/verification.md](reports/verification.md), the [model card](docs/model-card.md), [detector coverage](docs/detector-coverage.md), and the [training guide](training/README.md) before changing detector behavior.
 
 ## Measured state
 
