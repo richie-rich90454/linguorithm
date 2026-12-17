@@ -1,0 +1,195 @@
+{
+    "format": "linguorithm-edit-verifier-v1",
+    "generatedAt": "2026-12-17T10:47:31.005258+00:00",
+    "split": "v2 development",
+    "documents": 153,
+    "findings": 682,
+    "positives": 135,
+    "negatives": 547,
+    "labelPolicy": "A finding is positive when its character span overlaps any REALEC annotation span; this is character overlap, not the evaluator's token projection.",
+    "thresholdPolicy": "Per fold, the threshold is the minimum score among training positives, so training loses no true positive. It is applied unchanged to the held-out fold.",
+    "full": {
+        "auc": 0.6632134877107456,
+        "averagePrecision": 0.30928790116747806,
+        "bestF1": {
+            "threshold": 0.16739820186696314,
+            "precision": 0.27882037533512066,
+            "recall": 0.7703703703703704,
+            "f1": 0.4094488188976378
+        },
+        "precisionPoints": {
+            "precisionAtLeast30": {
+                "threshold": 0.2750489898561619,
+                "precision": 0.3,
+                "recall": 0.5777777777777777,
+                "kept": 260
+            },
+            "precisionAtLeast40": {
+                "threshold": 0.80779656773125,
+                "precision": 0.4090909090909091,
+                "recall": 0.06666666666666667,
+                "kept": 22
+            },
+            "precisionAtLeast50": {
+                "threshold": 0.8650028262584897,
+                "precision": 0.5,
+                "recall": 0.037037037037037035,
+                "kept": 10
+            },
+            "precisionAtLeast60": {
+                "threshold": 0.9035946512188289,
+                "precision": 0.6,
+                "recall": 0.022222222222222223,
+                "kept": 5
+            }
+        },
+        "optimisticZeroTpLoss": {
+            "threshold": 0.010195003062340766,
+            "positivesKept": 135,
+            "negativesRemoved": 18,
+            "note": "Threshold selected on the same out-of-fold scores, so this is optimistic; the nested fold result is the honest one."
+        },
+        "folds": [
+            {
+                "documents": 30,
+                "threshold": 0.6562032859528116,
+                "positives": 17,
+                "positivesKept": 3,
+                "negatives": 120,
+                "negativesRemoved": 115
+            },
+            {
+                "documents": 31,
+                "threshold": 0.6929150653288305,
+                "positives": 29,
+                "positivesKept": 5,
+                "negatives": 108,
+                "negativesRemoved": 103
+            },
+            {
+                "documents": 30,
+                "threshold": 0.7562850920311406,
+                "positives": 28,
+                "positivesKept": 3,
+                "negatives": 108,
+                "negativesRemoved": 99
+            },
+            {
+                "documents": 31,
+                "threshold": 0.7349286089829492,
+                "positives": 29,
+                "positivesKept": 1,
+                "negatives": 107,
+                "negativesRemoved": 103
+            },
+            {
+                "documents": 31,
+                "threshold": 0.7118225853955463,
+                "positives": 32,
+                "positivesKept": 2,
+                "negatives": 104,
+                "negativesRemoved": 99
+            }
+        ],
+        "aggregate": {
+            "positives": 135,
+            "positivesKept": 14,
+            "negatives": 547,
+            "negativesRemoved": 519,
+            "negativeRemovalRate": 0.9488117001828154,
+            "positiveRetentionRate": 0.1037037037037037
+        }
+    },
+    "noRuleFeatures": {
+        "auc": 0.6656374839190197,
+        "averagePrecision": 0.31414841598118615,
+        "bestF1": {
+            "threshold": 0.21353271012777278,
+            "precision": 0.29153605015673983,
+            "recall": 0.6888888888888889,
+            "f1": 0.40969162995594716
+        },
+        "precisionPoints": {
+            "precisionAtLeast30": {
+                "threshold": 0.26041900533405615,
+                "precision": 0.3007246376811594,
+                "recall": 0.6148148148148148,
+                "kept": 276
+            },
+            "precisionAtLeast40": {
+                "threshold": 0.6505171980282376,
+                "precision": 0.40350877192982454,
+                "recall": 0.17037037037037037,
+                "kept": 57
+            },
+            "precisionAtLeast50": {
+                "threshold": 0.8692425456888776,
+                "precision": 0.5,
+                "recall": 0.037037037037037035,
+                "kept": 10
+            },
+            "precisionAtLeast60": {
+                "threshold": 0.9056740603470156,
+                "precision": 0.6,
+                "recall": 0.022222222222222223,
+                "kept": 5
+            }
+        },
+        "optimisticZeroTpLoss": {
+            "threshold": 0.012108977804614271,
+            "positivesKept": 135,
+            "negativesRemoved": 21,
+            "note": "Threshold selected on the same out-of-fold scores, so this is optimistic; the nested fold result is the honest one."
+        },
+        "folds": [
+            {
+                "documents": 30,
+                "threshold": 0.659999689928643,
+                "positives": 17,
+                "positivesKept": 3,
+                "negatives": 120,
+                "negativesRemoved": 115
+            },
+            {
+                "documents": 31,
+                "threshold": 0.6915256683188362,
+                "positives": 29,
+                "positivesKept": 6,
+                "negatives": 108,
+                "negativesRemoved": 103
+            },
+            {
+                "documents": 30,
+                "threshold": 0.7587938022334435,
+                "positives": 28,
+                "positivesKept": 3,
+                "negatives": 108,
+                "negativesRemoved": 99
+            },
+            {
+                "documents": 31,
+                "threshold": 0.7440348944009498,
+                "positives": 29,
+                "positivesKept": 1,
+                "negatives": 107,
+                "negativesRemoved": 104
+            },
+            {
+                "documents": 31,
+                "threshold": 0.7136543724285693,
+                "positives": 32,
+                "positivesKept": 2,
+                "negatives": 104,
+                "negativesRemoved": 100
+            }
+        ],
+        "aggregate": {
+            "positives": 135,
+            "positivesKept": 15,
+            "negatives": 547,
+            "negativesRemoved": 521,
+            "negativeRemovalRate": 0.9524680073126143,
+            "positiveRetentionRate": 0.1111111111111111
+        }
+    }
+}

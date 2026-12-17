@@ -2,6 +2,12 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Independent edit verifier · 2026-12-17
+
+The last untried label-free architecture family was a second-stage verifier over findings the engine already emitted, rather than another candidate generator. It was trained on the 682 production findings in the 180 v2 development documents (135 overlap a REALEC annotation) with document-disjoint 5-fold cross-validation. Features were rule id, category, certainty, span shape, finding density, sentence-boundary position, insertion flag and context word bags; logistic regression, balanced classes. Per fold, the threshold was the minimum score among training positives, so the training folds lost no true positive, and that threshold was applied unchanged to the held-out fold.
+
+Result: rejected. Out-of-fold AUC is 0.663 and average precision 0.309 against a 19.8% base rate. At the honest nested threshold, only 10.4% of held-out positives survive while 94.9% of negatives are removed, so zero true-positive loss does not hold out of fold. Even the optimistic threshold chosen on the out-of-fold scores removes just 18 of 547 negatives (3.3%) at zero true-positive loss. At 50% precision, recall is 3.7%. A no-rule-feature ablation scores the same (AUC 0.666, AP 0.314), so rule identity adds nothing over context; the verifier does not exceed the candidate generators already rejected. The sealed test split was not opened. Raw results: [edit-verifier.json](edit-verifier.json).
+
 - `make check` passed lint, formatting, strict TypeScript checks, and 347 engine tests across 23 files. A separate `make test-training` run passed all 67 project-local Python tests, including dataset integrity, checksum rejection, and benchmark-v2 split regressions.
 - The Playwright suite passed all 205 checks across Chromium, Firefox, WebKit, and mobile Chromium emulation. This includes local-model parity, offline reload, import security, persistence and restore, keyboard access, responsive layouts, grammar review flows, and dismiss/re-analyze/restore suppression. A two-worker local run produced two Firefox timeouts; both tests passed in isolation and the serialized run passed.
 - Content validation passed for 106 authored and verified-mutation exercises. Model release checks verified all 18 resources, repaired a damaged asset, and rejected a corrupt archive.

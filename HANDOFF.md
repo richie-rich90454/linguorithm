@@ -73,6 +73,7 @@ Current scorecard: 8 pass, 4 fail, 1 pending. The four failures are the measured
 - Harper.js 2.13.0 (browser WASM) found 77 true positives and 516 false positives on the first 20 development documents: 12.98% precision, 19.25% recall, 10.46% false-positive rate.
 - LingoTweaker 0.2.8 (browser WASM, LanguageTool rules) found 38 true positives and 153 false positives on the same sample: 19.90% precision, 9.50% recall, 3.10% false-positive rate.
 - Both browser grammar engines were removed; neither beat the production rules.
+- An independent edit verifier over the production findings (document-disjoint 5-fold CV on v2 development, 682 findings, 135 positive) reached AUC 0.663 and AP 0.309. At a threshold with zero training true-positive loss it retained only 10.4% of held-out positives; even the optimistic out-of-fold threshold removed just 18 of 547 negatives at zero true-positive loss. A no-rule ablation was equal, so it adds nothing beyond rule identity. Rejected; see `training/train_edit_verifier.py` and `reports/edit-verifier.json`.
 
 Do not repeat generic token-feature, sequence-tagger, threshold, or rule-filter sweeps as the proposed solution.
 
