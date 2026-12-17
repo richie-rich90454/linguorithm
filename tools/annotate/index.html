@@ -129,6 +129,62 @@
                     Keys: 1-4 and 0 label and advance, arrows navigate, Ctrl/Cmd+Z undo, S save.
                 </p>
             </section>
+            <section id="document-workspace" hidden>
+                <section class="panel progress-panel" aria-label="Progress">
+                    <div class="progress-row">
+                        <progress id="document-progress" max="1" value="0"></progress>
+                        <span id="document-progress-text">0 / 0 documents</span>
+                    </div>
+                    <p id="document-counts" class="muted"></p>
+                </section>
+
+                <article class="panel">
+                    <div class="item-meta">
+                        <span id="document-position"></span>
+                        <span id="document-id"></span>
+                    </div>
+                    <pre id="document-text" class="document-text" tabindex="0"></pre>
+                    <p class="muted">
+                        Select text to mark an error, or place the cursor to mark an insertion.
+                        Ignore acceptable dialect and register.
+                    </p>
+                    <div class="fields">
+                        <label>
+                            Category
+                            <select id="document-category">
+                                <option value="">No category</option>
+                                <option>Grammar</option>
+                                <option>Punctuation</option>
+                                <option>Spelling</option>
+                                <option>Usage</option>
+                                <option>Style</option>
+                            </select>
+                        </label>
+                        <label>
+                            Note
+                            <input id="document-note" type="text" placeholder="optional" />
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <button type="button" id="document-add" class="primary">
+                            Mark selection
+                        </button>
+                        <button type="button" id="document-delete-last">Delete last mark</button>
+                    </div>
+                    <h2>Marked errors</h2>
+                    <ul id="document-annotations" class="proposals"></ul>
+                </article>
+
+                <div class="actions">
+                    <button type="button" id="document-prev">Previous document</button>
+                    <button type="button" id="document-next">Next document</button>
+                    <button type="button" id="document-save">Save</button>
+                    <button type="button" id="document-export" class="primary">
+                        Export document annotations.json
+                    </button>
+                    <span id="document-status" class="status" role="status"></span>
+                </div>
+            </section>
         </main>
 
         <script src="app.js" defer></script>

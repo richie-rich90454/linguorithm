@@ -50,4 +50,26 @@ Finalizing refuses to run while any item is undecided. The output is `gold.json`
 
 Publish the kappa before any v2 accuracy metric. Low agreement means the instructions or the taxonomy need revision, not that the labels are ready.
 
+## Full-document annotation
+
+The span pool only shows candidates the engine already produced, so it cannot measure recall. For that there is a separate document benchmark:
+
+```powershell
+pnpm exec tsx scripts/build-document-pool.mts --count 12
+```
+
+This writes `.cache/datasets/realec/v2/document-pool.json` with 12 evenly spaced v2 development documents and no gold labels. Load it into the same tool: document mode opens automatically when the pool format is `linguorithm-document-annotation-pool-v1`. Select text to mark an error, or place the cursor to mark an insertion; choose a category and press Mark selection. Marks autosave per document, and Export writes `document-annotations-<name>.json`.
+
+After two independent passes, compare them with the machine output:
+
+```powershell
+pnpm exec tsx scripts/analyze-document-annotations.mts `
+  .cache/datasets/realec/v2/document-pool.json `
+  .cache/datasets/realec/all-findings.json `
+  .cache/datasets/realec/v2/document-annotations-a.json `
+  .cache/datasets/realec/v2/document-annotations-b.json
+```
+
+`all-findings.json` comes from a development evaluation run with `REALEC_DUMP_ALL=1`. The script writes `document-analysis.json` with per-annotator detected and missed spans, recall, per-category counts, unmatched machine findings, and span agreement between annotators. An unmatched machine finding is a possible false positive, not a confirmed one: the annotator may simply have missed it, so it needs review before it is counted.
+
 The pool contains engine findings plus unlabeled controls and probes. It contains no gold labels and no annotation spans copied from the corpus; controls were only filtered against annotation ranges so they do not overlap annotated text.

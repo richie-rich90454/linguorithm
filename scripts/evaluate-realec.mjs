@@ -626,6 +626,24 @@ if (split === "development" && process.env.REALEC_DUMP_DEFAULT === "1") {
     writeFileSync(resolve(path), `${JSON.stringify({ split, items }, null, 2)}\n`);
     console.log(JSON.stringify({ defaultFindingsPath: path, count: items.length }));
 }
+if (split === "development" && process.env.REALEC_DUMP_ALL === "1") {
+    const items = [];
+    for (const [index, report] of reports.entries()) {
+        const document = documents[index];
+        for (const diagnostic of report.diagnostics ?? [])
+            items.push({
+                documentId: document.id,
+                ruleId: diagnostic.ruleId,
+                category: diagnostic.category,
+                certainty: diagnostic.certainty,
+                start: diagnostic.start,
+                end: diagnostic.end,
+            });
+    }
+    const path = ".cache/datasets/realec/all-findings.json";
+    writeFileSync(resolve(path), `${JSON.stringify({ split, items }, null, 2)}\n`);
+    console.log(JSON.stringify({ allFindingsPath: path, count: items.length }));
+}
 if (total.integrityErrors.length) {
     const failures = scoredDocuments
         .filter((document) => document.integrityErrors.length)

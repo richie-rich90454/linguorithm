@@ -304,3 +304,16 @@ main {
         font-size: 16px;
     }
 }
+
+.document-text {
+    max-height: 60vh;
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    user-select: text;
+}

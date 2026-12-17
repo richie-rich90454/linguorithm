@@ -89,6 +89,8 @@ Writer identity is unavailable in REALEC, so clusters are a proxy from function-
 
 The annotation workflow is in [`tools/annotate`](https://github.com/richie-rich90454/linguorithm/tree/main/tools/annotate). Two annotators label independently; a third pass adjudicates. `make benchmark-v2` rebuilds the pool and `make benchmark-v2-manifest` rebuilds the deduplicated splits.
 
+The span pool cannot measure recall, because it only contains candidates the engine already produced. A separate full-document benchmark selects v2 development documents with no gold labels, has annotators mark every error they find (including ones the engine missed), and compares their spans against all machine findings. It reports detected and missed spans, recall, per-category counts, unmatched findings and inter-annotator span agreement. The workflow is documented in the annotation README; the analysis is `scripts/analyze-document-annotations.mts`.
+
 `make scorecard` aggregates the frozen gates into `reports/scorecard.json`. The [scorecard](/scorecard) shows the current state: legacy gates, controls, offline proof, parity, and the v2 split freeze pass; the three v2 accuracy gates remain pending.
 
 ## v2 development baseline
