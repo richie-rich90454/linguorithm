@@ -2,6 +2,14 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## AI-assisted document annotation · 2026-12-17
+
+The project owner authorized AI-assisted annotation, explicitly never to be described as human ground truth. One AI reader marked errors in the 12-document pool without access to corpus spans, under two policies: strict (49 spans) and lenient (87 spans, a superset of strict). Quotes were resolved to offsets by script.
+
+Against all 64 machine findings in those documents, 30 of 49 strict spans (61.2%) and 52 of 87 lenient spans (59.8%) were detected by the engine; 37 and 23 machine findings respectively matched no marked span. The strict pass marked 13 spelling spans (12 detected), 26 grammar (13), 7 usage (5) and 3 punctuation (0). Agreement between the two policy passes is Jaccard 0.563 by construction of a superset.
+
+Limits: both passes are one AI model under different policies, not independent annotators, and this is not human validation. It does not replace the corpus-reference v2 numbers, which remain the only measured benchmark. The 402-item pool was not adjudicated: its labels would be defined by corpus overlap or engine output, so any resulting "gold" set would be circular for evaluating the same engine. Span text stays in the ignored local cache; only aggregates are recorded here.
+
 ## Commonwealth spellings · 2026-12-17
 
 The curated `COMMONWEALTH_SPELLINGS` set was only consulted when splitting merged tokens. The known-word index ignored it, so valid dialect spellings such as _colour_, _centre_, _organise_, _defence_, _travelled_, _learnt_ and _judgement_ were still emitted as `dictionary-spelling` possible issues. The set is now part of the known-word index, so these words are neither flagged nor corrected. A regression test covers seven spellings, and all 107 language controls still pass.
