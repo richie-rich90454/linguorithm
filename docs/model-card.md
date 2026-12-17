@@ -30,7 +30,23 @@ A frozen control suite now checks 107 valid-English passages across AAVE, Britis
 
 The default review surface is narrower than the all-diagnostics benchmark. On development it shows 84 findings: 32 annotated true positives and 52 false positives, for 38.1% precision, 0.678% recall, 6.757% total token error, and 0.0795% false-positive rate. An AI-assisted audit of those 84 findings judged 64 real errors and 20 false positives (76.2% precision), with 41 real errors left unannotated by the corpus. The audit is disclosed as AI-assisted and does not replace human labels. `missing-word-space` was promoted to the default surface from development calibration; a Commonwealth spelling guard stops valid spellings such as _labour_ from being split, and development all-diagnostics counts are unchanged.
 
-Benchmark v2 tooling is built and the labels are not collected. The rebuild removes 42 duplicate components, drops 36 cross-split documents, and produces 842/180/180 documents with a 200-sentence recall probe. The candidate pool contains 572 items: 124 findings, 248 matched controls, and 200 probes. Writer identity is unavailable, so writer separation is a function-word proxy. No v2 metric exists yet; the predeclared gates are published in the [benchmark](benchmark.md). `make scorecard` writes the current gate state, with the three v2 accuracy gates pending.
+Benchmark v2 is operational and its sealed test split was opened once for the frozen production build. The rebuild removes 42 duplicate components, drops 36 cross-split documents, and produces 842/180/180 documents with a 200-sentence recall probe. The candidate pool contains 402 items (68 findings, 134 matched controls, 200 probes) built from the 180 v2 development documents; a separate full-document annotation mode can mark errors the engine never proposed. On the v2 test split the same frozen worker measured TP 127 and FP 648: 16.39% precision, 3.19% recall, 7.76% total token error and 1.201% false-positive rate, with 13 TP/51 FP on the default surface. That is essentially the legacy result, so near-duplicate contamination was not inflating the measured accuracy. The scorecard reports these four accuracy gates as failing; calibration is not measurable because the detector marks its confidence uncalibrated and emits no probability. Adjudicated human labels remain the blocker for any claim beyond the corpus reference.
+
+## Browser inference budgets
+
+Measured on 2026-12-17 with the frozen release on an Intel Core Ultra 7 255H, headless Chromium, 2,505 words in 167 sentences:
+
+| Resource | Measured | Budget |
+| --- | --- | --- |
+| Static model resources | 5.18 MiB raw, 1.23 MiB gzip across 9 JSON files | Fits client-side; no separate numeric cap |
+| Initial JavaScript | 85.2 KiB gzip | 104.7 KiB gzip |
+| Extension bundle | 343 kB, 86 kB gzip | n/a |
+| Cold worker, including local model initialization | 1,215 ms desktop; 1,087 ms mobile emulation | No hard cap; 60 s worker timeout |
+| Warm analysis | p50 17 ms, p95 33 ms desktop; p50 17.2 ms, p95 28.5 ms mobile emulation | Interactive target; no hard cap |
+| Sampled page heap | 14.3 MB | Not peak; excludes worker, WASM and native memory |
+| Node engine only | warm p50 0.33 ms, p95 0.76 ms | Reference only |
+
+The workload is synthetic repeated prose, so paragraph caching makes it favorable. Mobile is Chromium emulation, not a physical phone. There is no peak-memory instrumentation, and cold-start excludes download time. Raw data: [`reports/browser-performance.json`](../reports/browser-performance.json) and [`reports/performance.json`](../reports/performance.json).
 
 ## Expanded-corpus training candidate (2026-10-25)
 

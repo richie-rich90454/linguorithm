@@ -52,14 +52,14 @@ At exactly 50% precision, false positives equal true positives, so total token e
 The v2 measurement system is implemented and the labels are the remaining blocker.
 
 - `training/benchmark_v2.py` deduplicates at word 5-gram Jaccard ≥ 0.8, groups documents with a writer proxy, drops cross-split duplicates, and writes a sealed 70/15/15 split plus a 200-sentence recall probe. Current result: 42 duplicate components, 36 cross-split documents dropped, 842/180/180 documents.
-- `scripts/build-annotation-pool.mts` builds 124 development findings, 248 matched controls, and 200 probes (572 items) with no gold labels.
-- `tools/annotate` is an offline, dependency-free adjudication app: two independent passes, then adjudication.
+- `scripts/build-annotation-pool.mts` builds the 402-item pool (68 findings, 134 matched controls, 200 probes) from the 180 v2 development documents with no gold labels; `scripts/build-document-pool.mts` builds the full-document pool.
+- `tools/annotate` is an offline, dependency-free adjudication app: two independent passes, then adjudication (`scripts/adjudicate-annotations.mts`), plus a document mode for marking errors the engine never proposed (`scripts/analyze-document-annotations.mts`).
 - `packages/engine/tests/language-controls.test.ts` checks 107 valid-English controls. All produce no confirmed error; dialect cases produce no likely grammar error. AAVE leveled past _be_ and negative concord are review-only possible issues, which leaves benchmark counts unchanged.
 - `scripts/verify-offline.mjs` proves zero external requests and an offline reload.
 - `scripts/scorecard.mjs` aggregates legacy gates, controls, offline proof, parity, and v2 readiness into `reports/scorecard.json`.
 - The documentation site is VitePress under `docs/.vitepress`, built into `apps/web/dist/docs`; `make docs-dev`, `make docs-build`, and `make docs-preview` are available.
 
-Current scorecard: 8 pass, 0 fail, 3 pending (v2 precision, recall, calibration). Development remains TP 165, FP 690, FN 4,556, TN 64,754; the fixed test is unchanged.
+Current scorecard: 8 pass, 4 fail, 1 pending. The four failures are the measured v2 accuracy gates on the sealed test run (precision 16.39%, recall 3.19%, total error 7.76%, FPR 1.201%); calibration is pending because the detector emits no calibrated probabilities. Development remains TP 165, FP 690, FN 4,556, TN 64,754; the fixed test is unchanged.
 
 ## Rejected approaches
 

@@ -119,7 +119,7 @@ The v2-trained parser-feature ranker was rejected on development: 82 TP and 495 
 
 ## Predeclared gates
 
-These thresholds are published before the v2 result exists. None are met by the current build.
+These thresholds were published before the v2 result existed. The frozen build's measured values are in the baseline section above; none are met.
 
 | Gate                              | Predeclared threshold                |
 | --------------------------------- | ------------------------------------ |
