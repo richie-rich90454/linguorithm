@@ -2,9 +2,11 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
-## Independent correction verifier · 2026-12-17 · no training signal
+## Correction verifier with hard negatives · 2026-12-17 · evidence only
 
-`scripts/build-correction-dataset.mts` builds verification examples from clean v2 sentences mutated by the verified operators (1,200 train, 400 development) and labels every engine proposal by exact restoration. Of 513 train proposals, 494 restore the source; of 177 development proposals, 171. Only 19 and 6 are incorrect. The engine therefore abstains instead of mis-correcting: the failure mode is non-detection, not invalid correction. A verifier cannot be trained or validated on that imbalance, so none was built; the earlier learned edit verifier was separately rejected. The builder is kept as reusable evaluation tooling.
+The first verifier dataset had only 19 incorrect engine proposals, so hard negatives were constructed from the restoring edits themselves (typo, duplicated letter, wrong function word, partial edit, over-edit) and every candidate was labeled by exact restoration plus the engine's grammaticality evidence: restoring, invalid (a likely or confirmed error remains), alternative (no diagnostics), or ambiguous (review-level only). Of 2,445 train candidates, 494 restore, 40 are invalid, 1,889 are valid alternatives and 22 ambiguous; of 846 development candidates, 171 restore, 9 are invalid, 655 alternative and 11 ambiguous. So 97.9% of non-restoring corrections are valid alternatives, not errors - exactly the distinction the corpus cannot make.
+
+A logistic verifier trained on restoring versus invalid candidates under document-disjoint 5-fold CV reached AUC 0.952 and average precision 0.810 against a 7.5% base rate (534 candidates, 40 invalid). On the development holdout it reached AUC 0.992; at threshold 0.5 it caught 7 of 9 invalid candidates but rejected 1 restoring correction. With only 40 invalid training examples this is not enough to ship a filter, and rejecting a valid correction violates the no-regression discipline, so it was not integrated. The dataset builders and training script are kept for future work.
 
 ## Neural-agreement narrowing · 2026-12-17 · rejected
 

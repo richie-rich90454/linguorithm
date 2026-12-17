@@ -85,6 +85,8 @@ for (const document of benchmark.documents) {
                         targetRule: finding.ruleId === operator.ruleId,
                         edits: proposal.edits.map((edit) => ({
                             type: edit.type,
+                            start: edit.start,
+                            end: edit.end,
                             expected: edit.expected,
                             replacement: edit.replacement,
                         })),

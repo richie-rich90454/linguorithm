@@ -1,0 +1,42 @@
+{
+    "format": "linguorithm-correction-verifier-v1",
+    "labelCounts": {
+        "train": {
+            "restoring": 494,
+            "invalid": 40,
+            "alternative": 1889,
+            "ambiguous": 22
+        },
+        "development": {
+            "restoring": 171,
+            "invalid": 9,
+            "alternative": 655,
+            "ambiguous": 11
+        }
+    },
+    "crossValidated": {
+        "candidates": 534,
+        "invalid": 40,
+        "restoring": 494,
+        "documents": 168,
+        "foldHoldouts": [107, 107, 107, 107, 106],
+        "auc": 0.9521002024291497,
+        "averagePrecision": 0.809772097286566,
+        "baseRate": 0.0749063670411985
+    },
+    "developmentHoldout": {
+        "candidates": 180,
+        "invalid": 9,
+        "auc": 0.9922027290448343,
+        "atThreshold05": {
+            "flagged": 8,
+            "invalidCaught": 7,
+            "restoringRejected": 1
+        }
+    },
+    "alternativeShare": {
+        "train": 0.9792638672887507,
+        "development": 0.9864457831325302
+    },
+    "conclusion": "A non-restoring correction is usually a valid alternative, not an error. Hard negatives are scarce, so a verifier can only be justified if it separates invalid from restoring candidates out of fold."
+}
