@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Long-document cache fix · 2026-12-17
+
+The paragraph cache in `pipeline.ts` and the neural sentence cache in `hybrid.ts` both used fixed entry caps (250 and 500) with FIFO eviction. Any document larger than the cap thrashed to zero hits: each miss on a re-analysis evicted a paragraph or sentence that had not been reached yet, so a 667-paragraph document was fully re-analyzed on every revision. The browser benchmark measured about 4.2-5.1 s warm at 10,005 words with 0/667 cache hits. Both caches are now character-bounded LRUs (300,000 characters, above the 150,000-character maximum document) with recency refresh on hits. Regression tests cover a 260-paragraph pipeline re-analysis and a 600-sentence hybrid re-analysis. After the change the same benchmark measures warm p50 192 ms and p95 202 ms, and a one-paragraph revision takes 158 ms with 666/667 paragraphs cached. Cold analysis is unchanged at 4.3 s. The engine is unchanged in accuracy; this is a performance fix.
+
 ## Bounded edit tagger and category-selective thresholds · 2026-12-17
 
 The last named family was a GECToR-style bounded edit tagger. REALEC has no reference corrections, so the edit vocabulary was inferred from span geometry: a zero-width annotation is INSERT, one covered token is REPLACE, a multi-token annotation is a MULTI run, everything else is KEEP. Features were token and context identity, affixes, position and sentence length; SGD logistic loss with balanced classes; trained on the v2 train split (200,000-token cap) and evaluated document-disjointly on v2 development.

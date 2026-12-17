@@ -4,69 +4,74 @@
         "sentences": 167,
         "samples": [
             {
-                "roundtripMs": 1214.7000002861023,
-                "engineMs": 670.8999996185303,
+                "roundtripMs": 1146.3999999910593,
+                "engineMs": 607.2000000029802,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 33.40000009536743,
-                "engineMs": 26.40000009536743,
+                "roundtripMs": 38.20000000298023,
+                "engineMs": 32.6000000089407,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 30.59999990463257,
-                "engineMs": 20.800000190734863,
+                "roundtripMs": 28.599999994039536,
+                "engineMs": 19.899999991059303,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 17.299999713897705,
-                "engineMs": 13.200000286102295,
+                "roundtripMs": 22.900000005960464,
+                "engineMs": 17.200000002980232,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 18.300000190734863,
-                "engineMs": 14.099999904632568,
+                "roundtripMs": 20.799999997019768,
+                "engineMs": 16.200000002980232,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 17,
-                "engineMs": 11.700000286102295,
+                "roundtripMs": 19.899999991059303,
+                "engineMs": 15.899999991059303,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 16.59999990463257,
-                "engineMs": 12.600000381469727,
+                "roundtripMs": 22.100000008940697,
+                "engineMs": 16.900000005960464,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 16.300000190734863,
-                "engineMs": 12.5,
+                "roundtripMs": 30.200000002980232,
+                "engineMs": 26.400000005960464,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 16.5,
-                "engineMs": 12.599999904632568,
+                "roundtripMs": 51.8999999910593,
+                "engineMs": 40.400000005960464,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 15.699999809265137,
-                "engineMs": 11.699999809265137,
+                "roundtripMs": 69.5,
+                "engineMs": 57.5,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 15.900000095367432,
-                "engineMs": 11.299999713897705,
+                "roundtripMs": 67.79999999701977,
+                "engineMs": 55.70000000298023,
                 "diagnostics": 0
             }
         ],
-        "coldWorkerMs": 1214.7000002861023,
+        "coldWorkerMs": 1146.3999999910593,
         "warmMs": {
-            "p50": 17,
-            "p95": 33.40000009536743
+            "p50": 30.200000002980232,
+            "p95": 69.5
         },
-        "domInteractiveMs": 22.59999990463257,
+        "incremental": {
+            "roundtripMs": 65.70000000298023,
+            "cachedParagraphs": 166,
+            "paragraphs": 167
+        },
+        "domInteractiveMs": 50.599999994039536,
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
-        "sampledPageHeapBytes": 14300000,
+        "sampledPageHeapBytes": 15200000,
         "profile": "desktop Chromium",
         "viewport": {
             "width": 1280,
@@ -80,69 +85,74 @@
         "sentences": 167,
         "samples": [
             {
-                "roundtripMs": 1086.9000000953674,
-                "engineMs": 586.9000000953674,
+                "roundtripMs": 1220.8999999910593,
+                "engineMs": 679.7000000029802,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 28.5,
-                "engineMs": 23.5,
+                "roundtripMs": 42,
+                "engineMs": 35,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 23.600000381469727,
-                "engineMs": 15.599999904632568,
+                "roundtripMs": 27.100000008940697,
+                "engineMs": 19.799999997019768,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 17.699999809265137,
-                "engineMs": 13.200000286102295,
+                "roundtripMs": 21.5,
+                "engineMs": 17,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 16.59999990463257,
-                "engineMs": 12.700000286102295,
+                "roundtripMs": 27,
+                "engineMs": 22.5,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 17.300000190734863,
-                "engineMs": 12.600000381469727,
+                "roundtripMs": 30.599999994039536,
+                "engineMs": 26.200000002980232,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 14.699999809265137,
-                "engineMs": 11,
+                "roundtripMs": 23.700000002980232,
+                "engineMs": 20,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 15,
-                "engineMs": 11.199999809265137,
+                "roundtripMs": 21.299999997019768,
+                "engineMs": 17.5,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 15.900000095367432,
-                "engineMs": 12.200000286102295,
+                "roundtripMs": 29.5,
+                "engineMs": 24.700000002980232,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 17.199999809265137,
-                "engineMs": 13.400000095367432,
+                "roundtripMs": 21.400000005960464,
+                "engineMs": 17.399999991059303,
                 "diagnostics": 0
             },
             {
-                "roundtripMs": 15.400000095367432,
-                "engineMs": 11.599999904632568,
+                "roundtripMs": 20.200000002980232,
+                "engineMs": 15.899999991059303,
                 "diagnostics": 0
             }
         ],
-        "coldWorkerMs": 1086.9000000953674,
+        "coldWorkerMs": 1220.8999999910593,
         "warmMs": {
-            "p50": 17.199999809265137,
-            "p95": 28.5
+            "p50": 27,
+            "p95": 42
         },
-        "domInteractiveMs": 22.899999618530273,
+        "incremental": {
+            "roundtripMs": 24.200000002980232,
+            "cachedParagraphs": 166,
+            "paragraphs": 167
+        },
+        "domInteractiveMs": 20.799999997019768,
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
-        "sampledPageHeapBytes": 14300000,
+        "sampledPageHeapBytes": 15200000,
         "profile": "mobile Chromium emulation",
         "viewport": {
             "width": 390,
@@ -151,7 +161,53 @@
         "deviceScaleFactor": 2,
         "mobileEmulation": true
     },
+    "longDocument": {
+        "words": 10005,
+        "sentences": 667,
+        "samples": [
+            {
+                "roundtripMs": 4325.79999999702,
+                "engineMs": 3745.0999999940395,
+                "diagnostics": 0
+            },
+            {
+                "roundtripMs": 177.59999999403954,
+                "engineMs": 138.6000000089407,
+                "diagnostics": 0
+            },
+            {
+                "roundtripMs": 201.6000000089407,
+                "engineMs": 162.1000000089407,
+                "diagnostics": 0
+            },
+            {
+                "roundtripMs": 192.19999998807907,
+                "engineMs": 153.5,
+                "diagnostics": 0
+            }
+        ],
+        "coldWorkerMs": 4325.79999999702,
+        "warmMs": {
+            "p50": 192.19999998807907,
+            "p95": 201.6000000089407
+        },
+        "incremental": {
+            "roundtripMs": 158.1000000089407,
+            "cachedParagraphs": 666,
+            "paragraphs": 667
+        },
+        "domInteractiveMs": 19.299999997019768,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "sampledPageHeapBytes": 24500000,
+        "profile": "long document, desktop Chromium",
+        "viewport": {
+            "width": 1280,
+            "height": 800
+        },
+        "deviceScaleFactor": 1,
+        "mobileEmulation": false
+    },
     "cpu": "Intel(R) Core(TM) Ultra 7 255H",
     "platform": "win32",
-    "limitations": "Synthetic distinct numbered paragraphs on desktop Chromium and mobile Chromium emulation; ten warm samples per profile; cold includes local model initialization; DOM interactive excludes full model readiness; page heap sample excludes worker/WASM/native memory and is not peak; physical phone/connection performance unmeasured"
+    "limitations": "Synthetic distinct numbered paragraphs on desktop Chromium and mobile Chromium emulation; warm samples exclude the first round; cold includes local model initialization; the incremental round changes one paragraph of the same document; DOM interactive excludes full model readiness; page heap sample excludes worker/WASM/native memory and is not peak; physical phone/connection performance unmeasured"
 }

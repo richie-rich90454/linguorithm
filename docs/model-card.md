@@ -43,10 +43,11 @@ Measured on 2026-12-17 with the frozen release on an Intel Core Ultra 7 255H, he
 | Extension bundle | 343 kB, 86 kB gzip | n/a |
 | Cold worker, including local model initialization | 1,215 ms desktop; 1,087 ms mobile emulation | No hard cap; 60 s worker timeout |
 | Warm analysis | p50 17 ms, p95 33 ms desktop; p50 17.2 ms, p95 28.5 ms mobile emulation | Interactive target; no hard cap |
+| Long document (10,005 words, 667 paragraphs) | Cold 4,326 ms; warm p50 192 ms, p95 202 ms; one-paragraph revision 158 ms with 666/667 paragraphs cached | Interactive target; no hard cap |
 | Sampled page heap | 14.3 MB | Not peak; excludes worker, WASM and native memory |
 | Node engine only | warm p50 0.33 ms, p95 0.76 ms | Reference only |
 
-The workload is synthetic repeated prose, so paragraph caching makes it favorable. Mobile is Chromium emulation, not a physical phone. There is no peak-memory instrumentation, and cold-start excludes download time. Raw data: [`reports/browser-performance.json`](../reports/browser-performance.json) and [`reports/performance.json`](../reports/performance.json).
+The workload is synthetic repeated prose, so paragraph caching makes it favorable. Mobile is Chromium emulation, not a physical phone. There is no peak-memory instrumentation, and cold-start excludes download time. The long-document profile exposed a cache bug: both the paragraph and neural-sentence caches used fixed entry caps, so a document larger than the cap thrashed to zero hits and every re-analysis re-ran everything (about 4.2-5.1 s warm at 10k words). Both caches are now character-bounded LRUs sized above the maximum document, which brings the same workload to 192 ms warm. Raw data: [`reports/browser-performance.json`](../reports/browser-performance.json) and [`reports/performance.json`](../reports/performance.json).
 
 ## Expanded-corpus training candidate (2026-10-25)
 

@@ -20,10 +20,16 @@ import {
 } from "./text";
 
 export class AnalysisPipeline {
+    // Paragraphs of the active document must stay cached for a full
+    // re-analysis; a fixed entry cap thrashes to zero hits once the document
+    // is larger than the cache. The cap is therefore in characters, sized to
+    // cover more than the maximum document (MAX_TEXT).
+    private static readonly CACHE_CHARACTER_LIMIT = 300_000;
     private readonly cache = new Map<
         string,
         { sentences: readonly Sentence[]; diagnostics: readonly Diagnostic[] }
     >();
+    private cachedCharacters = 0;
     constructor(
         private readonly tokenizer: Tokenizer,
         private readonly segmenter: SentenceSegmenter,
@@ -44,7 +50,7 @@ export class AnalysisPipeline {
             diagnostics: Diagnostic[] = [];
         let cachedParagraphs = 0;
         for (const paragraph of paragraphs(text)) {
-            let cached = this.cache.get(paragraph.text);
+            let cached = this.cachedParagraph(paragraph.text);
             if (!cached) {
                 const local = this.segmenter.segment(paragraph.text).map((part, i) => {
                     const tokens = this.tagger.tag(this.tokenizer.tokenize(part.text, part.start));
@@ -113,8 +119,7 @@ export class AnalysisPipeline {
                         }));
                     }),
                 };
-                if (this.cache.size > 250) this.cache.delete(this.cache.keys().next().value!);
-                this.cache.set(paragraph.text, cached);
+                this.storeParagraph(paragraph.text, cached);
             } else cachedParagraphs++;
             const shift = paragraph.start;
             const span = <T extends { start: number; end: number }>(s: T): T => ({
@@ -204,6 +209,28 @@ export class AnalysisPipeline {
             },
             writingIntent,
         );
+    }
+    private cachedParagraph(text: string) {
+        const entry = this.cache.get(text);
+        if (!entry) return undefined;
+        // Refresh recency so the active document's paragraphs survive while a
+        // different document is being cached.
+        this.cache.delete(text);
+        this.cache.set(text, entry);
+        return entry;
+    }
+    private storeParagraph(
+        text: string,
+        entry: { sentences: readonly Sentence[]; diagnostics: readonly Diagnostic[] },
+    ) {
+        if (this.cache.delete(text)) this.cachedCharacters -= text.length;
+        this.cache.set(text, entry);
+        this.cachedCharacters += text.length;
+        while (this.cachedCharacters > AnalysisPipeline.CACHE_CHARACTER_LIMIT) {
+            const oldest = this.cache.keys().next().value!;
+            this.cache.delete(oldest);
+            this.cachedCharacters -= oldest.length;
+        }
     }
 }
 export function createPipeline(): AnalysisPipeline {

@@ -373,3 +373,24 @@ describe("hybrid proposal safety across analysis stages", () => {
         );
     });
 });
+
+describe("hybrid sentence cache", () => {
+    it("reuses every sentence when a long document is re-analyzed", async () => {
+        let calls = 0;
+        const analyzer = pipeline({
+            sentence: async (s) => {
+                calls++;
+                return parsed(s.text);
+            },
+        });
+        const text = Array.from(
+            { length: 600 },
+            (_, i) => `Sentence number ${i} is unique here.`,
+        ).join(" ");
+        await analyzer.analyze(text, 0);
+        const first = calls;
+        expect(first).toBeGreaterThanOrEqual(600);
+        await analyzer.analyze(text, 1);
+        expect(calls).toBe(first);
+    });
+});

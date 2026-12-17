@@ -67,6 +67,15 @@ describe("source preservation", () => {
         expect(text.slice(d.start, d.end)).toBe("wrote");
         expect(d.proposals[0]!.edits[0]!.expected).toBe("wrote");
     });
+    it("keeps a full document cached across a re-analysis", () => {
+        const pipeline = createPipeline();
+        const text = Array.from(
+            { length: 260 },
+            (_, i) => `Paragraph ${i} has a short sentence.`,
+        ).join("\n\n");
+        pipeline.analyze(text);
+        expect(pipeline.analyze(text).cachedParagraphs).toBe(260);
+    });
 });
 
 describe("correction transactions", () => {

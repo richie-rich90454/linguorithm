@@ -120,7 +120,11 @@ export class HybridAnalysisPipeline {
     private readonly fallback = createPipeline();
     private readonly constraints: GrammarConstraintEngine;
     private readonly resolver = new DiagnosticResolver();
+    // Neural sentence results are expensive, so the cache must hold a whole
+    // document. A fixed entry cap thrashed to zero hits on long documents.
+    private static readonly CACHE_CHARACTER_LIMIT = 300_000;
     private readonly cache = new Map<string, Sentence>();
+    private cachedCharacters = 0;
     private readonly spelling?: SpellingIndex;
     private readonly ranker?: CandidateRanker;
     constructor(private readonly syntax: AsyncSyntax) {
@@ -158,7 +162,7 @@ export class HybridAnalysisPipeline {
                 report.sentences[sentenceIndex - 1],
                 original,
             );
-            let local = this.cache.get(original.text);
+            let local = this.cachedSentence(original.text);
             if (!local) {
                 local = await this.syntax.sentence({
                     ...original,
@@ -170,8 +174,7 @@ export class HybridAnalysisPipeline {
                         end: t.end - original.start,
                     })),
                 });
-                if (this.cache.size >= 500) this.cache.delete(this.cache.keys().next().value!);
-                this.cache.set(original.text, local);
+                this.storeSentence(original.text, local);
             }
             const sentence = {
                 ...local,
@@ -370,7 +373,7 @@ export class HybridAnalysisPipeline {
                         let pending = reparsed.get(corrected);
                         if (!pending) {
                             pending = (async () => {
-                                let candidate = this.cache.get(corrected);
+                                let candidate = this.cachedSentence(corrected);
                                 if (!candidate) {
                                     const tokens = fallbackAfter.sentences.flatMap((s) => s.tokens);
                                     candidate = await this.syntax.sentence({
@@ -382,9 +385,7 @@ export class HybridAnalysisPipeline {
                                         ...new ConservativeDependencyParser().parse(tokens),
                                         syntaxSource: "lexical",
                                     });
-                                    if (this.cache.size >= 500)
-                                        this.cache.delete(this.cache.keys().next().value!);
-                                    this.cache.set(corrected, candidate);
+                                    this.storeSentence(corrected, candidate);
                                 }
                                 return {
                                     rules: this.constraints.evaluate(candidate),
@@ -479,5 +480,22 @@ export class HybridAnalysisPipeline {
             },
             writingIntent,
         );
+    }
+    private cachedSentence(text: string) {
+        const entry = this.cache.get(text);
+        if (!entry) return undefined;
+        this.cache.delete(text);
+        this.cache.set(text, entry);
+        return entry;
+    }
+    private storeSentence(text: string, sentence: Sentence) {
+        if (this.cache.delete(text)) this.cachedCharacters -= text.length;
+        this.cache.set(text, sentence);
+        this.cachedCharacters += text.length;
+        while (this.cachedCharacters > HybridAnalysisPipeline.CACHE_CHARACTER_LIMIT) {
+            const oldest = this.cache.keys().next().value!;
+            this.cache.delete(oldest);
+            this.cachedCharacters -= oldest.length;
+        }
     }
 }
