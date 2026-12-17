@@ -144,9 +144,11 @@ const rows = [
         "v2-calibration",
         "Benchmark v2 calibration",
         "ECE <= 0.05",
-        undefined,
-        "pending",
-        "not measured",
+        v2Evaluation?.calibration?.ece,
+        v2Evaluation?.calibration?.ece == null
+            ? "pending"
+            : threshold(v2Evaluation.calibration.ece, 0.05, "max"),
+        "reports/realec-v2-evaluation.json; the production detector emits no calibrated probabilities",
         false,
     ),
 ];

@@ -1,6 +1,6 @@
 {
     "format": "linguorithm-scorecard-v1",
-    "generatedAt": "2026-12-16T14:22:12.087Z",
+    "generatedAt": "2026-12-17T10:26:18.858Z",
     "summary": {
         "pass": 8,
         "fail": 4,
@@ -120,7 +120,7 @@
             "label": "Benchmark v2 calibration",
             "target": "ECE <= 0.05",
             "status": "pending",
-            "source": "not measured",
+            "source": "reports/realec-v2-evaluation.json; the production detector emits no calibrated probabilities",
             "gating": false
         }
     ]

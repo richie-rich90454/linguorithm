@@ -200,6 +200,8 @@ function scoreDocument(document, report, includeRuleTriage) {
         predictedDefault = tokens.map(() => false),
         goldByType = new Map(),
         predictedByRule = new Map(),
+        predictedByCategory = new Map(),
+        calibration = [],
         integrityErrors = [];
     if (report.text !== document.text) integrityErrors.push("analysis-source-changed");
     for (const annotation of document.annotations) {
@@ -252,6 +254,22 @@ function scoreDocument(document, report, includeRuleTriage) {
             markSpan(tokens, rulePredictions.flags, diagnostic.start, diagnostic.end);
             predictedByRule.set(diagnostic.ruleId, rulePredictions);
         }
+        const categoryPredictions = predictedByCategory.get(diagnostic.category) ?? {
+            diagnostics: 0,
+            flags: tokens.map(() => false),
+        };
+        categoryPredictions.diagnostics++;
+        markSpan(tokens, categoryPredictions.flags, diagnostic.start, diagnostic.end);
+        predictedByCategory.set(diagnostic.category, categoryPredictions);
+        const probability = diagnostic.confidence?.probability;
+        if (Number.isFinite(probability) && probability >= 0 && probability <= 1) {
+            const flags = tokens.map(() => false);
+            markSpan(tokens, flags, diagnostic.start, diagnostic.end);
+            calibration.push({
+                probability,
+                correct: flags.some((marked, index) => marked && gold[index]),
+            });
+        }
         markSpan(tokens, predicted, diagnostic.start, diagnostic.end);
         // The default review surface hides review-only issues and optional style cues.
         if (diagnostic.certainty !== "Possible issue" && diagnostic.category !== "Style")
@@ -301,6 +319,26 @@ function scoreDocument(document, report, includeRuleTriage) {
             ];
         }),
     );
+    const categoryCounts = Object.fromEntries(
+        [...predictedByCategory].map(([category, value]) => {
+            let overlappingGoldTokens = 0,
+                unannotatedPredictedTokens = 0;
+            value.flags.forEach((marked, index) => {
+                if (!marked) return;
+                if (gold[index]) overlappingGoldTokens++;
+                else unannotatedPredictedTokens++;
+            });
+            return [
+                category,
+                {
+                    diagnostics: value.diagnostics,
+                    predictedTokens: overlappingGoldTokens + unannotatedPredictedTokens,
+                    overlappingGoldTokens,
+                    unannotatedPredictedTokens,
+                },
+            ];
+        }),
+    );
     return {
         counts,
         defaultCounts,
@@ -314,6 +352,8 @@ function scoreDocument(document, report, includeRuleTriage) {
         tokenCount: tokens.length,
         goldErrorTokens: gold.filter(Boolean).length,
         annotationLabelRecall,
+        categoryCounts,
+        calibration,
         ...(includeRuleTriage ? { ruleCounts } : {}),
         integrityErrors,
     };
@@ -600,6 +640,8 @@ for (const document of documents)
         annotationTypes.set(annotation.type, (annotationTypes.get(annotation.type) ?? 0) + 1);
 const annotationLabelRecall = {};
 const ruleTriage = {};
+const categoryTriage = {};
+const calibrationSamples = [];
 for (const document of scoredDocuments) {
     for (const [type, counts] of Object.entries(document.annotationLabelRecall)) {
         const total = (annotationLabelRecall[type] ??= {
@@ -611,6 +653,16 @@ for (const document of scoredDocuments) {
         total.goldTokens += counts.goldTokens;
         total.detectedGoldTokens += counts.detectedGoldTokens;
     }
+    for (const [category, counts] of Object.entries(document.categoryCounts)) {
+        const total = (categoryTriage[category] ??= {
+            diagnostics: 0,
+            predictedTokens: 0,
+            overlappingGoldTokens: 0,
+            unannotatedPredictedTokens: 0,
+        });
+        for (const key of Object.keys(total)) total[key] += counts[key];
+    }
+    calibrationSamples.push(...document.calibration);
     for (const [ruleId, counts] of Object.entries(document.ruleCounts ?? {})) {
         const total = (ruleTriage[ruleId] ??= {
             diagnostics: 0,
@@ -621,6 +673,50 @@ for (const document of scoredDocuments) {
         for (const key of Object.keys(total)) total[key] += counts[key];
     }
 }
+for (const counts of Object.values(categoryTriage)) {
+    counts.precision = counts.predictedTokens
+        ? counts.overlappingGoldTokens / counts.predictedTokens
+        : null;
+}
+// Expected calibration error over the diagnostics that carry a probability.
+// The production detector currently emits none, so this stays null rather than
+// inventing a calibration number.
+const calibration = (() => {
+    if (!calibrationSamples.length)
+        return {
+            samples: 0,
+            ece: null,
+            bins: [],
+            note: "No diagnostic carried a calibrated probability, so ECE is not measurable.",
+        };
+    const bins = Array.from({ length: 10 }, () => ({ count: 0, probability: 0, correct: 0 }));
+    for (const sample of calibrationSamples) {
+        const bin = bins[Math.min(9, Math.floor(sample.probability * 10))];
+        bin.count++;
+        bin.probability += sample.probability;
+        bin.correct += sample.correct ? 1 : 0;
+    }
+    const ece = bins.reduce((sum, bin) => {
+        return bin.count
+            ? sum +
+                  (bin.count / calibrationSamples.length) *
+                      Math.abs(bin.probability / bin.count - bin.correct / bin.count)
+            : sum;
+    }, 0);
+    return {
+        samples: calibrationSamples.length,
+        ece,
+        bins: bins
+            .map((bin, index) => ({
+                lower: index / 10,
+                upper: (index + 1) / 10,
+                count: bin.count,
+                meanProbability: bin.count ? bin.probability / bin.count : null,
+                accuracy: bin.count ? bin.correct / bin.count : null,
+            }))
+            .filter((bin) => bin.count),
+    };
+})();
 for (const counts of Object.values(annotationLabelRecall)) {
     counts.recall = counts.goldTokens ? counts.detectedGoldTokens / counts.goldTokens : null;
     counts.recallWilson95 = wilson(counts.detectedGoldTokens, counts.goldTokens);
@@ -744,6 +840,13 @@ const result = {
         annotationLabelRecall: Object.fromEntries(
             Object.entries(annotationLabelRecall).sort(([a], [b]) => a.localeCompare(b)),
         ),
+        categoryTriage: Object.fromEntries(
+            Object.entries(categoryTriage).sort(
+                ([, left], [, right]) =>
+                    right.unannotatedPredictedTokens - left.unannotatedPredictedTokens,
+            ),
+        ),
+        calibration,
         documentClusterBootstrap95: documentBootstrap(scoredDocuments),
         bootstrap: {
             method: "1,000 deterministic document-cluster bootstrap replicates",

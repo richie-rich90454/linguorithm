@@ -109,6 +109,8 @@ The frozen production build was run once on the v2 development split: 180 docume
 
 This is a baseline on a cleaner, deduplicated split, not a pass.
 
+Per-category precision on the same v2 development run: Spelling 20.96% (334 diagnostics), Grammar 14.34% (171), Punctuation 15.91% (175), Usage 100% (2). Calibration is not measurable: the production detector marks its confidence as uncalibrated and emits no probability, so the expected calibration error stays pending rather than being estimated.
+
 The v2 test split was then opened once for the same frozen production candidate: 180 documents, 57,941 tokens, 3,978 annotated. It measured TP 127, FP 648, precision 16.39%, recall 3.19%, total token error 7.76%, and false-positive rate 1.201%; the default surface found 13 TP and 51 FP. The near-identical result to the legacy split is itself informative: removing the near-duplicate documents did not materially change production accuracy, so the contamination was not inflating the measured number. The v2 test report is in `reports/realec-v2-evaluation.json` and stays sealed for any future candidate.
 
 The v2-trained parser-feature ranker was rejected on development: 82 TP and 495 FP at best recall, with no threshold reaching 50% precision.
