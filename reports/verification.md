@@ -2,6 +2,12 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Pronoun-agreement fallback and Commonwealth spelling measurement · 2026-12-17
+
+The AI document pass missed "he respect the laws", so a surface fallback rule was implemented: a third-person singular pronoun directly followed by a base-form finite verb, using the real inflection paradigms, guarded against modals, auxiliaries, negation, infinitives and subjunctive triggers, and emitted as a review-only possible issue. Engine tests and all 107 valid-English controls passed. On the frozen v2 development split it emitted 3 diagnostics with 0 overlapping gold tokens and did not change recall, so the no-regression gate rejects it and the rule was reverted.
+
+The same run measured the already-committed Commonwealth spelling fix for the first time: TP 135→133, FP 621→600, precision 17.86%→18.14%, recall 3.26%→3.21%, total error 7.86%→7.83%, FPR 1.135%→1.097%. The 21 removed false positives are valid dialect spellings that the corpus marks as errors, and the 2 lost true positives are the same phenomenon, so the recall dip reflects the reference penalizing correct English rather than a detector regression. The fix is kept. The sealed test split was not reopened.
+
 ## AI-assisted document annotation · 2026-12-17
 
 The project owner authorized AI-assisted annotation, explicitly never to be described as human ground truth. One AI reader marked errors in the 12-document pool without access to corpus spans, under two policies: strict (49 spans) and lenient (87 spans, a superset of strict). Quotes were resolved to offsets by script.
