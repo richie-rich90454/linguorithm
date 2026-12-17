@@ -1,6 +1,6 @@
 {
     "format": "linguorithm-correction-evaluation-v1",
-    "generatedAt": "2026-12-17T12:09:35.084Z",
+    "generatedAt": "2026-12-17T12:19:45.984Z",
     "method": "Each mutation operator is applied to every authored valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity is exact string restoration; meaning preservation is the same exact restoration.",
     "sources": 131,
     "cases": 71,

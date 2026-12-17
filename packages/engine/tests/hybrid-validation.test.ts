@@ -394,3 +394,25 @@ describe("hybrid sentence cache", () => {
         expect(calls).toBe(first);
     });
 });
+
+describe("comma splice fallback", () => {
+    it("flags an unlinked splice and leaves valid commas alone", async () => {
+        const analyzer = pipeline();
+        const splice = await analyzer.analyze("The first experiment failed, the second succeeded.");
+        expect(splice.diagnostics.some((d) => d.ruleId === "comma-splice")).toBe(true);
+        for (const text of [
+            "The book, which I read, was good.",
+            "When the experiment failed, the students repeated it.",
+            "He bought apples, oranges, and pears.",
+            "The students, having finished, left.",
+            "The experiment failed, and the students repeated it.",
+            "The experiment failed, so we repeated it.",
+        ]) {
+            const report = await analyzer.analyze(text);
+            expect(
+                report.diagnostics.some((d) => d.ruleId === "comma-splice"),
+                text,
+            ).toBe(false);
+        }
+    });
+});

@@ -596,6 +596,69 @@ function subjectStart(s: Sentence, subject: number): number {
     }
     return Math.min(...[...members].map((index) => s.tokens[index]!.start));
 }
+function surfaceCommaSplice(s: Sentence): Diagnostic[] {
+    if (s.ambiguous || s.alternatives?.length) return [];
+    const findings: Diagnostic[] = [];
+    for (const [index, comma] of s.tokens.entries()) {
+        if (comma.text !== "," || closesIntroductorySubordinate(s, comma)) continue;
+        const leftVerb = s.tokens
+            .slice(0, index)
+            .reverse()
+            .find((token) => ["VERB", "AUX"].includes(token.pos) && surfaceTensedPredicate(token));
+        if (!leftVerb) continue;
+        if (
+            s.tokens
+                .slice(0, index)
+                .some((token) => token.pos === "SCONJ" || /["“”()[\]]/u.test(token.text))
+        )
+            continue;
+        let subject: Token | undefined;
+        let verb: Token | undefined;
+        for (const token of s.tokens.slice(index + 1)) {
+            if (/^[.!?;:,]$/u.test(token.text) || token.pos === "CCONJ" || token.pos === "SCONJ")
+                break;
+            if (
+                /^(and|but|or|nor|yet|so|for|because|although|though|while|when|if|unless|since|as|which|who|whom|whose|that|however|therefore|moreover|nevertheless|thus|hence|meanwhile|instead|consequently)$/iu.test(
+                    token.text,
+                ) ||
+                /["“”()[\]]/u.test(token.text)
+            )
+                break;
+            if (!subject && ["NOUN", "PRON", "PROPN", "DET", "ADJ", "NUM"].includes(token.pos)) {
+                subject = token;
+                continue;
+            }
+            if (subject && ["VERB", "AUX"].includes(token.pos) && surfaceTensedPredicate(token)) {
+                verb = token;
+                break;
+            }
+        }
+        if (!subject || !verb) continue;
+        findings.push(
+            finding(
+                s,
+                "comma-splice",
+                "punctuation",
+                comma,
+                "Punctuation",
+                "Check the boundary between independent clauses",
+                "A finite clause on each side of the comma is joined by the comma alone. Review whether these independent clauses need a semicolon, a period, or a coordinating conjunction. Dialogue and intentional rhetoric may differ.",
+                [";"],
+                "Possible issue",
+                [
+                    { ...leftVerb, label: "First finite verb" },
+                    {
+                        start: subject.start,
+                        end: verb.end,
+                        label: "Second subject–predicate",
+                    },
+                ],
+            ),
+        );
+    }
+    return findings;
+}
+
 const boundaries: GrammarRule = {
     id: "parsed-boundary",
     version: "1.0.0",
@@ -686,7 +749,7 @@ const boundaries: GrammarRule = {
                 ];
             });
         const fallback = parsedSubjectsAroundComma(s);
-        const findings = [...parsed, ...fallback];
+        const findings = [...parsed, ...fallback, ...surfaceCommaSplice(s)];
         return findings.filter(
             (diagnostic, index) =>
                 findings.findIndex(

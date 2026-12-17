@@ -91,29 +91,29 @@ The annotation workflow is in [`tools/annotate`](https://github.com/richie-rich9
 
 The span pool cannot measure recall, because it only contains candidates the engine already produced. A separate full-document benchmark selects v2 development documents with no gold labels, has annotators mark every error they find (including ones the engine missed), and compares their spans against all machine findings. It reports detected and missed spans, recall, per-category counts, unmatched findings and inter-annotator span agreement. The workflow is documented in the annotation README; the analysis is `scripts/analyze-document-annotations.mts`.
 
-`make scorecard` aggregates the frozen gates into `reports/scorecard.json`. The [scorecard](/scorecard) shows the current state: legacy gates, controls, offline proof, parity, and the v2 split freeze pass; the three v2 accuracy gates remain pending.
+`make scorecard` aggregates the frozen gates into `reports/scorecard.json`. The [scorecard](/scorecard) shows the current state: legacy gates, controls, offline proof, parity, and the v2 split freeze pass; the four measured v2 accuracy gates fail and calibration is pending.
 
 ## v2 development baseline
 
-The frozen production build was run once on the v2 development split: 180 documents and 58,852 tokens, of which 4,140 carry an annotation.
+The current build was run on the v2 development split: 180 documents and 58,852 tokens, of which 4,140 carry an annotation.
 
 | Metric                              |                 Value |
 | ----------------------------------- | --------------------: |
-| True positives                      |                   135 |
-| False positives                     |                   621 |
-| Missed annotations                  |                 4,005 |
-| Precision                           |                17.86% |
-| Recall                              |                 3.26% |
-| Total token error                   |                 7.86% |
-| False-positive rate                 |                1.135% |
+| True positives                      |                   133 |
+| False positives                     |                   599 |
+| Missed annotations                  |                 4,007 |
+| Precision                           |                18.17% |
+| Recall                              |                 3.21% |
+| Total token error                   |                7.826% |
+| False-positive rate                 |                1.095% |
 | Default-surface precision           | 36.0% (18 TP / 32 FP) |
 | Default-surface false-positive rate |               0.0585% |
 
-This is a baseline on a cleaner, deduplicated split, not a pass.
+This is a baseline on a cleaner, deduplicated split, not a pass. The counts changed from the earlier 135/621 run because Commonwealth spellings are no longer flagged and a surface comma-splice fallback was kept; the sealed test report below is from the earlier build and is not reopened.
 
-Per-category precision on the same v2 development run: Spelling 20.96% (334 diagnostics), Grammar 14.34% (171), Punctuation 15.91% (175), Usage 100% (2). Calibration is not measurable: the production detector marks its confidence as uncalibrated and emits no probability, so the expected calibration error stays pending rather than being estimated.
+Per-category precision on the same v2 development run: Spelling 21.94% (310 diagnostics), Grammar 14.34% (171), Punctuation 15.91% (175), Usage 100% (2). Calibration is not measurable: the production detector marks its confidence as uncalibrated and emits no probability, so the expected calibration error stays pending rather than being estimated.
 
-By certainty, the run emitted 632 `Possible issue` diagnostics (706 tokens, 16.57% overlapping an annotated error) and 50 `Likely error` diagnostics (50 tokens, 36.0%). No diagnostic was emitted at `Confirmed error` certainty. The default review surface is exactly the `Likely error` set here, so the highest-confidence mode is 36% precise against the corpus reference. The AI-assisted audit of the default surface judged 76.2% of findings to be real errors on the legacy split, which is still far from the 99% target.
+By certainty, the run emitted 608 `Possible issue` diagnostics at 16.86% corpus overlap and 50 `Likely error` diagnostics at 36.0%. No diagnostic was emitted at `Confirmed error` certainty. The default review surface is exactly the `Likely error` set here, so the highest-confidence mode is 36% precise against the corpus reference. The AI-assisted audit of the default surface judged 76.2% of findings to be real errors on the legacy split, which is still far from the 99% target.
 
 The v2 test split was then opened once for the same frozen production candidate: 180 documents, 57,941 tokens, 3,978 annotated. It measured TP 127, FP 648, precision 16.39%, recall 3.19%, total token error 7.76%, and false-positive rate 1.201%; the default surface found 13 TP and 51 FP. The near-identical result to the legacy split is itself informative: removing the near-duplicate documents did not materially change production accuracy, so the contamination was not inflating the measured number. The v2 test report is in `reports/realec-v2-evaluation.json` and stays sealed for any future candidate.
 
