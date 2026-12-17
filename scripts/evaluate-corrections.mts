@@ -4,7 +4,11 @@ import { EssayDocument } from "../packages/engine/src/domain";
 import { HybridAnalysisPipeline } from "../packages/engine/src/hybrid";
 import { mutationOperators } from "../packages/engine/src/mutations";
 import { createPipeline } from "../packages/engine/src/pipeline";
-import { ConservativeDependencyParser, LexicalTagger, Tokenizer } from "../packages/engine/src/text";
+import {
+    ConservativeDependencyParser,
+    LexicalTagger,
+    Tokenizer,
+} from "../packages/engine/src/text";
 
 // Authored valid sentences plus the independently written valid-English
 // control suite. The expected correction is always the original sentence, so
@@ -41,12 +45,13 @@ const controls = JSON.parse(
 ) as { text: string }[];
 const sources = [...new Set([...authored, ...controls.map((entry) => entry.text)])];
 
-const dictionary = JSON.parse(
-    readFileSync("apps/web/public/models/dictionary.json", "utf8"),
-) as { words: string[] };
-const lexicon = JSON.parse(
-    readFileSync("apps/web/public/models/lexicon.json", "utf8"),
-) as { forms: Record<string, unknown>; frequency: Record<string, number> };
+const dictionary = JSON.parse(readFileSync("apps/web/public/models/dictionary.json", "utf8")) as {
+    words: string[];
+};
+const lexicon = JSON.parse(readFileSync("apps/web/public/models/lexicon.json", "utf8")) as {
+    forms: Record<string, unknown>;
+    frequency: Record<string, number>;
+};
 const lexical = createPipeline();
 const hybrid = new HybridAnalysisPipeline({
     dictionary: dictionary.words,
@@ -66,9 +71,7 @@ const hybrid = new HybridAnalysisPipeline({
     },
 });
 
-async function evaluate(
-    analyze: (text: string) => Promise<AnalysisReport> | AnalysisReport,
-) {
+async function evaluate(analyze: (text: string) => Promise<AnalysisReport> | AnalysisReport) {
     const cases = [];
     for (const source of sources) {
         for (const operator of mutationOperators) {
