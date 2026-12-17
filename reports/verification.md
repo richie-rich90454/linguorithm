@@ -16,9 +16,11 @@ The same run measured the already-committed Commonwealth spelling fix for the fi
 
 ## AI-assisted document annotation · 2026-12-17
 
-The project owner authorized AI-assisted annotation, explicitly never to be described as human ground truth. One AI reader marked errors in the 12-document pool without access to corpus spans, under two policies: strict (49 spans) and lenient (87 spans, a superset of strict). Quotes were resolved to offsets by script.
+The project owner authorized AI-assisted annotation, explicitly never to be described as human ground truth. One AI reader marked errors in 20 v2 development documents without access to corpus spans, under two policies: strict (96 spans) and lenient (157 spans, a superset of strict). Quotes were resolved to offsets by script.
 
-Against all 64 machine findings in those documents, 30 of 49 strict spans (61.2%) and 52 of 87 lenient spans (59.8%) were detected by the engine; 37 and 23 machine findings respectively matched no marked span. The strict pass marked 13 spelling spans (12 detected), 26 grammar (13), 7 usage (5) and 3 punctuation (0). Agreement between the two policy passes is Jaccard 0.563 by construction of a superset.
+Against all 103 machine findings in those documents, 72 of 96 strict spans (75.0%) and 117 of 157 lenient spans (74.5%) were detected by the engine; 30 and 23 machine findings respectively matched no marked span. The strict pass marked 24 spelling spans (24 detected), 47 grammar (29), 13 usage (11) and 12 punctuation (8). Agreement between the two policy passes is Jaccard 0.622.
+
+The agreed strict set locates three general gaps: subject-verb agreement ("he respect", "seems to has", "the words"), possessive apostrophes ("teenagers's", "the authors magic", "parents` generations"), and missing spaces ("protected.Nowadays", "beingreplaced"). Each candidate fix still has to pass the corpus-reference no-regression gate, which rejected the agreement and apostrophe attempts.
 
 Limits: both passes are one AI model under different policies, not independent annotators, and this is not human validation. It does not replace the corpus-reference v2 numbers, which remain the only measured benchmark. The 402-item pool was not adjudicated: its labels would be defined by corpus overlap or engine output, so any resulting "gold" set would be circular for evaluating the same engine. Span text stays in the ignored local cache; only aggregates are recorded here.
 
