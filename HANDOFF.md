@@ -1,5 +1,27 @@
 # Linguorithm accuracy work handoff
 
+## Continuation queue (2026-12-17, latest state)
+
+Mission status: objective NOT met. Sealed v2 test remains 16.39% precision, 3.19% recall, 7.76% total error, 1.201% FPR (four failing gates, calibration pending). Do not reopen the sealed test except for one run of a frozen candidate.
+
+Provenance tiers in use: human-validated ground truth (none collected), public human-annotated reference (REALEC corpus reference), independently adjudicated machine labels (none), provisional AI annotations (20-document pass, `reports/verification.md`), synthetic transformations with known provenance (correction suite, correction dataset).
+
+Ranked next tasks:
+
+1. Correction verifier with constructed hard negatives: the engine's proposals are 494/513 correct on train, so negatives must be built from known-invalid transformations of the restored source, with "valid alternative" cases excluded by a grammaticality proxy. Do not label a non-restoring correction incorrect without evidence.
+2. Document-mode adjudication: `scripts/analyze-document-annotations.mts` accepts several exports; add an adjudicated export format only if a second independent pass exists.
+3. Spelling coverage: extend evaluated technical/regional vocabulary only with measured false-positive reductions on the v2 development split.
+4. Browser performance: re-run `scripts/benchmark-browser.mjs` after any engine change; the long-document profile is the scaling gate.
+
+Resume commands:
+
+- `make check`
+- `make controls`
+- `$env:REALEC_SPLIT='development'; $env:REALEC_V2='1'; make evaluate-realec`
+- `make benchmark-v2` then open `tools/annotate/index.html`
+- `pnpm exec tsx scripts/evaluate-corrections.mts`
+- `pnpm exec tsx scripts/build-correction-dataset.mts`
+
 ## Active objective
 
 Continue improving Linguorithm's fully local writing detector for real tutoring use, without generative language models. The latest explicit benchmark request is **at least 50% precision, at most 5% total token misclassification, and false-positive rate below 1.21%**. Earlier requests also set stricter goals, including sub-0.5% error rates; keep those as long-term goals and report each metric honestly. Do not claim a target is met unless a frozen, reproducible evaluation supports it.
