@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Commonwealth spellings · 2026-12-17
+
+The curated `COMMONWEALTH_SPELLINGS` set was only consulted when splitting merged tokens. The known-word index ignored it, so valid dialect spellings such as _colour_, _centre_, _organise_, _defence_, _travelled_, _learnt_ and _judgement_ were still emitted as `dictionary-spelling` possible issues. The set is now part of the known-word index, so these words are neither flagged nor corrected. A regression test covers seven spellings, and all 107 language controls still pass.
+
 ## Long-document cache fix · 2026-12-17
 
 The paragraph cache in `pipeline.ts` and the neural sentence cache in `hybrid.ts` both used fixed entry caps (250 and 500) with FIFO eviction. Any document larger than the cap thrashed to zero hits: each miss on a re-analysis evicted a paragraph or sentence that had not been reached yet, so a 667-paragraph document was fully re-analyzed on every revision. The browser benchmark measured about 4.2-5.1 s warm at 10,005 words with 0/667 cache hits. Both caches are now character-bounded LRUs (300,000 characters, above the 150,000-character maximum document) with recency refresh on hits. Regression tests cover a 260-paragraph pipeline re-analysis and a 600-sentence hybrid re-analysis. After the change the same benchmark measures warm p50 192 ms and p95 202 ms, and a one-paragraph revision takes 158 ms with 666/667 paragraphs cached. Cold analysis is unchanged at 4.3 s. The engine is unchanged in accuracy; this is a performance fix.

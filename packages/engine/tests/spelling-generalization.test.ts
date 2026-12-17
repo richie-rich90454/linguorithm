@@ -111,3 +111,20 @@ describe("full dictionary spelling retrieval", () => {
         }
     });
 });
+
+describe("Commonwealth spellings", () => {
+    it("treats curated dialect spellings as known words", () => {
+        const index = new SpellingIndex(["color", "center"], {}, 2);
+        for (const word of [
+            "colour",
+            "centre",
+            "organise",
+            "defence",
+            "travelled",
+            "learnt",
+            "judgement",
+        ])
+            expect(index.has(word)).toBe(true);
+        expect(index.candidates("colour")).toEqual([]);
+    });
+});

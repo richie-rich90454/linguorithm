@@ -203,6 +203,9 @@ export class SpellingIndex {
             ? Math.max(0, Math.min(2, Math.floor(distance)))
             : 1;
         this.known = new Set(words);
+        // Curated dialect spellings are valid English even though the shipped
+        // dictionary is American; they must not be flagged or "corrected".
+        for (const word of COMMONWEALTH_SPELLINGS) this.known.add(word);
         const hasFrequency = Object.keys(frequency).length > 0;
         if (hasFrequency) this.dictionary = new DictionaryTrie(words);
         for (const word of words.filter(
