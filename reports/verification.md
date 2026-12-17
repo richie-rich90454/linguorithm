@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Neural-agreement narrowing · 2026-12-17 · rejected on analysis
+
+`neural-agreement` produced 132 diagnostics on v2 development, 109 without gold overlap. Most are relative-clause agreement ("tourists that visit", "events that have happened"), where the verb agrees with the antecedent. Abstaining whenever a relative pronoun immediately precedes the flagged verb would remove 30 unannotated findings but also 4 gold-overlapping ones, so recall would drop and the no-regression gate rejects it. Three of those four are in fact correct agreement; only "so that help us" is a genuine error, and "that" there is a conjunction. The principled fix is antecedent-aware abstention that compares the nearest noun's number with the verb's, which is a larger change than could be implemented and validated safely in this cycle. No code change was made.
+
 ## Dialect spelling inflections · 2026-12-17 · kept
 
 The curated Commonwealth set holds base forms only, so regular inflections ("theatres", "programmes", "colours", "organised", "realising") were still flagged as spelling issues. The known-word set now includes the regular s/es/ed/d/ing forms and the e-drop variants. All 356 engine tests and 107/107 controls passed. On the frozen v2 development split, `dictionary-spelling` fell from 306 to 290 diagnostics and from 240 to 224 unannotated predicted tokens with gold overlap unchanged at 66. Aggregate: TP 133 unchanged, FP 599→583, precision 18.17%→18.57%, recall unchanged, total error 7.826%→7.799%, FPR 1.095%→1.066%. Kept under the no-regression gate.
