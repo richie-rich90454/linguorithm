@@ -2,9 +2,9 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
-## Neural-agreement narrowing · 2026-12-17 · rejected on analysis
+## Neural-agreement narrowing · 2026-12-17 · rejected
 
-`neural-agreement` produced 132 diagnostics on v2 development, 109 without gold overlap. Most are relative-clause agreement ("tourists that visit", "events that have happened"), where the verb agrees with the antecedent. Abstaining whenever a relative pronoun immediately precedes the flagged verb would remove 30 unannotated findings but also 4 gold-overlapping ones, so recall would drop and the no-regression gate rejects it. Three of those four are in fact correct agreement; only "so that help us" is a genuine error, and "that" there is a conjunction. The principled fix is antecedent-aware abstention that compares the nearest noun's number with the verb's, which is a larger change than could be implemented and validated safely in this cycle. No code change was made.
+`neural-agreement` produced 132 diagnostics on v2 development, 109 without gold overlap. Most are relative-clause agreement ("tourists that visit", "events that have happened"), where the verb agrees with the antecedent. Antecedent-aware abstention was implemented: when the subject is a relative pronoun, find the nearest preceding noun and abstain only if its number matches the verb's. Engine tests and 107/107 controls passed. On v2 development it cut the rule's diagnostics from 132 to 114 and unannotated tokens from 109 to 93, but gold-overlapping findings fell from 23 to 21. Aggregate: TP 133→131, FP 583→567, precision 18.57%→18.77%, total error 7.799%→7.776%, FPR 1.066%→1.036%, but recall 3.21%→3.16%. The no-regression gate is symmetric and rejects a recall loss, so the change was reverted.
 
 ## Dialect spelling inflections · 2026-12-17 · kept
 
