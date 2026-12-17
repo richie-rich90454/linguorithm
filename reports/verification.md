@@ -2,6 +2,12 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Possessive-apostrophe extension · 2026-12-17
+
+The existing possessive rule covers only possessive pronouns and irregular plurals. Two provable cases were added: a lone backtick used as an apostrophe (a single backtick cannot be a valid markdown code pair), and plural-s followed by apostrophe-s ("teenagers's"). Guards excluded capitalized names, singular nouns ending in s, and known singular-s words. All 359 engine tests and 107/107 controls passed. On the frozen v2 development split the rule emitted 2 diagnostics with 0 overlapping gold tokens: FP 600→601, precision 18.14%→18.12%, FPR 1.097%→1.098%. The no-regression gate rejects it, and the rule was reverted.
+
+Together with the rejected pronoun-agreement fallback, this is two general rules in a row that are linguistically correct but unmeasurable as improvements against the corpus reference, because it does not annotate what they detect. Further rule work without better labels repeats the same result.
+
 ## Pronoun-agreement fallback and Commonwealth spelling measurement · 2026-12-17
 
 The AI document pass missed "he respect the laws", so a surface fallback rule was implemented: a third-person singular pronoun directly followed by a base-form finite verb, using the real inflection paradigms, guarded against modals, auxiliaries, negation, infinitives and subjunctive triggers, and emitted as a review-only possible issue. Engine tests and all 107 valid-English controls passed. On the frozen v2 development split it emitted 3 diagnostics with 0 overlapping gold tokens and did not change recall, so the no-regression gate rejects it and the rule was reverted.
