@@ -1,12 +1,13 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { EssayDocument } from "../packages/engine/src/domain";
 import { mutationOperators } from "../packages/engine/src/mutations";
 import { createPipeline } from "../packages/engine/src/pipeline";
 
-// Authored valid sentences. The expected correction is always the original
-// sentence, so it is independent of the engine. Cases are not filtered by
-// whether the engine repairs them.
-const sources = [
+// Authored valid sentences plus the independently written valid-English
+// control suite. The expected correction is always the original sentence, so
+// it is independent of the engine. Cases are not filtered by whether the
+// engine repairs them.
+const authored = [
     "The student in the laboratory is ready.",
     "The books on the desk are useful.",
     "The experiment with several results is important.",
@@ -32,6 +33,10 @@ const sources = [
     "She is ready; they are careful.",
     "We have the book; he has the notes.",
 ];
+const controls = JSON.parse(
+    readFileSync("packages/engine/tests/fixtures/language-controls.json", "utf8"),
+) as { text: string }[];
+const sources = [...new Set([...authored, ...controls.map((entry) => entry.text)])];
 
 const pipeline = createPipeline();
 const cases = [];
@@ -87,7 +92,7 @@ const report = {
     failures: cases.filter((entry) => entry.detected && !entry.topOneRestoresSource),
     undetected: cases.filter((entry) => !entry.detected),
     limitations:
-        "Authored sentences and seven mutation operators only; this measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check.",
+        "Runs the deterministic lexical pipeline (createPipeline), not the browser neural path, so undetected agreement cases may be fallback-only. Seven mutation operators over authored sentences plus the valid-English controls; this measures correction validity on controlled minimal pairs, not natural learner correction quality. Exact restoration is the strictest meaning-preservation check.",
 };
 writeFileSync("reports/correction-evaluation.json", `${JSON.stringify(report, null, 4)}\n`, "utf8");
 console.log(
