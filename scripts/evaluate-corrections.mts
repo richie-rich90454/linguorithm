@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import type { AnalysisReport } from "../packages/engine/src/domain";
+import type { AnalysisReport, Morphology } from "../packages/engine/src/domain";
 import { EssayDocument } from "../packages/engine/src/domain";
 import { HybridAnalysisPipeline } from "../packages/engine/src/hybrid";
 import { mutationOperators } from "../packages/engine/src/mutations";
@@ -49,7 +49,7 @@ const dictionary = JSON.parse(readFileSync("apps/web/public/models/dictionary.js
     words: string[];
 };
 const lexicon = JSON.parse(readFileSync("apps/web/public/models/lexicon.json", "utf8")) as {
-    forms: Record<string, unknown>;
+    forms: Record<string, Morphology[]>;
     frequency: Record<string, number>;
 };
 const lexical = createPipeline();
@@ -58,7 +58,14 @@ const hybrid = new HybridAnalysisPipeline({
     lexicon,
     metadata: { version: "correction-evaluation", limitations: [] },
     sentence: async (sentence) => {
-        const tokens = new LexicalTagger().tag(new Tokenizer().tokenize(sentence.text));
+        const tokens = new LexicalTagger()
+            .tag(new Tokenizer().tokenize(sentence.text))
+            .map((token) => {
+                // Use the shipped morphology so number-sensitive rules see what
+                // they see in the browser, where the tagger is neural.
+                const analyses = lexicon.forms[token.text.toLowerCase()];
+                return analyses?.length ? { ...token, pos: analyses[0]!.pos, analyses } : token;
+            });
         return {
             ...sentence,
             start: 0,

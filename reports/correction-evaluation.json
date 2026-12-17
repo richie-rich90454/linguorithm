@@ -1,6 +1,6 @@
 {
     "format": "linguorithm-correction-evaluation-v2",
-    "generatedAt": "2026-12-17T12:31:31.556Z",
+    "generatedAt": "2026-12-17T12:36:14.090Z",
     "method": "Each mutation operator is applied to every authored or control valid sentence it matches. The expected correction is the original sentence. Detection is a diagnostic with the operator's rule id; validity and meaning preservation are exact string restoration. The hybrid path uses the real dictionary and lexicon with a local conservative parse, so advanced rules run without the browser neural model.",
     "sources": 131,
     "paths": {
