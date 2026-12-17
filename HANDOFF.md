@@ -74,6 +74,8 @@ Current scorecard: 8 pass, 4 fail, 1 pending. The four failures are the measured
 - LingoTweaker 0.2.8 (browser WASM, LanguageTool rules) found 38 true positives and 153 false positives on the same sample: 19.90% precision, 9.50% recall, 3.10% false-positive rate.
 - Both browser grammar engines were removed; neither beat the production rules.
 - An independent edit verifier over the production findings (document-disjoint 5-fold CV on v2 development, 682 findings, 135 positive) reached AUC 0.663 and AP 0.309. At a threshold with zero training true-positive loss it retained only 10.4% of held-out positives; even the optimistic out-of-fold threshold removed just 18 of 547 negatives at zero true-positive loss. A no-rule ablation was equal, so it adds nothing beyond rule identity. Rejected; see `training/train_edit_verifier.py` and `reports/edit-verifier.json`.
+- A bounded edit tagger (KEEP/INSERT/REPLACE/MULTI inferred from span geometry, since REALEC has no corrections) trained on v2 train reached 41 TP/123 FP on v2 development: 25.0% precision, 0.99% recall, 0.225% FPR. It trades about 70% of production recall for fewer false positives, so the no-regression gate rejects it; selective abstention flagged nothing above the 75th percentile. See `training/train_realec_edit.py` and `reports/realec-edit-tagger.json`.
+- Per-category selective thresholds were rejected: keeping categories at 20% precision or better gives 21.4% precision at 1.74% recall (from 3.26%), and a 50% threshold keeps 2 true positives at 0.048% recall.
 
 Do not repeat generic token-feature, sequence-tagger, threshold, or rule-filter sweeps as the proposed solution.
 

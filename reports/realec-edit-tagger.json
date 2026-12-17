@@ -1,0 +1,67 @@
+{
+    "format": "linguorithm-realec-edit-tagger-v1",
+    "generatedAt": "2026-12-17T10:55:15.866138+00:00",
+    "validation": "document-disjoint: trained on the v2 train split, evaluated on the v2 development split",
+    "trainDocuments": 842,
+    "trainTokens": 200000,
+    "developmentDocuments": 180,
+    "tagVocabulary": ["INSERT", "MULTI", "OUT", "REPLACE"],
+    "tagPolicy": "OUT is KEEP. INSERT is a zero-width annotation. REPLACE covers one token. MULTI covers a contiguous multi-token annotation run.",
+    "counts": {
+        "TP": 41,
+        "FP": 123,
+        "FN": 4099,
+        "TN": 54589
+    },
+    "tokens": 58852,
+    "precision": 0.25,
+    "recall": 0.009903381642512078,
+    "falsePositiveRate": 0.002248135692352683,
+    "totalErrorRate": 0.07173927818935635,
+    "operations": {
+        "MULTI": 54,
+        "REPLACE": 109,
+        "INSERT": 1
+    },
+    "spanLevel": {
+        "predictedSpans": 163,
+        "matchedSpans": 41,
+        "precision": 0.25153374233128833,
+        "goldSpans": 2368,
+        "matchedGoldSpans": 43,
+        "recall": 0.018158783783783782,
+        "note": "A span matches when its token range overlaps a gold span of any type; exact boundaries are not required."
+    },
+    "selective": {
+        "coverage25": {
+            "tokens": 14713,
+            "flagged": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0
+        },
+        "coverage50": {
+            "tokens": 29426,
+            "flagged": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0
+        },
+        "coverage75": {
+            "tokens": 44139,
+            "flagged": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0
+        },
+        "coverage100": {
+            "tokens": 58852,
+            "flagged": 164,
+            "correct": 41,
+            "precision": 0.25,
+            "recall": 0.009903381642512078
+        }
+    },
+    "correctionValidity": "Not measurable: REALEC supplies error spans and types, never reference corrections.",
+    "splitDiscipline": "The sealed v2 test split was not opened."
+}

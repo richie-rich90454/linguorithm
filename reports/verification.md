@@ -2,6 +2,14 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Bounded edit tagger and category-selective thresholds · 2026-12-17
+
+The last named family was a GECToR-style bounded edit tagger. REALEC has no reference corrections, so the edit vocabulary was inferred from span geometry: a zero-width annotation is INSERT, one covered token is REPLACE, a multi-token annotation is a MULTI run, everything else is KEEP. Features were token and context identity, affixes, position and sentence length; SGD logistic loss with balanced classes; trained on the v2 train split (200,000-token cap) and evaluated document-disjointly on v2 development.
+
+Result: rejected. TP 41, FP 123, FN 4,099: 25.0% precision, 0.99% recall, 0.225% false-positive rate, 7.17% total token error. Production on the same split is 135 TP/621 FP, 17.86% precision, 3.26% recall, 1.135% FPR. The tagger roughly doubles precision and cuts false positives five-fold, but loses about 70% of recall, so the no-regression gate rejects it. Span-level overlap precision is 25.2% and recall 1.8%. Selective abstention adds nothing: no token is flagged above the 75th confidence percentile, so precision at 25/50/75% coverage is undefined. Correction validity is not measurable because the corpus has no corrected references. Raw results: [realec-edit-tagger.json](realec-edit-tagger.json).
+
+Per-category selective thresholds were then evaluated on the existing v2 development run. Any threshold that keeps a category must keep its tokens and drop the rest. Keeping categories at 20% precision or better (Spelling, Usage) gives TP 72, FP 264, 21.4% precision and 1.74% recall, down from 3.26%. A 50% threshold keeps only Usage: 2 TP, 0 FP, 100% precision, 0.048% recall. Neither is a useful operating point, so category-level abstention is rejected as well.
+
 ## Independent edit verifier · 2026-12-17
 
 The last untried label-free architecture family was a second-stage verifier over findings the engine already emitted, rather than another candidate generator. It was trained on the 682 production findings in the 180 v2 development documents (135 overlap a REALEC annotation) with document-disjoint 5-fold cross-validation. Features were rule id, category, certainty, span shape, finding density, sentence-boundary position, insertion flag and context word bags; logistic regression, balanced classes. Per fold, the threshold was the minimum score among training positives, so the training folds lost no true positive, and that threshold was applied unchanged to the held-out fold.
