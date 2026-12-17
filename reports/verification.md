@@ -2,6 +2,10 @@
 
 Latest completed release run: 2026-10-27, Windows x64. GNU Make invokes the project-contained Node runtime; Python, dependencies, model assets, caches, and browser binaries remain inside the project.
 
+## Sentence-spacing rule · 2026-12-17 · rejected
+
+A rule flagged terminal punctuation immediately followed by a capitalized word with no space ("protected.Nowadays"), skipping one-letter left sides so initials ("J.K.") and "U.S.A." stay clean. Engine tests (357) and 107/107 controls passed. On the frozen v2 development split it emitted 31 diagnostics with 1 overlapping gold token: TP 133→134 but FP 599→629, precision 18.17%→17.56% and FPR 1.095%→1.150%. Reverted under the no-regression gate.
+
 ## Surface comma-splice fallback · 2026-12-17 · kept
 
 The correction-validity suite exposed a comma splice the parser leaves unlinked ("The first experiment failed, the second succeeded."): the second verb was attached as a dependent of the first, so the parsed rule, which needs subject edges on both sides, abstained. A surface fallback now flags a comma between a finite verb on the left and a subject plus finite verb on the right, abstaining on ambiguous or competing parses and on coordinators, subordinators, relative pronouns, conjunctive adverbs, quotes and a second comma. Engine tests (355) and 107/107 controls pass. On the frozen v2 development split it emitted 61 diagnostics (9 overlapping gold tokens) with no aggregate regression: TP 133 unchanged, FP 600→599, precision 18.14%→18.17%, recall 3.21% unchanged, total error 7.83%→7.826%, FPR 1.097%→1.095%. The new findings overlap tokens already predicted, and the review-only certainty keeps them off the default surface. Kept under the no-regression gate.
