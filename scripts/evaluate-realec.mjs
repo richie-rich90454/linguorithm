@@ -201,6 +201,7 @@ function scoreDocument(document, report, includeRuleTriage) {
         goldByType = new Map(),
         predictedByRule = new Map(),
         predictedByCategory = new Map(),
+        predictedByCertainty = new Map(),
         calibration = [],
         integrityErrors = [];
     if (report.text !== document.text) integrityErrors.push("analysis-source-changed");
@@ -261,6 +262,13 @@ function scoreDocument(document, report, includeRuleTriage) {
         categoryPredictions.diagnostics++;
         markSpan(tokens, categoryPredictions.flags, diagnostic.start, diagnostic.end);
         predictedByCategory.set(diagnostic.category, categoryPredictions);
+        const certaintyPredictions = predictedByCertainty.get(diagnostic.certainty) ?? {
+            diagnostics: 0,
+            flags: tokens.map(() => false),
+        };
+        certaintyPredictions.diagnostics++;
+        markSpan(tokens, certaintyPredictions.flags, diagnostic.start, diagnostic.end);
+        predictedByCertainty.set(diagnostic.certainty, certaintyPredictions);
         const probability = diagnostic.confidence?.probability;
         if (Number.isFinite(probability) && probability >= 0 && probability <= 1) {
             const flags = tokens.map(() => false);
@@ -299,46 +307,30 @@ function scoreDocument(document, report, includeRuleTriage) {
             return [type, { annotations: value.annotations, goldTokens, detectedGoldTokens }];
         }),
     );
-    const ruleCounts = Object.fromEntries(
-        [...predictedByRule].map(([ruleId, value]) => {
-            let overlappingGoldTokens = 0,
-                unannotatedPredictedTokens = 0;
-            value.flags.forEach((marked, index) => {
-                if (!marked) return;
-                if (gold[index]) overlappingGoldTokens++;
-                else unannotatedPredictedTokens++;
-            });
-            return [
-                ruleId,
-                {
-                    diagnostics: value.diagnostics,
-                    predictedTokens: overlappingGoldTokens + unannotatedPredictedTokens,
-                    overlappingGoldTokens,
-                    unannotatedPredictedTokens,
-                },
-            ];
-        }),
-    );
-    const categoryCounts = Object.fromEntries(
-        [...predictedByCategory].map(([category, value]) => {
-            let overlappingGoldTokens = 0,
-                unannotatedPredictedTokens = 0;
-            value.flags.forEach((marked, index) => {
-                if (!marked) return;
-                if (gold[index]) overlappingGoldTokens++;
-                else unannotatedPredictedTokens++;
-            });
-            return [
-                category,
-                {
-                    diagnostics: value.diagnostics,
-                    predictedTokens: overlappingGoldTokens + unannotatedPredictedTokens,
-                    overlappingGoldTokens,
-                    unannotatedPredictedTokens,
-                },
-            ];
-        }),
-    );
+    const triage = (predicted) =>
+        Object.fromEntries(
+            [...predicted].map(([key, value]) => {
+                let overlappingGoldTokens = 0,
+                    unannotatedPredictedTokens = 0;
+                value.flags.forEach((marked, index) => {
+                    if (!marked) return;
+                    if (gold[index]) overlappingGoldTokens++;
+                    else unannotatedPredictedTokens++;
+                });
+                return [
+                    key,
+                    {
+                        diagnostics: value.diagnostics,
+                        predictedTokens: overlappingGoldTokens + unannotatedPredictedTokens,
+                        overlappingGoldTokens,
+                        unannotatedPredictedTokens,
+                    },
+                ];
+            }),
+        );
+    const ruleCounts = triage(predictedByRule);
+    const categoryCounts = triage(predictedByCategory);
+    const certaintyCounts = triage(predictedByCertainty);
     return {
         counts,
         defaultCounts,
@@ -353,6 +345,7 @@ function scoreDocument(document, report, includeRuleTriage) {
         goldErrorTokens: gold.filter(Boolean).length,
         annotationLabelRecall,
         categoryCounts,
+        certaintyCounts,
         calibration,
         ...(includeRuleTriage ? { ruleCounts } : {}),
         integrityErrors,
@@ -659,6 +652,7 @@ for (const document of documents)
 const annotationLabelRecall = {};
 const ruleTriage = {};
 const categoryTriage = {};
+const certaintyTriage = {};
 const calibrationSamples = [];
 for (const document of scoredDocuments) {
     for (const [type, counts] of Object.entries(document.annotationLabelRecall)) {
@@ -680,6 +674,15 @@ for (const document of scoredDocuments) {
         });
         for (const key of Object.keys(total)) total[key] += counts[key];
     }
+    for (const [certainty, counts] of Object.entries(document.certaintyCounts)) {
+        const total = (certaintyTriage[certainty] ??= {
+            diagnostics: 0,
+            predictedTokens: 0,
+            overlappingGoldTokens: 0,
+            unannotatedPredictedTokens: 0,
+        });
+        for (const key of Object.keys(total)) total[key] += counts[key];
+    }
     calibrationSamples.push(...document.calibration);
     for (const [ruleId, counts] of Object.entries(document.ruleCounts ?? {})) {
         const total = (ruleTriage[ruleId] ??= {
@@ -691,7 +694,7 @@ for (const document of scoredDocuments) {
         for (const key of Object.keys(total)) total[key] += counts[key];
     }
 }
-for (const counts of Object.values(categoryTriage)) {
+for (const counts of [...Object.values(categoryTriage), ...Object.values(certaintyTriage)]) {
     counts.precision = counts.predictedTokens
         ? counts.overlappingGoldTokens / counts.predictedTokens
         : null;
@@ -860,6 +863,12 @@ const result = {
         ),
         categoryTriage: Object.fromEntries(
             Object.entries(categoryTriage).sort(
+                ([, left], [, right]) =>
+                    right.unannotatedPredictedTokens - left.unannotatedPredictedTokens,
+            ),
+        ),
+        certaintyTriage: Object.fromEntries(
+            Object.entries(certaintyTriage).sort(
                 ([, left], [, right]) =>
                     right.unannotatedPredictedTokens - left.unannotatedPredictedTokens,
             ),
