@@ -1,6 +1,6 @@
 # Annotation workspace
 
-Local-only adjudication tool for the RealEC candidate pool. It is static files with no build step, no dependencies, and no network access.
+Local-only adjudication tool for the RealEC candidate pool. It is static files with no build step, no dependencies, and no network access. Read the [annotation guide](../docs/annotation-guide.md) before your first pass.
 
 ## Build the pool
 

@@ -52,6 +52,7 @@ export default defineConfig({
                     { text: "Evaluation protocol", link: "/evaluation-protocol" },
                     { text: "Release status", link: "/release-status" },
                     { text: "Scorecard", link: "/scorecard" },
+                    { text: "Annotation guide", link: "/annotation-guide" },
                     {
                         text: "Adjudication tool",
                         link: "https://github.com/richie-rich90454/linguorithm/tree/main/tools/annotate",

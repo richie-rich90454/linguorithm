@@ -87,7 +87,7 @@ The v2 tooling is built; the labels are not collected yet.
 
 Writer identity is unavailable in REALEC, so clusters are a proxy from function-word profiles and sentence statistics. “Cluster never split” holds only within that proxy's accuracy. Paraphrase reuse and copies shorter than five words survive deduplication.
 
-The annotation workflow is in [`tools/annotate`](https://github.com/richie-rich90454/linguorithm/tree/main/tools/annotate). Two annotators label independently; a third pass adjudicates. `make benchmark-v2` rebuilds the pool and `make benchmark-v2-manifest` rebuilds the deduplicated splits.
+The annotation workflow is in [`tools/annotate`](https://github.com/richie-rich90454/linguorithm/tree/main/tools/annotate). Two annotators label independently; a third pass adjudicates. The label definitions, error taxonomy, dialect policy, span rules and agreement thresholds are in the [annotation guide](/annotation-guide). `make benchmark-v2` rebuilds the pool and `make benchmark-v2-manifest` rebuilds the deduplicated splits.
 
 The span pool cannot measure recall, because it only contains candidates the engine already produced. A separate full-document benchmark selects v2 development documents with no gold labels, has annotators mark every error they find (including ones the engine missed), and compares their spans against all machine findings. It reports detected and missed spans, recall, per-category counts, unmatched findings and inter-annotator span agreement. The workflow is documented in the annotation README; the analysis is `scripts/analyze-document-annotations.mts`.
 
